@@ -45,4 +45,4 @@ File: [`evidence/hardware/screenfetch.png`](../evidence/hardware/screenfetch.png
 - JMeter và backend chạy chung máy nên tranh nhau 8 luồng CPU và RAM.
 - Lúc thu thập, RAM đang dùng 11Gi, còn khả dụng 3.9Gi (`free -h`, cột available). Con số này thay đổi theo ứng dụng đang mở; mức RAM thực tế của từng lần chạy xem ở ảnh htop của lần chạy đó.
 - Máy không có swap: nếu hết RAM, tiến trình sẽ bị hệ điều hành kết thúc thay vì chậm dần.
-- Ảnh screenfetch ghi RAM 15728MiB và đĩa 99G / 118G; khác biệt nhỏ so với bảng là do cách quy đổi và làm tròn đơn vị của từng công cụ.
+- Ảnh screenfetch ghi RAM tổng 15728MiB, khớp với 16105676 kB trong bảng (16105676 / 1024 = 15728). Ảnh ghi đĩa 99G / 118G, còn `df -h` ghi 117G; hai công cụ làm tròn khác nhau.
