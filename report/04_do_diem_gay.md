@@ -278,7 +278,7 @@ Throughput không đổi. p95 của login tăng 6 ms, nhưng p95 của search c�
 
 | Vùng | Số người dùng ảo | Request/giây | Bằng chứng |
 |---|---|---|---|
-| Ổn định | tới 1800 | tới khoảng 900 | 14 lượt, 0 lỗi, p95 lớn nhất 42 ms. Hai lượt (1500 và 1650) vẫn ổn dù có tiến trình khác chiếm trung bình 0,75–0,93 lõi |
+| Ổn định | tới 1800 | tới khoảng 900 | 13 lượt, 0 lỗi, p95 lớn nhất 42 ms. Hai lượt (1500 và 1650) vẫn ổn dù có tiến trình khác chiếm trung bình 0,75–0,93 lõi |
 | Không ổn định | 2000–2400 | khoảng 940–1180 | 2000: một lượt sạch, một lượt gãy. 2200: gãy. 2400: không gãy nhưng p95 login 583 ms |
 | Gãy | từ 2600 | khoảng 1030–1090 | 2600 và 2900 đều sụp trong vòng 45 giây đầu của giai đoạn giữ |
 
