@@ -1,0 +1,15 @@
+# JMeter
+jmeter.log
+*.jmx.bak
+/tmp/
+
+# Hệ điều hành / editor
+.DS_Store
+*.swp
+
+# Ghi chú việc làm tay, không thuộc bài nộp
+TODO_thu_cong.md
+
+# Video gốc (nộp bằng link YouTube unlisted)
+*.mp4
+*.mkv
