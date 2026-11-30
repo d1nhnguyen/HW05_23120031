@@ -53,6 +53,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Dò điểm gãy | [report/04_do_diem_gay.md](report/04_do_diem_gay.md) |
 | Plan Load | [report/05_plan_load.md](report/05_plan_load.md) |
 | Plan Stress | [report/06_plan_stress.md](report/06_plan_stress.md) |
+| Plan Spike | [report/07_plan_spike.md](report/07_plan_spike.md) |
 
 ## Test summary
 
