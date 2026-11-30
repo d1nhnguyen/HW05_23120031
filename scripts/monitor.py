@@ -22,6 +22,7 @@ Cột trong CSV:
   mem_avail_mb       MemAvailable của /proc/meminfo
   cpu_mhz            xung nhịp trung bình của các lõi lúc lấy mẫu
   cpu_temp_c         nhiệt độ gói CPU (x86_pkg_temp), để nhận biết hạ xung do nóng
+  cpu_throttle       số lần gói CPU bị hạ xung do nhiệt trong khoảng lấy mẫu (package_throttle_count của cpu0)
 
 Giới hạn an toàn: nếu mem_avail_mb xuống dưới --min-avail-mb, script ghi file --flag
 và gửi SIGTERM cho tiến trình java để dừng lượt chạy trước khi hệ điều hành phải kết thúc tiến trình.
@@ -108,6 +109,17 @@ def find_temp_file():
     return None
 
 
+THROTTLE_FILE = "/sys/devices/system/cpu/cpu0/thermal_throttle/package_throttle_count"
+
+
+def throttle_count():
+    try:
+        with open(THROTTLE_FILE) as f:
+            return int(f.read())
+    except (OSError, ValueError):
+        return None
+
+
 def find_java():
     for d in glob.glob("/proc/[0-9]*"):
         try:
@@ -136,7 +148,7 @@ def main():
     prev = None
     with open(args.out, "w") as out:
         out.write("ts_ms,node_cpu,node_main_cpu,node_rss_kb,node_write_kb,node_syscw,java_cpu,java_rss_kb,"
-                  "java_threads,sys_busy,sys_iowait,mem_avail_mb,cpu_mhz,cpu_temp_c\n")
+                  "java_threads,sys_busy,sys_iowait,mem_avail_mb,cpu_mhz,cpu_temp_c,cpu_throttle\n")
         next_t = time.time()
         while running:
             now = time.time()
@@ -157,6 +169,7 @@ def main():
                 except OSError:
                     java = None
             cur["sys"] = sys_cpu()
+            cur["thr"] = throttle_count()
             avail = mem_avail_mb()
             temp = ""
             if temp_file:
@@ -195,7 +208,7 @@ def main():
                     pct("java"),
                     str(cur.get("java_rss", "")),
                     str(cur.get("java_thr", "")),
-                    busy, iowait, str(avail), f"{cpu_mhz():.0f}", temp,
+                    busy, iowait, str(avail), f"{cpu_mhz():.0f}", temp, delta("thr"),
                 ]) + "\n")
                 out.flush()
             prev = cur

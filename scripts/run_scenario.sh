@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Chạy một test plan JMeter ở chế độ dòng lệnh, kèm ghi tài nguyên và thông tin lượt chạy.
+#
+# Dùng:  scripts/run_scenario.sh <tên plan, không có .jmx> <tiền tố file kết quả> [tham số -J...]
+#   ví dụ (chính thức):  REPORT_DIR=reports/23120031_Load_20261130 \
+#                        scripts/run_scenario.sh 23120031_Load_20261130 results/23120031_Load_20261130
+#   ví dụ (thu nhỏ):     scripts/run_scenario.sh 23120031_Load_20261130 evidence/hinh_dang_tai/Load_thu_nho -Jvu=50
+#
+# Sinh ra: <tiền tố>.jtl, .jmeter.log, .gc.log, .monitor.csv, .backend.log, .meta.json
+# Biến môi trường:
+#   N           số tài khoản seed (mặc định 3500)
+#   HEAPSZ      heap của JMeter (mặc định 2g)
+#   REPORT_DIR  nếu đặt, sinh HTML report vào thư mục này
+#   MIN_AVAIL   RAM khả dụng tối thiểu (MB) để được chạy (mặc định 3000)
+#   FORCE=1     cho phép ghi đè kết quả đã có
+set -u
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT" || exit 1
+[ $# -ge 2 ] || { echo "dùng: scripts/run_scenario.sh <tên plan> <tiền tố kết quả> [-J...]" >&2; exit 2; }
+PLAN="$1"; OUT="$2"; shift 2
+N="${N:-3500}"; HEAPSZ="${HEAPSZ:-2g}"; MIN_AVAIL="${MIN_AVAIL:-3000}"
+STATE_DIR="${SUT_STATE_DIR:-${TMPDIR:-/tmp}/eshop-sut-hw05-$(id -u)}"
+JMX="test-plans/$PLAN.jmx"
+[ -f "$JMX" ] || { echo "không thấy $JMX" >&2; exit 2; }
+if [ -e "$OUT.jtl" ] && [ "${FORCE:-0}" != 1 ]; then
+  echo "DỪNG: $OUT.jtl đã tồn tại. Đặt FORCE=1 nếu thật sự muốn ghi đè." >&2; exit 3
+fi
+if [ -n "${REPORT_DIR:-}" ] && [ -e "$REPORT_DIR" ] && [ "${FORCE:-0}" != 1 ]; then
+  echo "DỪNG: $REPORT_DIR đã tồn tại. Đặt FORCE=1 nếu thật sự muốn ghi đè." >&2; exit 3
+fi
+A=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
+if [ "$A" -lt "$MIN_AVAIL" ]; then echo "DỪNG: RAM khả dụng $A MB < $MIN_AVAIL MB" >&2; exit 3; fi
+mkdir -p "$(dirname "$OUT")"
+for ext in jtl jmeter.log gc.log monitor.csv backend.log meta.json SAFETY_STOP; do : > /dev/null; [ -e "$OUT.$ext" ] && mv -f "$OUT.$ext" "$OUT.$ext.cu"; done
+if [ -n "${REPORT_DIR:-}" ] && [ -e "$REPORT_DIR" ]; then mv "$REPORT_DIR" "$REPORT_DIR.cu.$(date +%s)"; fi
+
+tcp_counter() {
+  awk -v want="$1" '/^TcpExt:/ { if (!n) { for (i = 1; i <= NF; i++) h[i] = $i; n = 1 } else { for (i = 1; i <= NF; i++) if (h[i] == want) print $i } }' /proc/net/netstat
+}
+rd() { cat "$1" 2>/dev/null || echo "?"; }
+
+echo "=================== $PLAN → $OUT ($(date -Iseconds)) ==================="
+scripts/sut.sh reset || exit 1
+python3 scripts/seed.py "$N" | tail -1 || exit 1
+NODE_PID="$(cat "$STATE_DIR/backend.pid")"
+
+python3 scripts/monitor.py --node-pid "$NODE_PID" --out "$OUT.monitor.csv" --min-avail-mb 1000 --flag "$OUT.SAFETY_STOP" &
+MON=$!
+sleep 2
+LO0=$(tcp_counter ListenOverflows); SR0=$(tcp_counter TCPSynRetrans)
+TH0=$(rd /sys/devices/system/cpu/cpu0/thermal_throttle/package_throttle_count)
+START=$(date +%s)
+REPORT_ARGS=()
+[ -n "${REPORT_DIR:-}" ] && REPORT_ARGS=(-e -o "$REPORT_DIR")
+HEAP="-Xms$HEAPSZ -Xmx$HEAPSZ -XX:MaxMetaspaceSize=256m" \
+JVM_ARGS="-Xlog:gc:file=$OUT.gc.log:time,uptime" \
+  jmeter -n -t "$JMX" -l "$OUT.jtl" -j "$OUT.jmeter.log" "${REPORT_ARGS[@]}" "$@" 2>&1 | grep -E "summary =|end of run|Error|Exception" | tail -5
+END=$(date +%s)
+LO1=$(tcp_counter ListenOverflows); SR1=$(tcp_counter TCPSynRetrans)
+TH1=$(rd /sys/devices/system/cpu/cpu0/thermal_throttle/package_throttle_count)
+sleep 2
+kill -TERM "$MON" 2>/dev/null; wait "$MON" 2>/dev/null
+
+NODE_ALIVE=false; ORDERS=-1
+if [ -n "$(readlink "/proc/$NODE_PID/cwd" 2>/dev/null)" ]; then
+  NODE_ALIVE=true
+  TOKEN=$(curl -s --max-time 10 -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' \
+    -d '{"email":"admin@eshop.com","password":"Admin123!"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])' 2>/dev/null)
+  ORDERS=$(curl -s --max-time 60 http://localhost:3000/api/admin/orders -H "Authorization: Bearer $TOKEN" \
+    | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))' 2>/dev/null || echo -1)
+fi
+cp "$STATE_DIR/backend.log" "$OUT.backend.log" 2>/dev/null
+cat > "$OUT.meta.json" <<META
+{"plan": "$PLAN", "jmeter_args": "$*", "accounts": $N, "heap": "$HEAPSZ",
+ "started": "$(date -d "@$START" -Iseconds)", "ended": "$(date -d "@$END" -Iseconds)", "wall_s": $((END - START)),
+ "node_pid": $NODE_PID, "node_alive_after": $NODE_ALIVE, "orders_in_db_after": $ORDERS,
+ "jmeter_log_errors": $(grep -cE " ERROR " "$OUT.jmeter.log"), "jmeter_oom": $(grep -c "OutOfMemoryError" "$OUT.jmeter.log"),
+ "mem_avail_before_mb": $A, "listen_overflows": $((LO1 - LO0)), "syn_retrans": $((SR1 - SR0)),
+ "thermal_throttle_events": "$( [ "$TH0" != "?" ] && echo $((TH1 - TH0)) || echo "?" )",
+ "power_profile": "$(powerprofilesctl get 2>/dev/null || echo '?')", "ac_online": "$(rd /sys/class/power_supply/AC/online)",
+ "governor": "$(rd /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor)",
+ "epp": "$(rd /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference)",
+ "no_turbo": "$(rd /sys/devices/system/cpu/intel_pstate/no_turbo)", "hostname": "$(hostname)"}
+META
+cat "$OUT.meta.json"
+[ -e "$OUT.SAFETY_STOP" ] && echo "LƯỢT CHẠY BỊ DỪNG VÌ GIỚI HẠN AN TOÀN: $(cat "$OUT.SAFETY_STOP")"
+scripts/sut.sh stop
+echo "=================== xong $PLAN ($(date -Iseconds)) ==================="
