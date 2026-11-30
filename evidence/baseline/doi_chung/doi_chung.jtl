@@ -1,0 +1,12 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796021006365,53,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,1,http://localhost:3000/api/login,53,0,37
+1796021007507,6,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,6275,178,1,1,http://localhost:3000/api/products?search=Samsung,6,0,0
+1796021011173,6,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,false,"Test failed: text expected to contain /{""id"":9999,""name"":""/",267,168,1,1,http://localhost:3000/api/products/9999,6,0,0
+1796021012627,6,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,1,http://localhost:3000/api/login,6,0,2
+1796021015022,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,false,expect_hit=0 nhưng có kết quả (keyword=Samsung),6275,178,1,1,http://localhost:3000/api/products?search=Samsung,4,0,0
+1796021016603,4,01 POST /api/login,401,Unauthorized,Luồng chính 1-1,text,false,Test failed: code expected to match /200/,314,244,1,1,http://localhost:3000/api/login,4,0,1
+1796021018079,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,1,http://localhost:3000/api/login,5,0,1
+1796021019544,5,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,5503,177,1,1,http://localhost:3000/api/products?search=Laptop,5,0,0
+1796021022473,4,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,479,166,1,1,http://localhost:3000/api/products/58,4,0,0
+1796021024400,4,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,409,1,1,http://localhost:3000/api/cart,4,0,0
+1796021026090,11,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,401,1,1,http://localhost:3000/api/checkout,11,0,0

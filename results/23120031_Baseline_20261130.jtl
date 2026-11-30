@@ -1,0 +1,161 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796020557969,64,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,2,http://localhost:3000/api/login,63,0,42
+1796020558447,6,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,6,0,2
+1796020560797,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,1
+1796020561921,6,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,6,0,1
+1796020560817,5,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,6275,178,1,2,http://localhost:3000/api/products?search=Samsung,5,0,0
+1796020563050,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020563176,5,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,451,165,1,2,http://localhost:3000/api/products/1,5,0,0
+1796020564489,7,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,402,1,2,http://localhost:3000/api/cart,7,0,0
+1796020564738,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020566500,17,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,445,1,2,http://localhost:3000/api/checkout,17,0,0
+1796020567108,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020568938,6,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,6,0,1
+1796020569017,6,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,2,http://localhost:3000/api/login,6,0,1
+1796020570637,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,3486,175,1,2,http://localhost:3000/api/products?search=Dell,4,0,0
+1796020570672,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020572142,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,491,166,1,2,http://localhost:3000/api/products/20,3,0,0
+1796020573178,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,2
+1796020574825,9,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,415,1,2,http://localhost:3000/api/cart,9,0,0
+1796020575395,7,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,7,0,1
+1796020576036,16,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,445,1,2,http://localhost:3000/api/checkout,16,0,0
+1796020576593,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,2
+1796020577777,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,2,http://localhost:3000/api/login,5,0,1
+1796020578912,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020580098,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,2
+1796020580269,5,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,2569,179,1,2,http://localhost:3000/api/products?search=Logitech,4,0,0
+1796020581622,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020581996,4,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,468,166,1,2,http://localhost:3000/api/products/39,3,0,0
+1796020584092,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,2
+1796020584520,4,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,405,1,2,http://localhost:3000/api/cart,3,0,0
+1796020585875,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020586734,13,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,458,1,2,http://localhost:3000/api/checkout,13,0,0
+1796020588832,7,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,7,0,2
+1796020589051,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,2,http://localhost:3000/api/login,5,0,2
+1796020591053,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,1310,175,1,2,http://localhost:3000/api/products?search=Sony,4,0,0
+1796020591780,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020593769,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,479,166,1,2,http://localhost:3000/api/products/58,3,0,0
+1796020594467,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,1
+1796020595679,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,1
+1796020596700,4,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,409,1,2,http://localhost:3000/api/cart,3,0,0
+1796020597542,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020598151,15,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,456,1,2,http://localhost:3000/api/checkout,15,0,0
+1796020599399,6,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,2,http://localhost:3000/api/login,6,0,2
+1796020599422,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020600464,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,1
+1796020600702,5,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,4237,174,1,2,http://localhost:3000/api/products?search=Pro,5,0,0
+1796020601958,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,487,166,1,2,http://localhost:3000/api/products/77,3,0,0
+1796020602185,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020604227,4,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,414,1,2,http://localhost:3000/api/cart,4,0,0
+1796020604594,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020605439,15,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,451,1,2,http://localhost:3000/api/checkout,15,0,0
+1796020607203,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,1
+1796020607492,7,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,2,http://localhost:3000/api/login,7,0,2
+1796020609630,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,5503,177,1,2,http://localhost:3000/api/products?search=Laptop,4,0,0
+1796020609666,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020611731,4,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,499,166,1,2,http://localhost:3000/api/products/96,4,0,0
+1796020612036,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020613911,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,419,1,2,http://localhost:3000/api/cart,3,0,0
+1796020614237,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,1
+1796020616374,12,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,451,1,2,http://localhost:3000/api/checkout,12,0,0
+1796020616571,3,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,3,0,1
+1796020619279,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,652,242,1,2,http://localhost:3000/api/login,5,0,1
+1796020619539,7,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,7,0,2
+1796020621475,6,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,1
+1796020621585,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,1543,177,1,2,http://localhost:3000/api/products?search=iphone,4,0,0
+1796020623027,4,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,510,167,1,2,http://localhost:3000/api/products/115,4,0,0
+1796020624063,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020625400,4,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,426,1,2,http://localhost:3000/api/cart,4,0,0
+1796020626495,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020627874,3,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,3,0,0
+1796020628315,23,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,458,1,2,http://localhost:3000/api/checkout,23,0,0
+1796020629356,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020630237,4,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,2,http://localhost:3000/api/login,4,0,1
+1796020630572,4,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020632219,5,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,5,0,1
+1796020633175,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,450,178,1,2,http://localhost:3000/api/products?search=macbook,4,0,0
+1796020633509,8,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,8,0,1
+1796020635141,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,476,167,1,2,http://localhost:3000/api/products/134,3,0,0
+1796020635672,14,01x POST /api/login (sai mật khẩu),401,Unauthorized,Đăng nhập sai 2-1,text,true,,314,240,1,2,http://localhost:3000/api/login,14,0,1
+1796020636409,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,410,1,2,http://localhost:3000/api/cart,3,0,0
+1796020637984,3,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,3,0,1
+1796020638996,16,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,439,1,2,http://localhost:3000/api/checkout,16,0,0
+1796020639200,5,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,5,0,2
+1796020641034,4,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,2,http://localhost:3000/api/login,4,0,1
+1796020641914,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020642579,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,6275,178,1,2,http://localhost:3000/api/products?search=SAMSUNG,4,0,0
+1796020643499,5,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,5,0,1
+1796020644133,4,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,484,167,1,2,http://localhost:3000/api/products/153,4,0,0
+1796020645294,5,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,5,0,2
+1796020645875,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,415,1,2,http://localhost:3000/api/cart,3,0,0
+1796020646888,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020647050,16,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,312,448,1,2,http://localhost:3000/api/checkout,16,0,0
+1796020648956,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020649562,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,2,http://localhost:3000/api/login,5,0,2
+1796020650744,5,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,5,0,2
+1796020650848,5,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,5861,179,1,2,http://localhost:3000/api/products?search=tai+nghe,5,0,0
+1796020652211,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,496,167,1,2,http://localhost:3000/api/products/172,3,0,0
+1796020653656,6,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,6,0,1
+1796020654608,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,420,1,2,http://localhost:3000/api/cart,3,0,0
+1796020655765,3,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,3,0,1
+1796020656307,16,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,465,1,2,http://localhost:3000/api/checkout,16,0,0
+1796020657873,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020658382,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,2,http://localhost:3000/api/login,5,0,1
+1796020660409,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020660471,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,5990,189,1,2,http://localhost:3000/api/products?search=B%C3%A0n+ph%C3%ADm,4,0,0
+1796020661911,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,2
+1796020663318,5,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,497,167,1,2,http://localhost:3000/api/products/191,5,0,0
+1796020664450,5,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,5,0,2
+1796020664608,4,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,421,1,2,http://localhost:3000/api/cart,4,0,0
+1796020665965,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,2
+1796020666635,11,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,466,1,2,http://localhost:3000/api/checkout,11,0,0
+1796020666973,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020668165,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,2,http://localhost:3000/api/login,4,0,1
+1796020669185,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,2
+1796020669674,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,5796,202,1,2,http://localhost:3000/api/products?search=%C4%90i%E1%BB%87n+tho%E1%BA%A1i,4,0,0
+1796020672115,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020672581,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,467,165,1,2,http://localhost:3000/api/products/5,3,0,0
+1796020674607,3,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,3,0,1
+1796020675508,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,412,1,2,http://localhost:3000/api/cart,3,0,0
+1796020677418,4,01x POST /api/login (sai mật khẩu),403,Forbidden,Đăng nhập sai 2-1,text,true,,342,240,1,2,http://localhost:3000/api/login,4,0,1
+1796020678485,11,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,473,1,1,http://localhost:3000/api/checkout,11,0,0
+1796020680559,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,1,http://localhost:3000/api/login,5,0,2
+1796020682874,5,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,6185,204,1,1,http://localhost:3000/api/products?search=Chu%E1%BB%99t+kh%C3%B4ng+d%C3%A2y,5,0,0
+1796020685094,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,493,166,1,1,http://localhost:3000/api/products/24,3,0,0
+1796020687392,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,418,1,1,http://localhost:3000/api/cart,3,0,0
+1796020689047,14,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,467,1,1,http://localhost:3000/api/checkout,14,0,0
+1796020690440,4,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,1,http://localhost:3000/api/login,4,0,1
+1796020691600,3,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,5990,188,1,1,http://localhost:3000/api/products?search=ph%C3%ADm+c%C6%A1,3,0,0
+1796020693555,4,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,482,166,1,1,http://localhost:3000/api/products/43,4,0,0
+1796020695907,7,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,414,1,1,http://localhost:3000/api/cart,7,0,0
+1796020698771,12,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,471,1,1,http://localhost:3000/api/checkout,12,0,0
+1796020701243,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,1,http://localhost:3000/api/login,5,0,2
+1796020703931,3,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,717,181,1,1,http://localhost:3000/api/products?search=Galaxy+S24,3,0,0
+1796020705681,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,477,166,1,1,http://localhost:3000/api/products/62,3,0,0
+1796020707173,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,410,1,1,http://localhost:3000/api/cart,3,0,0
+1796020708231,13,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,468,1,1,http://localhost:3000/api/checkout,13,0,0
+1796020710198,4,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,1,http://localhost:3000/api/login,4,0,1
+1796020712939,4,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,469,182,1,1,http://localhost:3000/api/products?search=Keychron+Q1,4,0,0
+1796020715207,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,481,166,1,1,http://localhost:3000/api/products/81,3,0,0
+1796020717632,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,413,1,1,http://localhost:3000/api/cart,3,0,0
+1796020719506,14,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,465,1,1,http://localhost:3000/api/checkout,14,0,0
+1796020721957,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,1,http://localhost:3000/api/login,5,0,1
+1796020723609,3,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,896,180,1,1,http://localhost:3000/api/products?search=iPhone+15,3,0,0
+1796020725208,5,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,492,167,1,1,http://localhost:3000/api/products/100,4,0,0
+1796020727183,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,418,1,1,http://localhost:3000/api/cart,3,0,0
+1796020729397,10,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,465,1,1,http://localhost:3000/api/checkout,10,0,0
+1796020732025,4,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,1,http://localhost:3000/api/login,4,0,1
+1796020734232,6,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,696,179,1,1,http://localhost:3000/api/products?search=Inspiron,5,0,0
+1796020735908,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,508,167,1,1,http://localhost:3000/api/products/119,3,0,0
+1796020738615,4,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,427,1,1,http://localhost:3000/api/cart,4,0,0
+1796020741574,16,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,473,1,1,http://localhost:3000/api/checkout,16,0,0
+1796020743447,7,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,1,http://localhost:3000/api/login,7,0,1
+1796020744553,3,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,267,185,1,1,http://localhost:3000/api/products?search=khongcosanpham,3,0,0
+1796020747181,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,474,167,1,1,http://localhost:3000/api/products/138,3,0,0
+1796020749516,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,409,1,1,http://localhost:3000/api/cart,3,0,0
+1796020752469,10,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,462,1,1,http://localhost:3000/api/checkout,10,0,0
+1796020755127,5,01 POST /api/login,200,OK,Luồng chính 1-1,text,true,,655,242,1,1,http://localhost:3000/api/login,4,0,1
+1796020756772,3,02 GET /api/products?search=,200,OK,Luồng chính 1-1,text,true,,267,177,1,1,http://localhost:3000/api/products?search=xyz123,3,0,0
+1796020758814,3,03 GET /api/products/{id},200,OK,Luồng chính 1-1,text,true,,518,167,1,1,http://localhost:3000/api/products/157,3,0,0
+1796020761510,3,04 POST /api/cart,200,OK,Luồng chính 1-1,text,true,,294,432,1,1,http://localhost:3000/api/cart,3,0,0
+1796020763532,13,05 POST /api/checkout,200,OK,Luồng chính 1-1,text,true,,313,464,1,1,http://localhost:3000/api/checkout,13,0,0

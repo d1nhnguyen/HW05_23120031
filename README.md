@@ -18,7 +18,7 @@ Backend chạy tại `http://localhost:3000`.
 
 | Thư mục | Nội dung |
 |---|---|
-| `test-plans/` | 3 test plan: `23120031_Load_YYYYMMDD.jmx`, `23120031_Stress_YYYYMMDD.jmx`, `23120031_Spike_YYYYMMDD.jmx` |
+| `test-plans/` | Test plan: `23120031_{Baseline,Load,Stress,Spike}_YYYYMMDD.jmx`, và hai file dùng chung `fragment_workflow.jmx`, `fragment_lockout.jmx` |
 | `data/` | File CSV đầu vào (tài khoản, từ khóa tìm kiếm, sản phẩm, thông tin đặt hàng) |
 | `results/` | Log thô `.jtl` của từng lần chạy |
 | `reports/` | Thư mục HTML report của từng kịch bản |
@@ -29,6 +29,27 @@ Backend chạy tại `http://localhost:3000`.
 | `bugs/` | Bug report và ảnh chụp GitHub Issues |
 | `scripts/` | Script bật/reset SUT, reset lockout, chạy JMeter |
 | `git_commit_log.txt` | Git commit log (xuất trước khi nộp) |
+
+## Cách chạy
+
+Cần Apache JMeter 5.6.3 (không cần plugin), Node.js, Python 3 và mã nguồn SUT. Mặc định SUT nằm ở `../../eshop-sut-main` tính từ gốc repo; đặt biến `SUT_DIR` nếu ở chỗ khác.
+
+```
+scripts/sut.sh reset                 # bật backend với dữ liệu gốc
+python3 scripts/seed.py 1000         # nạp tài khoản và sản phẩm test
+jmeter -n -t test-plans/23120031_Baseline_20261130.jmx -l results/baseline.jtl -e -o reports/baseline
+```
+
+Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_lockout.jmx` bằng Include Controller, nên hai file này phải nằm cùng thư mục với test plan. Dữ liệu test mất khi backend khởi động lại, nên phải chạy `reset` rồi `seed.py` trước mỗi lần chạy test.
+
+## Báo cáo theo từng bước
+
+| Bước | Báo cáo |
+|---|---|
+| Cấu hình máy | [report/00_hardware.md](report/00_hardware.md) |
+| Khảo sát endpoint | [report/01_khao_sat_endpoint.md](report/01_khao_sat_endpoint.md) |
+| Dữ liệu test | [report/02_du_lieu_test.md](report/02_du_lieu_test.md) |
+| Workflow và baseline | [report/03_workflow_baseline.md](report/03_workflow_baseline.md) |
 
 ## Test summary
 
