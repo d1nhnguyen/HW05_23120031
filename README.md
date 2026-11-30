@@ -50,6 +50,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Khảo sát endpoint | [report/01_khao_sat_endpoint.md](report/01_khao_sat_endpoint.md) |
 | Dữ liệu test | [report/02_du_lieu_test.md](report/02_du_lieu_test.md) |
 | Workflow và baseline | [report/03_workflow_baseline.md](report/03_workflow_baseline.md) |
+| Dò điểm gãy | [report/04_do_diem_gay.md](report/04_do_diem_gay.md) |
 
 ## Test summary
 

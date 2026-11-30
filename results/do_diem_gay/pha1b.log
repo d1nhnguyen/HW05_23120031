@@ -1,0 +1,46 @@
+=================== pha1b_vu0800 (2026-11-30T14:30:18+07:00) ===================
+backend: không chạy
+backend: đã bật, PID 224350, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+summary =  46626 in 00:02:27 =  316.4/s Avg:     5 Min:     0 Max:   101 Err:     0 (0.00%)
+summary =  58646 in 00:02:57 =  330.7/s Avg:     5 Min:     0 Max:   101 Err:     0 (0.00%)
+summary =  61942 in 00:03:06 =  333.1/s Avg:     4 Min:     0 Max:   101 Err:     0 (0.00%)
+... end of run
+đơn hàng trong DB sau khi chạy: 12034; backend còn sống: true; dòng ERROR trong jmeter.log: 0
+lỗi cao nhất của một bước (%), request/giây, p95 lớn nhất (ms): 0.00 399.3 31
+=================== pha1b_vu1500 (2026-11-30T14:33:43+07:00) ===================
+backend: đã dừng (PID 224350)
+backend: đã bật, PID 225563, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+summary =  91438 in 00:02:33 =  596.9/s Avg:     6 Min:     0 Max:   392 Err:     0 (0.00%)
+summary = 113883 in 00:03:03 =  621.7/s Avg:     6 Min:     0 Max:   392 Err:     0 (0.00%)
+summary = 115868 in 00:03:06 =  621.7/s Avg:     6 Min:     0 Max:   392 Err:     0 (0.00%)
+... end of run
+đơn hàng trong DB sau khi chạy: 22541; backend còn sống: true; dòng ERROR trong jmeter.log: 0
+lỗi cao nhất của một bước (%), request/giây, p95 lớn nhất (ms): 0.00 746.4 37
+=================== pha1b_vu2000 (2026-11-30T14:37:07+07:00) ===================
+backend: đã dừng (PID 225563)
+backend: đã bật, PID 229279, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+summary =  96274 in 00:02:08 =  751.6/s Avg:    14 Min:     0 Max:  1334 Err:     0 (0.00%)
+summary = 123356 in 00:02:38 =  780.3/s Avg:    64 Min:     0 Max:  3504 Err:     0 (0.00%)
+summary = 147890 in 00:03:07 =  791.1/s Avg:   101 Min:     0 Max:  3912 Err:     0 (0.00%)
+... end of run
+đơn hàng trong DB sau khi chạy: 28441; backend còn sống: true; dòng ERROR trong jmeter.log: 0
+lỗi cao nhất của một bước (%), request/giây, p95 lớn nhất (ms): 0.00 941.0 2563
+=================== pha1b_vu2900 (2026-11-30T14:40:33+07:00) ===================
+backend: đã dừng (PID 229279)
+backend: đã bật, PID 233349, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+summary = 114024 in 00:02:11 =  868.5/s Avg:   478 Min:     0 Max:  7903 Err:   131 (0.11%)
+summary = 143959 in 00:02:41 =  893.2/s Avg:   572 Min:     0 Max:  7903 Err:   258 (0.18%)
+summary = 172785 in 00:03:09 =  914.1/s Avg:   625 Min:     0 Max:  7903 Err:   455 (0.26%)
+... end of run
+đơn hàng trong DB sau khi chạy: 33545; backend còn sống: true; dòng ERROR trong jmeter.log: 0
+lỗi cao nhất của một bước (%), request/giây, p95 lớn nhất (ms): 1.72 1032.2 5637
+backend: đã dừng (PID 233349)
+=================== xong đợt pha1b (2026-11-30T14:44:03+07:00) ===================

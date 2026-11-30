@@ -1,0 +1,39 @@
+=================== pha3_vu2200 (2026-11-30T15:00:45+07:00) ===================
+backend: không chạy
+backend: đã bật, PID 245759, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+summary = 127220 in 00:02:29 =  853.6/s Avg:    51 Min:     0 Max:  3051 Err:     0 (0.00%)
+summary = 154899 in 00:02:59 =  865.1/s Avg:   112 Min:     0 Max:  4237 Err:     0 (0.00%)
+summary = 162909 in 00:03:07 =  869.6/s Avg:   109 Min:     0 Max:  4237 Err:     0 (0.00%)
+... end of run
+đơn hàng trong DB sau khi chạy: 31576; backend còn sống: true; dòng ERROR trong jmeter.log: 0
+hàng chờ accept bị tràn trong mức này: 2220 lần; SYN gửi lại: 2185
+lỗi cao nhất của một bước (%), request/giây, p95 lớn nhất (ms): 0.00 1030.2 2339
+=================== pha3_vu2400 (2026-11-30T15:04:13+07:00) ===================
+backend: đã dừng (PID 245759)
+backend: đã bật, PID 248515, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+summary = 144045 in 00:02:32 =  945.7/s Avg:    24 Min:     0 Max:   734 Err:     0 (0.00%)
+summary = 179237 in 00:03:02 =  983.1/s Avg:    30 Min:     0 Max:  1573 Err:     0 (0.00%)
+summary = 183512 in 00:03:07 =  980.9/s Avg:    36 Min:     0 Max:  2378 Err:     0 (0.00%)
+... end of run
+đơn hàng trong DB sau khi chạy: 35857; backend còn sống: true; dòng ERROR trong jmeter.log: 0
+hàng chờ accept bị tràn trong mức này: 37 lần; SYN gửi lại: 37
+lỗi cao nhất của một bước (%), request/giây, p95 lớn nhất (ms): 0.00 1179.2 583
+=================== pha3_vu2600 (2026-11-30T15:07:39+07:00) ===================
+backend: đã dừng (PID 248515)
+backend: đã bật, PID 251213, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+summary = 143672 in 00:02:36 =  918.4/s Avg:   248 Min:     0 Max:  5793 Err:     0 (0.00%)
+summary = 172882 in 00:03:06 =  927.6/s Avg:   342 Min:     0 Max:  5793 Err:     0 (0.00%)
+summary = 173148 in 00:03:07 =  924.3/s Avg:   341 Min:     0 Max:  5793 Err:     0 (0.00%)
+... end of run
+đơn hàng trong DB sau khi chạy: 34092; backend còn sống: true; dòng ERROR trong jmeter.log: 0
+hàng chờ accept bị tràn trong mức này: 13546 lần; SYN gửi lại: 12714
+lỗi cao nhất của một bước (%), request/giây, p95 lớn nhất (ms): 0.00 1088.1 4350
+backend: đã dừng (PID 251213)
+=================== xong đợt pha3 (2026-11-30T15:11:05+07:00) ===================
+pha3 exit 0

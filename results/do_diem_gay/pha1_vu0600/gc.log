@@ -1,0 +1,23 @@
+[2026-11-30T14:20:15.037+0700][0.002s] Using G1
+[2026-11-30T14:20:15.667+0700][0.632s] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 52M->12M(1024M) 4.106ms
+[2026-11-30T14:20:15.965+0700][0.930s] GC(1) Pause Young (Concurrent Start) (Metadata GC Threshold) 47M->18M(1024M) 4.355ms
+[2026-11-30T14:20:15.965+0700][0.930s] GC(2) Concurrent Mark Cycle
+[2026-11-30T14:20:15.972+0700][0.937s] GC(2) Pause Remark 18M->18M(1024M) 1.389ms
+[2026-11-30T14:20:15.974+0700][0.939s] GC(2) Pause Cleanup 18M->18M(1024M) 0.103ms
+[2026-11-30T14:20:15.977+0700][0.942s] GC(2) Concurrent Mark Cycle 11.766ms
+[2026-11-30T14:20:16.110+0700][1.075s] GC(3) Pause Full (System.gc()) 29M->18M(1024M) 12.447ms
+[2026-11-30T14:20:16.270+0700][1.235s] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 69M->26M(1024M) 3.748ms
+[2026-11-30T14:20:16.434+0700][1.399s] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 79M->38M(1024M) 6.611ms
+[2026-11-30T14:20:16.577+0700][1.542s] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 90M->52M(1024M) 6.976ms
+[2026-11-30T14:20:16.721+0700][1.686s] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 114M->69M(1024M) 10.386ms
+[2026-11-30T14:20:18.902+0700][3.867s] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 140M->88M(1024M) 9.748ms
+[2026-11-30T14:20:22.035+0700][7.000s] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 172M->97M(1024M) 16.553ms
+[2026-11-30T14:20:37.601+0700][22.566s] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 189M->110M(1024M) 13.621ms
+[2026-11-30T14:20:49.314+0700][34.279s] GC(11) Pause Young (Normal) (G1 Evacuation Pause) 235M->120M(1024M) 14.012ms
+[2026-11-30T14:20:59.730+0700][44.695s] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 267M->128M(1024M) 16.446ms
+[2026-11-30T14:21:08.508+0700][53.473s] GC(13) Pause Young (Normal) (G1 Evacuation Pause) 284M->136M(1024M) 8.578ms
+[2026-11-30T14:21:20.209+0700][65.174s] GC(14) Pause Young (Normal) (G1 Evacuation Pause) 371M->144M(1024M) 9.421ms
+[2026-11-30T14:21:45.581+0700][90.546s] GC(15) Pause Young (Normal) (G1 Evacuation Pause) 654M->145M(1024M) 14.439ms
+[2026-11-30T14:22:14.921+0700][119.886s] GC(16) Pause Young (Normal) (G1 Evacuation Pause) 731M->145M(1024M) 10.517ms
+[2026-11-30T14:22:44.377+0700][149.342s] GC(17) Pause Young (Normal) (G1 Evacuation Pause) 731M->145M(1024M) 14.273ms
+[2026-11-30T14:23:13.891+0700][178.856s] GC(18) Pause Young (Normal) (G1 Evacuation Pause) 731M->144M(1024M) 15.305ms

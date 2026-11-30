@@ -1,0 +1,15 @@
+=================== cuoi2_vu0050 (2026-11-30T15:11:05+07:00) ===================
+backend: không chạy
+backend: đã bật, PID 254185, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+summary =   2792 in 00:02:17 =   20.4/s Avg:     4 Min:     0 Max:    33 Err:     0 (0.00%)
+summary =   3580 in 00:02:47 =   21.5/s Avg:     4 Min:     0 Max:    33 Err:     0 (0.00%)
+summary =   4056 in 00:03:05 =   21.9/s Avg:     4 Min:     0 Max:    33 Err:     0 (0.00%)
+... end of run
+đơn hàng trong DB sau khi chạy: 753; backend còn sống: true; dòng ERROR trong jmeter.log: 0
+hàng chờ accept bị tràn trong mức này: 0 lần; SYN gửi lại: 0
+lỗi cao nhất của một bước (%), request/giây, p95 lớn nhất (ms): 0.00 25.1 14
+backend: đã dừng (PID 254185)
+=================== xong đợt cuoi2 (2026-11-30T15:14:22+07:00) ===================
+cuoi2 exit 0

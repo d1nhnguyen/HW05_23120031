@@ -1,0 +1,71 @@
+Cửa sổ đo: 120 giây sau 60 giây ramp-up. Thời gian tính bằng ms.
+
+### Tổng quan theo mức
+
+| Mức | VU | Request/giây (5 bước) | Vòng/giây | Request/giây mỗi VU | Lỗi cao nhất của một bước (%) | p95 lớn nhất (ms) | Bước có p95 lớn nhất |
+|---|---|---|---|---|---|---|---|
+| pha1_vu0200 | 200 | 99.8 | 19.99 | 0.499 | 0.00 | 14 | 05 checkout |
+
+### Trung vị theo bước (ms)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1_vu0200 | 3 | 2 | 2 | 2 | 8 | 2 |
+
+### p95 theo bước (ms)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1_vu0200 | 9 | 7 | 7 | 2 | 14 | 6 |
+
+### p99 theo bước (ms)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1_vu0200 | 14 | 12 | 13 | 3 | 18 | 10 |
+
+### Throughput theo bước (request/giây)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1_vu0200 | 20.0 | 19.9 | 20.0 | 19.9 | 19.9 | 0.9 |
+
+### Tỉ lệ lỗi theo bước: số lỗi / số mẫu của bước (%)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1_vu0200 | 0/2399 (0.00) | 0/2394 (0.00) | 0/2402 (0.00) | 0/2391 (0.00) | 0/2388 (0.00) | 0/114 (0.00) |
+
+### Loại lỗi
+
+Không có mẫu lỗi nào trong cửa sổ đo của các mức này.
+
+### Tài nguyên của backend (node)
+
+| Mức | CPU tiến trình TB / max (%) | CPU luồng chính TB / max (%) | RSS đầu → cuối cửa sổ (MB) | RSS max (MB) | Ghi đĩa TB (kB/giây) | Lời gọi ghi TB (/giây) |
+|---|---|---|---|---|---|---|
+| pha1_vu0200 | 22.2 / 35.0 | 16.1 / 20.0 | 102 → 104 | 104 | 641 | 591 |
+
+### Tài nguyên của JMeter (java) và toàn máy
+
+| Mức | CPU java TB / max (%) | RSS java max (MB) | Luồng java max | CPU máy bận TB / max (% của 8 lõi) | iowait TB / max (%) | RAM khả dụng min (MB) | Xung nhịp TB (MHz) | Nhiệt độ max (°C) | CPU tiến trình khác TB / max (% một lõi) | Hàng chờ accept tràn (lần) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pha1_vu0200 | 14.9 / 69.0 | 842 | 234 | 6.1 / 11.6 | 1.1 / 1.6 | 8937 | 910 | 83 | 12 / 59 | chưa ghi |
+
+### Sức khỏe của máy sinh tải: quãng nghỉ thực tế giữa các mẫu (cấu hình 1000-3000 ms, trung bình 2000)
+
+| Mức | Số thread thấy trong cửa sổ | Số quãng nghỉ | Trung bình | Trung vị | p95 | p99 | Max | Connect TB bước 01 (ms) |
+|---|---|---|---|---|---|---|---|---|
+| pha1_vu0200 | 200 | 11774 | 1996 | 1993 | 2904 | 2981 | 3001 | 0.4 |
+
+### Chi tiết mức pha1_vu0200
+
+| Bước | Mẫu | Request/giây | Trung vị | p95 | p99 | Max | Lỗi | Lỗi (%) | Mã trả về |
+|---|---|---|---|---|---|---|---|---|---|
+| 01 login | 2399 | 20.0 | 3 | 9 | 14 | 19 | 0 | 0.00 | {'200': 2399} |
+| 02 search | 2394 | 19.9 | 2 | 7 | 12 | 17 | 0 | 0.00 | {'200': 2394} |
+| 03 detail | 2402 | 20.0 | 2 | 7 | 13 | 21 | 0 | 0.00 | {'200': 2402} |
+| 04 cart | 2391 | 19.9 | 2 | 2 | 3 | 17 | 0 | 0.00 | {'200': 2391} |
+| 05 checkout | 2388 | 19.9 | 8 | 14 | 18 | 25 | 0 | 0.00 | {'200': 2388} |
+| 01x login sai | 114 | 0.9 | 2 | 6 | 10 | 13 | 0 | 0.00 | {'403': 114} |
+

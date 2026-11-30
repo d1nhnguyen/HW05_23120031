@@ -1,0 +1,71 @@
+Cửa sổ đo: 120 giây sau 60 giây ramp-up. Thời gian tính bằng ms.
+
+### Tổng quan theo mức
+
+| Mức | VU | Request/giây (5 bước) | Vòng/giây | Request/giây mỗi VU | Lỗi cao nhất của một bước (%) | p95 lớn nhất (ms) | Bước có p95 lớn nhất |
+|---|---|---|---|---|---|---|---|
+| pha1b_vu2900 | 2900 | 1032.2 | 210.45 | 0.356 | 1.72 | 5637 | 01 login |
+
+### Trung vị theo bước (ms)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1b_vu2900 | 1300 | 1 | 1 | 18 | 1645 | 5 |
+
+### p95 theo bước (ms)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1b_vu2900 | 5637 | 46 | 476 | 736 | 3803 | 6691 |
+
+### p99 theo bước (ms)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1b_vu2900 | 6574 | 1143 | 2336 | 1266 | 4265 | 7204 |
+
+### Throughput theo bước (request/giây)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1b_vu2900 | 210.4 | 215.6 | 204.3 | 199.6 | 202.3 | 0.6 |
+
+### Tỉ lệ lỗi theo bước: số lỗi / số mẫu của bước (%)
+
+| Mức | 01 login | 02 search | 03 detail | 04 cart | 05 checkout | 01x login sai |
+|---|---|---|---|---|---|---|
+| pha1b_vu2900 | 434/25254 (1.72) | 0/25875 (0.00) | 0/24515 (0.00) | 0/23947 (0.00) | 0/24271 (0.00) | 0/69 (0.00) |
+
+### Loại lỗi
+
+- pha1b_vu2900 | 01 login | 434 mẫu | mã `Non HTTP response code: org.apache.http.conn.ConnectTimeoutE` | Test failed: code expected to match /200/
+
+### Tài nguyên của backend (node)
+
+| Mức | CPU tiến trình TB / max (%) | CPU luồng chính TB / max (%) | RSS đầu → cuối cửa sổ (MB) | RSS max (MB) | Ghi đĩa TB (kB/giây) | Lời gọi ghi TB (/giây) |
+|---|---|---|---|---|---|---|
+| pha1b_vu2900 | 55.0 / 134.0 | 39.5 / 94.0 | 167 → 208 | 208 | 6574 | 4604 |
+
+### Tài nguyên của JMeter (java) và toàn máy
+
+| Mức | CPU java TB / max (%) | RSS java max (MB) | Luồng java max | CPU máy bận TB / max (% của 8 lõi) | iowait TB / max (%) | RAM khả dụng min (MB) | Xung nhịp TB (MHz) | Nhiệt độ max (°C) | CPU tiến trình khác TB / max (% một lõi) | Hàng chờ accept tràn (lần) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pha1b_vu2900 | 28.7 / 82.0 | 2521 | 2933 | 17.6 / 51.6 | 5.8 / 11.0 | 5159 | 2989 | 97 | 57 / 367 | chưa ghi |
+
+### Sức khỏe của máy sinh tải: quãng nghỉ thực tế giữa các mẫu (cấu hình 1000-3000 ms, trung bình 2000)
+
+| Mức | Số thread thấy trong cửa sổ | Số quãng nghỉ | Trung bình | Trung vị | p95 | p99 | Max | Connect TB bước 01 (ms) |
+|---|---|---|---|---|---|---|---|---|
+| pha1b_vu2900 | 2900 | 120962 | 1997 | 1998 | 2896 | 2980 | 3018 | 974.7 |
+
+### Chi tiết mức pha1b_vu2900
+
+| Bước | Mẫu | Request/giây | Trung vị | p95 | p99 | Max | Lỗi | Lỗi (%) | Mã trả về |
+|---|---|---|---|---|---|---|---|---|---|
+| 01 login | 25254 | 210.4 | 1300 | 5637 | 6574 | 7692 | 434 | 1.72 | {'200': 24820, 'Non HTTP response code: org.apache.http.': 434} |
+| 02 search | 25875 | 215.6 | 1 | 46 | 1143 | 4339 | 0 | 0.00 | {'200': 25875} |
+| 03 detail | 24515 | 204.3 | 1 | 476 | 2336 | 4458 | 0 | 0.00 | {'200': 24515} |
+| 04 cart | 23947 | 199.6 | 18 | 736 | 1266 | 2111 | 0 | 0.00 | {'200': 23947} |
+| 05 checkout | 24271 | 202.3 | 1645 | 3803 | 4265 | 4617 | 0 | 0.00 | {'200': 24271} |
+| 01x login sai | 69 | 0.6 | 5 | 6691 | 7204 | 7204 | 0 | 0.00 | {'403': 69} |
+

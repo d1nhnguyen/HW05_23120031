@@ -1,0 +1,12 @@
+[2026-11-30T14:57:02.587+0700][0.002s] Using G1
+[2026-11-30T14:57:03.192+0700][0.606s] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 52M->11M(1024M) 5.464ms
+[2026-11-30T14:57:03.493+0700][0.908s] GC(1) Pause Young (Concurrent Start) (Metadata GC Threshold) 46M->18M(1024M) 4.547ms
+[2026-11-30T14:57:03.493+0700][0.908s] GC(2) Concurrent Mark Cycle
+[2026-11-30T14:57:03.500+0700][0.915s] GC(2) Pause Remark 18M->18M(1024M) 1.014ms
+[2026-11-30T14:57:03.503+0700][0.917s] GC(2) Pause Cleanup 18M->18M(1024M) 0.125ms
+[2026-11-30T14:57:03.506+0700][0.920s] GC(2) Concurrent Mark Cycle 12.884ms
+[2026-11-30T14:57:03.644+0700][1.059s] GC(3) Pause Full (System.gc()) 29M->18M(1024M) 13.184ms
+[2026-11-30T14:57:07.241+0700][4.655s] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 69M->26M(1024M) 3.644ms
+[2026-11-30T14:57:07.576+0700][4.991s] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 76M->30M(1024M) 5.572ms
+[2026-11-30T14:57:52.968+0700][50.382s] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 96M->35M(1024M) 8.268ms
+[2026-11-30T14:58:31.275+0700][88.690s] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 104M->36M(1024M) 7.900ms

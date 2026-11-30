@@ -1,0 +1,214 @@
+[
+ {
+  "dir": "results/do_diem_gay/pha1b_vu2900",
+  "meta": {
+   "label": "pha1b_vu2900",
+   "run": "pha1b",
+   "vu": 2900,
+   "accounts": 3000,
+   "heap": "2g",
+   "ramp_s": 60,
+   "hold_s": 120,
+   "duration_s": 185,
+   "started": "2026-11-30T14:40:47+07:00",
+   "wall_s": 192,
+   "node_pid": 233349,
+   "node_alive_after": true,
+   "orders_in_db_after": 33545,
+   "jmeter_log_errors": 0,
+   "jmeter_oom": 0,
+   "mem_avail_before_mb": 7809
+  },
+  "t0": 1796024450315,
+  "total_samples": 172785,
+  "window_samples": 123931,
+  "steps": {
+   "01 POST /api/login": {
+    "n": 25254,
+    "rps": 210.45,
+    "median": 1300,
+    "p95": 5637,
+    "p99": 6574,
+    "max": 7692,
+    "errors": 434,
+    "err_pct": 1.7185396372851824,
+    "error_types": [
+     [
+      "Non HTTP response code: org.apache.http.conn.ConnectTimeoutE",
+      "Test failed: code expected to match /200/",
+      434
+     ]
+    ],
+    "codes": {
+     "200": 24820,
+     "Non HTTP response code: org.apache.http.": 434
+    },
+    "connect_avg": 974.6542329927933
+   },
+   "02 GET /api/products?search=": {
+    "n": 25875,
+    "rps": 215.625,
+    "median": 1,
+    "p95": 46,
+    "p99": 1143,
+    "max": 4339,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "200": 25875
+    },
+    "connect_avg": 0
+   },
+   "03 GET /api/products/{id}": {
+    "n": 24515,
+    "rps": 204.29166666666666,
+    "median": 1,
+    "p95": 476,
+    "p99": 2336,
+    "max": 4458,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "200": 24515
+    },
+    "connect_avg": 0
+   },
+   "04 POST /api/cart": {
+    "n": 23947,
+    "rps": 199.55833333333334,
+    "median": 18,
+    "p95": 736,
+    "p99": 1266,
+    "max": 2111,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "200": 23947
+    },
+    "connect_avg": 0
+   },
+   "05 POST /api/checkout": {
+    "n": 24271,
+    "rps": 202.25833333333333,
+    "median": 1645,
+    "p95": 3803,
+    "p99": 4265,
+    "max": 4617,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "200": 24271
+    },
+    "connect_avg": 0
+   },
+   "01x POST /api/login (sai mật khẩu)": {
+    "n": 69,
+    "rps": 0.575,
+    "median": 5,
+    "p95": 6691,
+    "p99": 7204,
+    "max": 7204,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "403": 69
+    },
+    "connect_avg": 74.07246376811594
+   }
+  },
+  "main_rps": 1032.1833333333334,
+  "iter_per_s": 210.45,
+  "orders_per_s": 202.25833333333333,
+  "active_threads_max": 2902,
+  "gap": {
+   "n": 120962,
+   "mean": 1997.4277955060268,
+   "median": 1998,
+   "p95": 2896,
+   "p99": 2980,
+   "max": 3018
+  },
+  "main_threads_seen": 2900,
+  "res": {
+   "node_cpu": {
+    "avg": 54.983333333333334,
+    "max": 134.0,
+    "min": 8.0
+   },
+   "node_main_cpu": {
+    "avg": 39.516666666666666,
+    "max": 94.0,
+    "min": 1.0
+   },
+   "node_rss_kb": {
+    "avg": 194079.1,
+    "max": 213344.0,
+    "min": 171004.0
+   },
+   "node_write_kb": {
+    "avg": 6574.266666666666,
+    "max": 13412.0,
+    "min": 192.0
+   },
+   "node_syscw": {
+    "avg": 4603.808333333333,
+    "max": 5992.0,
+    "min": 2454.0
+   },
+   "java_cpu": {
+    "avg": 28.7,
+    "max": 82.0,
+    "min": 4.0
+   },
+   "java_rss_kb": {
+    "avg": 2446544.8,
+    "max": 2581424.0,
+    "min": 1940024.0
+   },
+   "java_threads": {
+    "avg": 2932.0333333333333,
+    "max": 2933.0,
+    "min": 2932.0
+   },
+   "sys_busy": {
+    "avg": 17.584166666666665,
+    "max": 51.6,
+    "min": 4.7
+   },
+   "sys_iowait": {
+    "avg": 5.805833333333333,
+    "max": 11.0,
+    "min": 0.1
+   },
+   "mem_avail_mb": {
+    "avg": 5683.825,
+    "max": 6230.0,
+    "min": 5159.0
+   },
+   "cpu_mhz": {
+    "avg": 2988.858333333333,
+    "max": 3800.0,
+    "min": 1184.0
+   },
+   "cpu_temp_c": {
+    "avg": 77.73333333333333,
+    "max": 97.0,
+    "min": 67.0
+   },
+   "other_cpu": {
+    "avg": 56.99,
+    "max": 366.8,
+    "min": 3.1999999999999886
+   },
+   "node_rss_first_kb": 171004.0,
+   "node_rss_last_kb": 213344.0,
+   "monitor_rows": 120,
+   "node_alive_rows": 120
+  }
+ }
+]

@@ -1,0 +1,207 @@
+[
+ {
+  "dir": "results/do_diem_gay/pha1_vu0200",
+  "meta": {
+   "label": "pha1_vu0200",
+   "run": "pha1",
+   "vu": 200,
+   "accounts": 1000,
+   "heap": "1g",
+   "ramp_s": 60,
+   "hold_s": 120,
+   "duration_s": 185,
+   "started": "2026-11-30T14:13:41+07:00",
+   "wall_s": 188,
+   "node_pid": 219060,
+   "node_alive_after": true,
+   "orders_in_db_after": 3004,
+   "jmeter_log_errors": 0,
+   "jmeter_oom": 0,
+   "mem_avail_before_mb": 9673
+  },
+  "t0": 1796022824100,
+  "total_samples": 15597,
+  "window_samples": 12088,
+  "steps": {
+   "01 POST /api/login": {
+    "n": 2399,
+    "rps": 19.991666666666667,
+    "median": 3,
+    "p95": 9,
+    "p99": 14,
+    "max": 19,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "200": 2399
+    },
+    "connect_avg": 0.3964151729887453
+   },
+   "02 GET /api/products?search=": {
+    "n": 2394,
+    "rps": 19.95,
+    "median": 2,
+    "p95": 7,
+    "p99": 12,
+    "max": 17,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "200": 2394
+    },
+    "connect_avg": 0
+   },
+   "03 GET /api/products/{id}": {
+    "n": 2402,
+    "rps": 20.016666666666666,
+    "median": 2,
+    "p95": 7,
+    "p99": 13,
+    "max": 21,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "200": 2402
+    },
+    "connect_avg": 0
+   },
+   "04 POST /api/cart": {
+    "n": 2391,
+    "rps": 19.925,
+    "median": 2,
+    "p95": 2,
+    "p99": 3,
+    "max": 17,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "200": 2391
+    },
+    "connect_avg": 0
+   },
+   "05 POST /api/checkout": {
+    "n": 2388,
+    "rps": 19.9,
+    "median": 8,
+    "p95": 14,
+    "p99": 18,
+    "max": 25,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "200": 2388
+    },
+    "connect_avg": 0
+   },
+   "01x POST /api/login (sai mật khẩu)": {
+    "n": 114,
+    "rps": 0.95,
+    "median": 2,
+    "p95": 6,
+    "p99": 10,
+    "max": 13,
+    "errors": 0,
+    "err_pct": 0.0,
+    "error_types": [],
+    "codes": {
+     "403": 114
+    },
+    "connect_avg": 0.37719298245614036
+   }
+  },
+  "main_rps": 99.78333333333333,
+  "iter_per_s": 19.991666666666667,
+  "orders_per_s": 19.9,
+  "active_threads_max": 202,
+  "gap": {
+   "n": 11774,
+   "mean": 1995.9691693562086,
+   "median": 1993,
+   "p95": 2904,
+   "p99": 2981,
+   "max": 3001
+  },
+  "main_threads_seen": 200,
+  "res": {
+   "node_cpu": {
+    "avg": 22.158333333333335,
+    "max": 35.0,
+    "min": 16.0
+   },
+   "node_main_cpu": {
+    "avg": 16.058333333333334,
+    "max": 20.0,
+    "min": 12.0
+   },
+   "node_rss_kb": {
+    "avg": 99003.73333333334,
+    "max": 106340.0,
+    "min": 69496.0
+   },
+   "node_write_kb": {
+    "avg": 640.9,
+    "max": 940.0,
+    "min": 356.0
+   },
+   "node_syscw": {
+    "avg": 590.6666666666666,
+    "max": 892.0,
+    "min": 425.0
+   },
+   "java_cpu": {
+    "avg": 14.95,
+    "max": 69.0,
+    "min": 7.0
+   },
+   "java_rss_kb": {
+    "avg": 612218.2333333333,
+    "max": 861796.0,
+    "min": 446856.0
+   },
+   "java_threads": {
+    "avg": 232.06666666666666,
+    "max": 234.0,
+    "min": 232.0
+   },
+   "sys_busy": {
+    "avg": 6.110833333333333,
+    "max": 11.6,
+    "min": 3.9
+   },
+   "sys_iowait": {
+    "avg": 1.0633333333333335,
+    "max": 1.6,
+    "min": 0.5
+   },
+   "mem_avail_mb": {
+    "avg": 9150.816666666668,
+    "max": 9252.0,
+    "min": 8937.0
+   },
+   "cpu_mhz": {
+    "avg": 910.0583333333333,
+    "max": 2487.0,
+    "min": 593.0
+   },
+   "cpu_temp_c": {
+    "avg": 50.391666666666666,
+    "max": 83.0,
+    "min": 47.0
+   },
+   "other_cpu": {
+    "avg": 11.778333333333334,
+    "max": 59.0,
+    "min": 4.0
+   },
+   "node_rss_first_kb": 104872.0,
+   "node_rss_last_kb": 106088.0,
+   "monitor_rows": 120,
+   "node_alive_rows": 120
+  }
+ }
+]
