@@ -4,7 +4,8 @@ Bước này chạy workflow đã commit ở các mức tải tăng dần để 
 
 - **Thời gian chạy:** 14:07–15:14 ngày 30/11/2026, 19 lượt, trên máy mô tả ở [00_hardware.md](00_hardware.md). JMeter và backend chạy chung máy.
 - **Kết luận ngắn:** backend chạy ổn tới 1800 người dùng ảo (khoảng 900 request/giây). Từ 2000 tới 2400 là vùng không ổn định: có lượt chạy sạch, có lượt sụp. Từ 2600 trở lên lượt nào cũng sụp. Login là bước gãy trước, checkout gãy sau.
-- **Điều chưa kết luận được:** vì sao backend ngừng nhận kết nối kịp trong khi CPU của nó chưa đầy (mục 6.3).
+- **Điều chưa kết luận được:** vì sao request đầu tiên trên một kết nối mới phải chờ lâu trong khi CPU của backend chưa đầy (mục 6.3).
+- **Bản sửa ngày 30/11, 15:30:** mục 6.2 và 6.3 được viết lại sau khi tách thời gian login thành phần mở kết nối và phần sau khi đã kết nối. Bản trước quy login chậm cho việc gửi lại gói SYN; số liệu cho thấy đó là hệ quả đến sau, không phải nguyên nhân ban đầu. Mục 3.4 (chế độ nguồn) là mục mới.
 
 ## 1. Cách dò
 
@@ -247,6 +248,29 @@ Quãng nghỉ thực tế giữa các mẫu trên từng thread, tính từ `.jt
 
 Giới hạn của phép kiểm này: nó cho thấy JMeter gửi đúng nhịp, nhưng **không loại trừ được việc JMeter và backend tranh nhau tài nguyên của cùng một máy** (bộ nhớ đệm CPU, xung nhịp, nhiệt). Một máy sinh tải riêng mới loại trừ được điều đó.
 
+### 3.4 Chế độ nguồn của máy
+
+Đọc lúc 15:24 ngày 30/11/2026, **sau** khi đợt dò kết thúc (15:14). Trạng thái này không được ghi lại trong lúc chạy; tôi giả định nó không đổi trong buổi, và giả định đó chưa được kiểm chứng.
+
+| Thông số | Giá trị | Lệnh |
+|---|---|---|
+| Nguồn điện | Cắm sạc (AC online = 1), pin đầy 100% | `cat /sys/class/power_supply/AC/online`, `.../BAT0/status`, `.../BAT0/capacity` |
+| Hồ sơ nguồn của hệ điều hành | `balanced` (cân bằng); máy có sẵn `performance` nhưng không dùng | `powerprofilesctl get` |
+| Trình điều khiển xung nhịp | `intel_pstate`, trạng thái `active` | `cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver` |
+| Governor (cả 8 CPU) | `powersave` | `cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor` |
+| Ưu tiên năng lượng/hiệu năng | `balance_performance` | `cat .../cpufreq/energy_performance_preference` |
+| Turbo | Bật (`no_turbo` = 0), `max_perf_pct` = 100 | `cat /sys/devices/system/cpu/intel_pstate/no_turbo` |
+| Số lần hạ xung do nhiệt từ lúc bật máy | Lõi 0: 9550; cả gói CPU: 24327 (máy đã bật 5 giờ 38 phút) | `cat /sys/devices/system/cpu/cpu0/thermal_throttle/{core,package}_throttle_count` |
+
+Ý nghĩa đối với kết quả:
+
+- **Máy không chạy ở chế độ hiệu năng cao.** Với governor `powersave` của `intel_pstate`, xung nhịp tăng theo tải; đó là lý do xung nhịp trung bình đi từ khoảng 800 MHz ở 50 VU lên khoảng 2900 MHz ở tải cao (mục 3.2), và là lý do CPU% không so được giữa các mức.
+- **Thời gian đáp ứng ở tải thấp bị kéo dài bởi chính chế độ này.** Trung vị checkout là 12 ms ở 50 VU nhưng chỉ 5 ms ở 1800 VU, tức hệ thống trả lời nhanh hơn khi bận hơn. Ngưỡng "5 lần p95 ở 50 VU" vì vậy dựa trên một mốc đã bị ảnh hưởng.
+- **CPU của máy này có bị hạ xung do nhiệt:** bộ đếm khác 0. Hai bộ đếm cộng dồn từ lúc bật máy và không được lấy trước, sau từng mức, nên **không biết bao nhiêu lần trong số đó xảy ra trong đợt dò**. Nhiệt độ ghi được tới 97 °C ở các mức cao cho thấy khả năng này có thật.
+- Điểm gãy tìm được là của máy này ở chế độ nguồn này. Ở hồ sơ `performance` con số có thể khác.
+
+Từ các lượt chạy sau, `monitor.py` ghi thêm số lần hạ xung do nhiệt theo từng giây, và script chạy ghi lại chế độ nguồn vào thông tin của từng lượt.
+
 ## 4. Số đo có trôi theo thời gian không
 
 Mức 50 VU được chạy ba lần với cùng cấu hình, ở đầu, giữa và cuối đợt dò.
@@ -294,58 +318,86 @@ Trần throughput quan sát được là khoảng **1000–1200 request/giây** 
 
 ### 6.2 Bước nào gãy trước
 
-**Login gãy trước, checkout gãy thứ hai; ba bước còn lại gần như không bị ảnh hưởng ở trung vị.**
+**Login gãy trước, checkout gãy thứ hai.** Search, detail và cart giữ được trung vị thấp, nhưng đuôi phân bố (p95, p99) của chúng cũng xấu đi rõ rệt khi hệ thống sụp.
 
-Chuỗi thời gian của lượt 2600 VU, mỗi dòng 15 giây (lệnh: `python3 scripts/probe_timeseries.py results/do_diem_gay/pha3_vu2600`; output đầy đủ của bảy mức ở [`chuoi_thoi_gian.txt`](../results/do_diem_gay/chuoi_thoi_gian.txt)):
+Chuỗi thời gian của lượt 2600 VU, mỗi dòng 15 giây (lệnh: `python3 scripts/probe_timeseries.py results/do_diem_gay/pha3_vu2600`; output đầy đủ của bảy mức ở [`chuoi_thoi_gian.txt`](../results/do_diem_gay/chuoi_thoi_gian.txt)). "Sau kết nối" là `elapsed − Connect`. "SYN lại" là tỉ lệ mẫu login có `Connect` từ 900 ms trở lên.
 
-| Giây | Vòng/giây | Trung vị login (ms) | Trung vị search (ms) | Trung vị cart (ms) | Trung vị checkout (ms) | p95 checkout (ms) | Lời gọi ghi/giây |
-|---|---|---|---|---|---|---|---|
-| 30 | 184,1 | 2 | 1 | 1 | 4 | 12 | 3985 |
-| 45 | 246,1 | 9 | 6 | 2 | 8 | 36 | 4883 |
-| 60 | 253,3 | 291 | 20 | 8 | 22 | 48 | 5121 |
-| 75 | 238,5 | 592 | 22 | 9 | 30 | 161 | 5025 |
-| 90 | 253,7 | 985 | 9 | 8 | 29 | 248 | 5119 |
-| 105 | 219,9 | 211 | 1 | 3 | 678 | 1810 | 4800 |
-| 120 | 181,9 | 1067 | 1 | 2 | 1306 | 2464 | 4418 |
-| 135 | 177,7 | 1075 | 1 | 1 | 1385 | 2667 | 4410 |
-| 165 | 196,3 | 2264 | 9 | 10 | 1740 | 2658 | 4439 |
+| Giây | Vòng/giây | Login: trung vị | Login sau kết nối: trung vị / p95 | SYN lại | Search: trung vị / p95 / p99 | Cart: trung vị / p95 / p99 | Checkout: trung vị / p95 | Lời gọi ghi/giây |
+|---|---|---|---|---|---|---|---|---|
+| 30 | 184,1 | 2 | 2 / 13 | 0% | 1 / 10 / 16 | 1 / 5 / 7 | 4 / 12 | 3985 |
+| 45 | 246,1 | 9 | 9 / 249 | 0% | 6 / 31 / 50 | 2 / 14 / 23 | 8 / 36 | 4883 |
+| 60 | 253,3 | 291 | 290 / 595 | 0% | 20 / 48 / 60 | 8 / 20 / 28 | 22 / 48 | 5121 |
+| 75 | 238,5 | 592 | 592 / 2000 | 0,8% | 22 / 123 / 194 | 9 / 55 / 77 | 30 / 161 | 5025 |
+| 90 | 253,7 | 985 | 798 / 3474 | 19,7% | 9 / 162 / 267 | 8 / 96 / 115 | 29 / 248 | 5119 |
+| 105 | 219,9 | 211 | 26 / 4232 | 27,9% | 1 / 16 / 1396 | 3 / 559 / 742 | 678 / 1810 | 4800 |
+| 120 | 181,9 | 1067 | 30 / 4620 | 35,7% | 1 / 72 / 1600 | 2 / 582 / 902 | 1306 / 2464 | 4418 |
+| 135 | 177,7 | 1075 | 36 / 4789 | 37,0% | 1 / 11 / 1988 | 1 / 542 / 931 | 1385 / 2667 | 4410 |
+| 150 | 184,1 | 1137 | 29 / 5152 | 34,7% | 4 / 17 / 1705 | 9 / 420 / 838 | 935 / 2581 | 4698 |
+| 165 | 196,3 | 2264 | 302 / 4857 | 31,8% | 9 / 96 / 2041 | 10 / 667 / 1011 | 1740 / 2658 | 4439 |
 
-- **Giây 60:** trung vị login nhảy từ 9 lên 291 ms trong khi checkout vẫn 22 ms. Login gãy trước.
-- **Giây 105:** trung vị checkout nhảy từ 29 lên 678 ms. Từ đây throughput tụt từ khoảng 250 xuống khoảng 180 vòng/giây và không lên lại.
-- **Search và cart** giữ trung vị 1–10 ms suốt giai đoạn sụp.
+Diễn biến theo thứ tự thời gian:
 
-Thứ tự này lặp lại ở mọi mức gãy: p95 của login luôn lớn nhất (2339–5637 ms), p95 của checkout đứng thứ hai (839–3803 ms).
+1. **Giây 60–75: login chậm đi trước, và chưa có gói SYN nào phải gửi lại.** Trung vị login nhảy từ 9 lên 291 rồi 592 ms. Gần như toàn bộ là thời gian sau khi đã kết nối (290 và 592 ms); tỉ lệ mẫu có `Connect` từ 900 ms trở lên là 0% rồi 0,8%. Lúc này checkout vẫn 22–30 ms, search 20–22 ms.
+2. **Giây 90: bắt đầu có gửi lại SYN.** 19,7% mẫu login mất từ 900 ms trở lên để mở kết nối. Việc này đến sau khi login đã chậm được 30 giây.
+3. **Giây 105: checkout sụp.** Trung vị checkout nhảy từ 29 lên 678 ms rồi trên 1300 ms. Throughput tụt từ khoảng 250 xuống khoảng 180 vòng/giây và không lên lại.
+4. **Sau khi checkout sụp, login tách thành hai nhóm.** Trung vị phần sau kết nối quay về 26–36 ms, nhưng p95 của nó ở mức 4,2–5,2 giây, và 28–37% mẫu phải gửi lại SYN.
+
+**Search và cart lúc sụp (giây 105–165):**
+
+| Bước | Trung vị | p95 | p99 |
+|---|---|---|---|
+| 02 search | 1–9 ms | 11–96 ms | 1396–2041 ms |
+| 04 cart | 1–10 ms | 420–667 ms | 742–1011 ms |
+
+- **Trung vị gần như không đổi**, nhưng khoảng 1% request tìm kiếm mất 1,4–2 giây, và 5% request thêm giỏ mất từ 0,4 giây trở lên.
+- **Cart có p95 cao hơn search** dù cart không đụng tới DB. Tôi chưa giải thích được điều này.
+- Vì vậy không thể nói ba bước này "không bị ảnh hưởng": phần lớn request của chúng vẫn nhanh, nhưng một phần nhỏ bị trễ hàng trăm tới hàng nghìn mili giây.
+
+Thứ tự login trước, checkout sau lặp lại ở mọi mức gãy: p95 của login luôn lớn nhất (2339–5637 ms), p95 của checkout đứng thứ hai (839–3803 ms).
 
 ### 6.3 Vì sao
 
-Phần này tách điều có bằng chứng khỏi điều mới là giả thuyết.
+Phần này tách điều có bằng chứng khỏi điều mới là suy luận hoặc giả thuyết.
 
-**Có bằng chứng: login chậm vì khâu nhận kết nối mới, không phải vì logic đăng nhập.**
+**Có bằng chứng: phần lớn thời gian chậm của login nằm sau khi kết nối đã mở, không nằm ở việc mở kết nối.**
 
-- **Login là bước duy nhất mở kết nối TCP.** Mỗi vòng là một người dùng mới với kết nối mới; các bước 02–05 dùng lại kết nối đó. Trong `.jtl`, cột `Connect` bằng 0 ở toàn bộ mẫu của bước 02–05 (ví dụ 0 trên 136768 mẫu ở 2600 VU).
-- **Nhánh đăng nhập sai chậm y như login đúng.** Nó đi qua một nhánh mã khác (không tạo token, trả 401/403) nhưng cũng mở kết nối mới mỗi vòng. p95 của nó bám sát p95 của login ở mọi mức gãy: 2585 so với 2563 ms, 2794 so với 2339 ms, 4704 so với 4350 ms, 6691 so với 5637 ms.
-- **Hàng chờ nhận kết nối của máy chủ bị tràn**, theo bộ đếm của nhân Linux lấy trước và sau mỗi mức:
+Thời gian login trong giai đoạn giữ, tách theo cột `Connect`:
 
-  | VU | Hàng chờ accept tràn (lần) | SYN phải gửi lại |
-  |---|---|---|
-  | 1650, 1800, 2000 (pha2) | 0 | 0–8 |
-  | 2200 | 2220 | 2185 |
-  | 2400 | 37 | 37 |
-  | 2600 | 13546 | 12714 |
+| VU (đợt) | Tổng thời gian login (giây) | Trong đó mở kết nối | Mẫu có `Connect` ≥ 900 ms | Trong các mẫu mở kết nối dưới 10 ms: sau kết nối trung vị / p95 | Số mẫu đó mất từ 1 giây trở lên |
+|---|---|---|---|---|---|
+| 1800 (pha2) | 139 | 2% | 0 / 21505 | 3 / 20 ms | 0 |
+| 2000 (pha2) | 182 | 1% | 0 / 23938 | 4 / 25 ms | 0 |
+| 2200 (pha3) | 11516 | 20% | 1691 / 25083 (6,7%) | 24 / 2412 ms | 2910 |
+| 2400 (pha3) | 3496 | 0% | 0 / 28308 | 27 / 583 ms | 219 |
+| 2600 (pha3) | 32302 | 34% | 5556 / 25581 (21,7%) | 272 / 4526 ms | 5191 |
+| 2900 (pha1b) | 51464 | 48% | 9841 / 25254 (39,0%) | 241 / 6012 ms | 4503 |
 
-- **Thời gian mở kết nối dồn quanh các mốc gửi lại SYN.** Phân bố cột `Connect` của login trong giai đoạn giữ:
+- **Mở kết nối chiếm từ 0% tới 48% thời gian chậm của login, tùy mức.** Ở 2400 VU nó chiếm 0%: p95 login là 583 ms mà không mẫu nào phải gửi lại SYN.
+- **Ngay cả những lần login mở kết nối tức thì cũng chậm.** Ở 2600 VU, 5191 mẫu mở kết nối dưới 10 ms vẫn mất từ 1 giây trở lên mới nhận được trả lời.
+- **Gửi lại SYN là hệ quả đến sau** (mục 6.2, giây 90), không phải nguyên nhân ban đầu.
 
-  | VU (đợt) | < 10 ms | 900–1199 ms | 1200–2899 ms | 2900–3299 ms | 3300–4999 ms | ≥ 5000 ms (lỗi) |
-  |---|---|---|---|---|---|---|
-  | 1800 (pha2) | 21505 | 0 | 0 | 0 | 0 | 0 |
-  | 2000 (pha2) | 23937 | 0 | 0 | 0 | 0 | 0 |
-  | 2200 (pha3) | 23392 | 1205 | 486 | 0 | 0 | 0 |
-  | 2600 (pha3) | 20020 | 2163 | 1790 | 1478 | 125 | 0 |
-  | 2900 (pha1b) | 15411 | 2889 | 2360 | 2411 | 1747 | 434 |
+**Có bằng chứng: hàng chờ nhận kết nối của máy chủ có bị tràn, ở các mức đã sụp.**
 
-  Gần như không có kết nối nào mất từ 10 tới 899 ms: một kết nối hoặc mở ngay, hoặc mất ít nhất khoảng 1 giây. Đó là dấu hiệu của gói SYN bị bỏ và được gửi lại sau 1 giây rồi 3 giây. 434 mẫu ở cột cuối chính là 434 lỗi hết thời gian chờ ở mục 2.4.
+Bộ đếm `ListenOverflows` và `TCPSynRetrans` của nhân Linux, lấy trước và sau mỗi mức:
 
-- **Kết nối mở được rồi vẫn phải chờ.** Phần thời gian còn lại của login sau khi đã kết nối (`elapsed − Connect`) có p95 là 4342 ms ở 2600 VU, so với 20 ms ở 1800 VU. Trong lúc đó các bước trên kết nối có sẵn có trung vị 1–10 ms.
+| VU | Hàng chờ accept tràn (lần) | SYN phải gửi lại |
+|---|---|---|
+| 1650, 1800, 2000 (pha2) | 0 | 0–8 |
+| 2200 | 2220 | 2185 |
+| 2400 | 37 | 37 |
+| 2600 | 13546 | 12714 |
+
+Phân bố cột `Connect` của login trong giai đoạn giữ:
+
+| VU (đợt) | < 10 ms | 10–899 ms | 900–1199 ms | 1200–2899 ms | 2900–3299 ms | 3300–4999 ms | ≥ 5000 ms (lỗi) |
+|---|---|---|---|---|---|---|---|
+| 1800 (pha2) | 21505 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2000 (pha2) | 23937 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 2200 (pha3) | 23392 | 0 | 1205 | 486 | 0 | 0 | 0 |
+| 2600 (pha3) | 20020 | 5 | 2163 | 1790 | 1478 | 125 | 0 |
+| 2900 (pha1b) | 15411 | 2 | 2889 | 2360 | 2411 | 1747 | 434 |
+
+Gần như không có kết nối nào mất từ 10 tới 899 ms: một kết nối hoặc mở ngay, hoặc mất ít nhất khoảng 1 giây. Đây là dấu hiệu của gói SYN bị bỏ rồi gửi lại. 434 mẫu ở cột cuối chính là 434 lỗi hết thời gian chờ ở mục 2.4. Việc các mốc này đúng là do gửi lại SYN mới suy ra từ phân bố và từ bộ đếm; chưa có bắt gói tin để xác nhận.
 
 **Có bằng chứng: checkout chạm trần ghi.**
 
@@ -353,17 +405,31 @@ Phần này tách điều có bằng chứng khỏi điều mới là giả thuy
 - Lời gọi ghi của `node` tăng đều theo tải tới 2000 VU rồi đi ngang ở khoảng 4600–5050 lần/giây, trùng với trần throughput.
 - Khi đã sụp, số lời gọi ghi **giảm** (từ khoảng 5100 xuống 4400 lần/giây ở lượt 2600 VU) trong khi thời gian checkout tăng lên hàng giây.
 
-**Chưa có bằng chứng: vì sao backend không nhận kết nối kịp khi CPU chưa đầy.**
+**Suy luận, chưa kiểm chứng: request đầu tiên trên kết nối mới phải chờ được máy chủ nhận.**
 
-CPU của luồng chính chỉ ở mức 40–45% trung bình, máy còn lõi rảnh, và các request trên kết nối có sẵn vẫn được trả lời trong vài mili giây. Các giả thuyết, chưa giả thuyết nào được kiểm chứng:
+Hai quan sát dẫn tới suy luận này:
+
+- **Chỉ các bước mở kết nối mới chậm ở giai đoạn đầu.** Ở giây 60 của lượt 2600 VU, phần sau kết nối của login có trung vị 290 ms và của nhánh đăng nhập sai là 247 ms, trong khi search là 20 ms, cart 8 ms, checkout 22 ms. Login và đăng nhập sai là hai bước duy nhất mở kết nối TCP mới; cột `Connect` bằng 0 ở toàn bộ mẫu của bước 02–05.
+- **Thời gian chờ tăng dần rồi mới tràn.** Trung vị phần sau kết nối đi 290 → 592 → 798 ms qua ba khoảng 15 giây liên tiếp, sau đó mới xuất hiện gửi lại SYN. Diễn biến này khớp với một hàng chờ dài dần cho tới khi đầy: kết nối đã được nhân Linux bắt tay xong (nên `Connect` gần 0) nhưng phải nằm chờ ứng dụng lấy ra.
+
+Suy luận này gợi ý backend có một trần về tốc độ nhận kết nối mới, vào khoảng 240–250 kết nối/giây: lượt 2000 VU (200 kết nối/giây) chạy sạch, lượt 2400 VU (236 kết nối/giây) chập chờn và chỉ tràn 37 lần, lượt 2600 VU (246–254 kết nối/giây) tràn 13546 lần, bắt đầu sau khoảng 30 giây.
+
+Hai điều khiến đây chưa phải kết luận:
+
+- **Có một cách giải thích khác mà số liệu hiện có không loại trừ được.** Login và đăng nhập sai còn có chung một điểm nữa: cả hai đều truy vấn và ghi bảng `users`. Số liệu không phân biệt được "chậm vì là kết nối mới" với "chậm vì đụng tới bảng `users`".
+- **Không quan sát được độ dài hàng chờ** hay việc luồng chính của `node` đang làm gì. Một lệnh định dùng để xem luồng chính đang chờ ở lời gọi hệ thống nào đã không được phép chạy.
+
+Một phép thử phân biệt được hai cách giải thích, **chưa chạy**: chạy lại mức 2600 VU với "Same user on each iteration" bật, để login đi trên kết nối có sẵn. Nếu login hết chậm thì nguyên nhân là khâu nhận kết nối; nếu vẫn chậm thì nguyên nhân nằm ở bảng `users`.
+
+**Chưa có bằng chứng: vì sao có trần đó khi CPU chưa đầy.**
+
+CPU của luồng chính chỉ ở mức 40–45% trung bình và máy còn lõi rảnh. Các giả thuyết, chưa giả thuyết nào được kiểm chứng:
 
 | Giả thuyết | Điều ủng hộ | Điều chưa có |
 |---|---|---|
-| Vòng lặp sự kiện bị chặn từng đợt ngắn bởi thao tác ghi SQLite | Trần throughput trùng với trần lời gọi ghi; CPU luồng chính có những giây lên 68–94% | Chưa quan sát được luồng chính đang chờ gì |
+| Vòng lặp sự kiện bị chặn từng đợt ngắn bởi thao tác ghi SQLite | Trần throughput trùng với trần lời gọi ghi; CPU luồng chính có những giây lên 68–94%; lúc sụp, p99 của search và p95 của cart lên hàng trăm tới hàng nghìn ms trong khi trung vị vẫn 1–10 ms, đúng kiểu "phần lớn nhanh, thỉnh thoảng kẹt" | Chưa quan sát được luồng chính đang chờ gì |
 | Ổ đĩa (SSD SATA) chậm đi theo từng đợt khi ghi đồng bộ dồn dập | Khi sụp, số lời gọi ghi giảm; iowait tăng theo tải | iowait chỉ là số liệu toàn máy; chưa đo thời gian của từng lệnh ghi |
-| Nhiễu từ tiến trình khác và nhiệt độ CPU | Lượt 2000 VU gãy khi có tiến trình khác chiếm trung bình 0,9 lõi (đỉnh 4,3 lõi), và chạy sạch khi không có | Lượt 2600 VU sụp dù tiến trình khác chỉ chiếm 0,19 lõi; nhiễu không giải thích được mọi trường hợp |
-
-Một lệnh định dùng để xem luồng chính của `node` đang chờ ở lời gọi hệ thống nào đã không được phép chạy, nên hướng kiểm chứng đó không được thực hiện.
+| Nhiễu từ tiến trình khác, nhiệt độ CPU và chế độ nguồn | Lượt 2000 VU gãy khi có tiến trình khác chiếm trung bình 0,9 lõi (đỉnh 4,3 lõi), và chạy sạch khi không có; máy chạy ở chế độ nguồn cân bằng, nhiệt độ tới 97 °C (mục 3.4) | Lượt 2600 VU sụp dù tiến trình khác chỉ chiếm 0,19 lõi; chưa đo được CPU có bị hạ xung trong lúc chạy hay không |
 
 ### 6.4 Nhiễu ở lượt 2000 VU
 
@@ -394,13 +460,16 @@ Hai lượt 2000 VU có cùng cấu hình, cách nhau 16 phút:
 - **Stress dựng bằng thành phần gốc:** một Thread Group 1000 thread và năm Thread Group 400 thread với Startup delay lệch nhau, cùng nạp một fragment. CSV ở chế độ "All threads" nên các nhóm rút tài khoản từ một hàng chung.
 - **Spike dựng bằng hai Thread Group:** nhóm nền chạy suốt và nhóm đột biến có Startup delay 60 giây, ramp-up 10 giây, thời lượng 60 giây.
 
-Điều kiện khi chạy chính thức, rút ra từ mục 6.4: để máy yên trong lúc chạy và cần ít nhất 6 GB RAM khả dụng trước lượt Stress.
+Điều kiện khi chạy chính thức, rút ra từ mục 3.4 và 6.4: để máy yên trong lúc chạy, cắm sạc, giữ nguyên hồ sơ nguồn `balanced` như đợt dò để kết quả so được, và cần ít nhất 6 GB RAM khả dụng trước lượt Stress.
 
 ## 8. Giới hạn và những điều chưa kiểm chứng
 
 | Nội dung | Tình trạng |
 |---|---|
-| Nguyên nhân gốc của việc không nhận kết nối kịp | Chưa xác định (mục 6.3) |
+| Login chậm vì là kết nối mới hay vì đụng tới bảng `users` | Chưa phân biệt được; phép thử phân biệt đã nêu ở mục 6.3 nhưng chưa chạy |
+| Vì sao có trần khi CPU chưa đầy | Chưa xác định (mục 6.3) |
+| Chế độ nguồn và hạ xung do nhiệt trong lúc dò | Chế độ nguồn chỉ đọc sau khi dò xong; số lần hạ xung trong đợt dò không biết (mục 3.4) |
+| Vì sao cart có p95 cao hơn search lúc sụp | Chưa giải thích được (mục 6.2) |
 | Xác suất sụp ở từng mức trong vùng 2000–2400 | Chưa biết; mỗi mức chỉ chạy một lần, riêng 2000 chạy hai lần |
 | Hành vi khi giữ tải lâu hơn 120 giây | Chưa thử. Một mức chạy sạch trong 2 phút có thể vẫn sụp ở phút thứ 10 |
 | Ảnh hưởng của nhiệt độ và hạ xung ở tải cao | Chưa đo; chỉ ghi được nhiệt độ lớn nhất (87–97 °C) |
