@@ -1,0 +1,98 @@
+product_id,quantity,shipping_address
+1,1,12 Lê Lợi - Phường Bến Nghé - Quận 1 - TP.HCM
+20,2,227 Nguyễn Văn Cừ - Phường 4 - Quận 5 - TP.HCM
+39,3,45 Điện Biên Phủ - Phường 15 - Quận Bình Thạnh - TP.HCM
+58,1,88 Võ Văn Ngân - Phường Bình Thọ - TP Thủ Đức - TP.HCM
+77,2,19 Phan Xích Long - Phường 2 - Quận Phú Nhuận - TP.HCM
+96,3,302 Cách Mạng Tháng Tám - Phường 10 - Quận 3 - TP.HCM
+115,1,76 Trường Chinh - Phường Tân Hưng Thuận - Quận 12 - TP.HCM
+134,2,5 Hoàng Diệu - Phường 13 - Quận 4 - TP.HCM
+153,3,131 Tô Hiến Thành - Phường 13 - Quận 10 - TP.HCM
+172,1,64 Lũy Bán Bích - Phường Tân Thới Hòa - Quận Tân Phú - TP.HCM
+191,2,36 Tràng Tiền - Phường Tràng Tiền - Quận Hoàn Kiếm - Hà Nội
+5,3,144 Xuân Thủy - Phường Dịch Vọng Hậu - Quận Cầu Giấy - Hà Nội
+24,1,58 Giải Phóng - Phường Đồng Tâm - Quận Hai Bà Trưng - Hà Nội
+43,2,210 Nguyễn Văn Linh - Phường Vĩnh Trung - Quận Thanh Khê - Đà Nẵng
+62,3,17 Bạch Đằng - Phường Hải Châu 1 - Quận Hải Châu - Đà Nẵng
+81,1,93 Trần Hưng Đạo - Phường An Cư - Quận Ninh Kiều - Cần Thơ
+100,2,28 Lê Hồng Phong - Phường Phước Hải - TP Nha Trang - Khánh Hòa
+119,3,7 Phạm Ngũ Lão - Phường Hiệp Thành - TP Thủ Dầu Một - Bình Dương
+138,1,150 Đồng Khởi - Phường Tân Hiệp - TP Biên Hòa - Đồng Nai
+157,2,41 Hùng Vương - Phường Phú Nhuận - TP Huế - Thừa Thiên Huế
+176,3,12 Lê Lợi - Phường Bến Nghé - Quận 1 - TP.HCM
+195,1,227 Nguyễn Văn Cừ - Phường 4 - Quận 5 - TP.HCM
+9,2,45 Điện Biên Phủ - Phường 15 - Quận Bình Thạnh - TP.HCM
+28,3,88 Võ Văn Ngân - Phường Bình Thọ - TP Thủ Đức - TP.HCM
+47,1,19 Phan Xích Long - Phường 2 - Quận Phú Nhuận - TP.HCM
+66,2,302 Cách Mạng Tháng Tám - Phường 10 - Quận 3 - TP.HCM
+85,3,76 Trường Chinh - Phường Tân Hưng Thuận - Quận 12 - TP.HCM
+104,1,5 Hoàng Diệu - Phường 13 - Quận 4 - TP.HCM
+123,2,131 Tô Hiến Thành - Phường 13 - Quận 10 - TP.HCM
+142,3,64 Lũy Bán Bích - Phường Tân Thới Hòa - Quận Tân Phú - TP.HCM
+161,1,36 Tràng Tiền - Phường Tràng Tiền - Quận Hoàn Kiếm - Hà Nội
+180,2,144 Xuân Thủy - Phường Dịch Vọng Hậu - Quận Cầu Giấy - Hà Nội
+199,3,58 Giải Phóng - Phường Đồng Tâm - Quận Hai Bà Trưng - Hà Nội
+13,1,210 Nguyễn Văn Linh - Phường Vĩnh Trung - Quận Thanh Khê - Đà Nẵng
+32,2,17 Bạch Đằng - Phường Hải Châu 1 - Quận Hải Châu - Đà Nẵng
+51,3,93 Trần Hưng Đạo - Phường An Cư - Quận Ninh Kiều - Cần Thơ
+70,1,28 Lê Hồng Phong - Phường Phước Hải - TP Nha Trang - Khánh Hòa
+89,2,7 Phạm Ngũ Lão - Phường Hiệp Thành - TP Thủ Dầu Một - Bình Dương
+108,3,150 Đồng Khởi - Phường Tân Hiệp - TP Biên Hòa - Đồng Nai
+127,1,41 Hùng Vương - Phường Phú Nhuận - TP Huế - Thừa Thiên Huế
+146,2,12 Lê Lợi - Phường Bến Nghé - Quận 1 - TP.HCM
+165,3,227 Nguyễn Văn Cừ - Phường 4 - Quận 5 - TP.HCM
+184,1,45 Điện Biên Phủ - Phường 15 - Quận Bình Thạnh - TP.HCM
+203,2,88 Võ Văn Ngân - Phường Bình Thọ - TP Thủ Đức - TP.HCM
+17,3,19 Phan Xích Long - Phường 2 - Quận Phú Nhuận - TP.HCM
+36,1,302 Cách Mạng Tháng Tám - Phường 10 - Quận 3 - TP.HCM
+55,2,76 Trường Chinh - Phường Tân Hưng Thuận - Quận 12 - TP.HCM
+74,3,5 Hoàng Diệu - Phường 13 - Quận 4 - TP.HCM
+93,1,131 Tô Hiến Thành - Phường 13 - Quận 10 - TP.HCM
+112,2,64 Lũy Bán Bích - Phường Tân Thới Hòa - Quận Tân Phú - TP.HCM
+131,3,36 Tràng Tiền - Phường Tràng Tiền - Quận Hoàn Kiếm - Hà Nội
+150,1,144 Xuân Thủy - Phường Dịch Vọng Hậu - Quận Cầu Giấy - Hà Nội
+169,2,58 Giải Phóng - Phường Đồng Tâm - Quận Hai Bà Trưng - Hà Nội
+188,3,210 Nguyễn Văn Linh - Phường Vĩnh Trung - Quận Thanh Khê - Đà Nẵng
+2,1,17 Bạch Đằng - Phường Hải Châu 1 - Quận Hải Châu - Đà Nẵng
+21,2,93 Trần Hưng Đạo - Phường An Cư - Quận Ninh Kiều - Cần Thơ
+40,3,28 Lê Hồng Phong - Phường Phước Hải - TP Nha Trang - Khánh Hòa
+59,1,7 Phạm Ngũ Lão - Phường Hiệp Thành - TP Thủ Dầu Một - Bình Dương
+78,2,150 Đồng Khởi - Phường Tân Hiệp - TP Biên Hòa - Đồng Nai
+97,3,41 Hùng Vương - Phường Phú Nhuận - TP Huế - Thừa Thiên Huế
+116,1,12 Lê Lợi - Phường Bến Nghé - Quận 1 - TP.HCM
+135,2,227 Nguyễn Văn Cừ - Phường 4 - Quận 5 - TP.HCM
+154,3,45 Điện Biên Phủ - Phường 15 - Quận Bình Thạnh - TP.HCM
+173,1,88 Võ Văn Ngân - Phường Bình Thọ - TP Thủ Đức - TP.HCM
+192,2,19 Phan Xích Long - Phường 2 - Quận Phú Nhuận - TP.HCM
+6,3,302 Cách Mạng Tháng Tám - Phường 10 - Quận 3 - TP.HCM
+25,1,76 Trường Chinh - Phường Tân Hưng Thuận - Quận 12 - TP.HCM
+44,2,5 Hoàng Diệu - Phường 13 - Quận 4 - TP.HCM
+63,3,131 Tô Hiến Thành - Phường 13 - Quận 10 - TP.HCM
+82,1,64 Lũy Bán Bích - Phường Tân Thới Hòa - Quận Tân Phú - TP.HCM
+101,2,36 Tràng Tiền - Phường Tràng Tiền - Quận Hoàn Kiếm - Hà Nội
+120,3,144 Xuân Thủy - Phường Dịch Vọng Hậu - Quận Cầu Giấy - Hà Nội
+139,1,58 Giải Phóng - Phường Đồng Tâm - Quận Hai Bà Trưng - Hà Nội
+158,2,210 Nguyễn Văn Linh - Phường Vĩnh Trung - Quận Thanh Khê - Đà Nẵng
+177,3,17 Bạch Đằng - Phường Hải Châu 1 - Quận Hải Châu - Đà Nẵng
+196,1,93 Trần Hưng Đạo - Phường An Cư - Quận Ninh Kiều - Cần Thơ
+10,2,28 Lê Hồng Phong - Phường Phước Hải - TP Nha Trang - Khánh Hòa
+29,3,7 Phạm Ngũ Lão - Phường Hiệp Thành - TP Thủ Dầu Một - Bình Dương
+48,1,150 Đồng Khởi - Phường Tân Hiệp - TP Biên Hòa - Đồng Nai
+67,2,41 Hùng Vương - Phường Phú Nhuận - TP Huế - Thừa Thiên Huế
+86,3,12 Lê Lợi - Phường Bến Nghé - Quận 1 - TP.HCM
+105,1,227 Nguyễn Văn Cừ - Phường 4 - Quận 5 - TP.HCM
+124,2,45 Điện Biên Phủ - Phường 15 - Quận Bình Thạnh - TP.HCM
+143,3,88 Võ Văn Ngân - Phường Bình Thọ - TP Thủ Đức - TP.HCM
+162,1,19 Phan Xích Long - Phường 2 - Quận Phú Nhuận - TP.HCM
+181,2,302 Cách Mạng Tháng Tám - Phường 10 - Quận 3 - TP.HCM
+200,3,76 Trường Chinh - Phường Tân Hưng Thuận - Quận 12 - TP.HCM
+14,1,5 Hoàng Diệu - Phường 13 - Quận 4 - TP.HCM
+33,2,131 Tô Hiến Thành - Phường 13 - Quận 10 - TP.HCM
+52,3,64 Lũy Bán Bích - Phường Tân Thới Hòa - Quận Tân Phú - TP.HCM
+71,1,36 Tràng Tiền - Phường Tràng Tiền - Quận Hoàn Kiếm - Hà Nội
+90,2,144 Xuân Thủy - Phường Dịch Vọng Hậu - Quận Cầu Giấy - Hà Nội
+109,3,58 Giải Phóng - Phường Đồng Tâm - Quận Hai Bà Trưng - Hà Nội
+128,1,210 Nguyễn Văn Linh - Phường Vĩnh Trung - Quận Thanh Khê - Đà Nẵng
+147,2,17 Bạch Đằng - Phường Hải Châu 1 - Quận Hải Châu - Đà Nẵng
+166,3,93 Trần Hưng Đạo - Phường An Cư - Quận Ninh Kiều - Cần Thơ
+185,1,28 Lê Hồng Phong - Phường Phước Hải - TP Nha Trang - Khánh Hòa

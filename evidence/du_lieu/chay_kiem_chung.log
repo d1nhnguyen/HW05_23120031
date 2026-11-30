@@ -1,0 +1,195 @@
+=== LƯỢT 1: reset, seed, kiểm chứng (2026-11-30T13:11:56+07:00) ===
+$ scripts/sut.sh status
+backend: không chạy
+[exit 0]
+
+$ scripts/sut.sh reset
+backend: không chạy
+backend: đã bật, PID 177708, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+[exit 0]
+
+$ python3 scripts/seed.py 1000
+đã đăng ký 1000 tài khoản luồng chính
+đã đăng ký 20 tài khoản nhánh đăng nhập sai
+đã nạp 200 sản phẩm, id 6..205
+  ghi data/users.csv: 1000 dòng dữ liệu
+  ghi data/lockout_users.csv: 20 dòng dữ liệu
+  ghi data/orders.csv: 97 dòng dữ liệu
+xong. data/search.csv là file viết tay, không bị thay đổi.
+[exit 0]
+
+$ scripts/sut.sh status
+backend: chạy, PID 177708, cổng 3000, RSS 102672 kB
+sản phẩm trong DB: 205
+[exit 0]
+
+$ python3 scripts/verify_data.py
+Số dòng dữ liệu: users.csv 1000, lockout_users.csv 20, orders.csv 97, search.csv 23
+
+Trong DB: 1022 user, 205 sản phẩm
+
+[ĐẠT] K1: đăng nhập 1000 dòng của users.csv: mã trả về {200: 1000}, 1000 dòng có token và đúng email
+[ĐẠT] K2: 1020 email trong hai CSV, 1020 email khác nhau; email trùng trong DB: 0; email CSV không có đúng 1 bản ghi trong DB: 0
+[ĐẠT] K3: 20 tài khoản nhánh đăng nhập sai: 20 tồn tại và chưa bị khóa; trùng với luồng chính: 0
+[ĐẠT] K4: 97 product_id của orders.csv (97 id khác nhau, từ 1 tới 203): 97 id trả đúng sản phẩm; {'lẻ': 49, 'chẵn': 48}; kiểu của price: {'int': 49, 'str': 48}
+[ĐẠT] K4b: quantity là số nguyên dương: {'1': 33, '2': 32, '3': 32}; 20 địa chỉ khác nhau, không địa chỉ nào rỗng
+
+  từ khóa               expect_hit  mã   số kết quả
+  Samsung               1           200  26
+  Dell                  1           200  15
+  Logitech              1           200  10
+  Sony                  1           200  5
+  Pro                   1           200  18
+  Laptop                1           200  25
+  iphone                1           200  6
+  macbook               1           200  1
+  SAMSUNG               1           200  26
+  tai nghe              1           200  26
+  Bàn phím              1           200  26
+  Điện thoại            1           200  25
+  Chuột không dây       1           200  25
+  phím cơ               1           200  26
+  Galaxy S24            1           200  2
+  Keychron Q1           1           200  1
+  iPhone 15             1           200  3
+  Inspiron              1           200  2
+  khongcosanpham        0           200  0
+  xyz123                0           200  0
+  máy giặt              0           200  0
+  BÀN PHÍM              0           200  0
+  điện thoại            0           200  0
+
+[ĐẠT] K5: 23 từ khóa: 23 trả mã 200 và khớp expect_hit
+[ĐẠT] K6: không giá trị nào chứa dấu phẩy, nháy kép, nháy đơn, gạch chéo ngược hay khoảng trắng thừa ở đầu cuối
+
+KẾT QUẢ: mọi phép kiểm đều đạt
+[exit 0]
+
+=== SEED LẦN HAI KHI CHƯA RESET (phải báo lỗi, DB không đổi) ===
+$ curl -s http://localhost:3000/api/products | python3 -c "import json,sys; print(\"products:\", len(json.load(sys.stdin)))"; T=$(curl -s -X POST http://localhost:3000/api/login -H "Content-Type: application/json" -d "{\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\"}" | python3 -c "import json,sys; print(json.load(sys.stdin)[\"token\"])"); curl -s http://localhost:3000/api/admin/users -H "Authorization: Bearer $T" | python3 -c "import json,sys; print(\"users:\", len(json.load(sys.stdin)))"
+products: 205
+users: 1022
+[exit 0]
+
+$ python3 scripts/seed.py 1000
+LỖI: backend không ở trạng thái gốc, không seed.
+  tài khoản hw05_* đã có: 1020
+  số sản phẩm: 205 (trạng thái gốc là 5)
+Đăng ký không chặn trùng email nên seed lần hai sẽ tạo bản ghi trùng.
+Chạy scripts/sut.sh reset rồi seed lại.
+[exit 3]
+
+$ curl -s http://localhost:3000/api/products | python3 -c "import json,sys; print(\"products:\", len(json.load(sys.stdin)))"; T=$(curl -s -X POST http://localhost:3000/api/login -H "Content-Type: application/json" -d "{\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\"}" | python3 -c "import json,sys; print(json.load(sys.stdin)[\"token\"])"); curl -s http://localhost:3000/api/admin/users -H "Authorization: Bearer $T" | python3 -c "import json,sys; print(\"users:\", len(json.load(sys.stdin)))"
+products: 205
+users: 1022
+[exit 0]
+
+=== SEED KHI BACKEND TẮT (phải báo lỗi) ===
+$ scripts/sut.sh stop
+backend: đã dừng (PID 177708)
+[exit 0]
+
+$ python3 scripts/seed.py 1000
+LỖI: backend không phản hồi tại http://localhost:3000 (<urlopen error [Errno 111] Connection refused>). Chạy scripts/sut.sh start trước.
+[exit 2]
+
+=== LƯỢT 2: chứng minh lặp lại được ===
+$ sha256sum data/*.csv | tee /tmp/claude-1000/-home-npdinh-study-Homeworks/bfeefbea-0d4e-4976-b89f-e5037f552cdf/scratchpad/sha1.txt
+0db18bd691a621b492e3ff8c1568824214cef5a7ffb07aa13d23d3cede44968c  data/lockout_users.csv
+56d485f416473acd57e3fcdfb15d5013668848a0cbeedbd6259dd41db9a70815  data/orders.csv
+43ab73cf8732fdf6d5c40db6e8f103e0454956aeb23dbccb68818eabc96643b3  data/search.csv
+c96be5b53354da7e4604ae54798c8d9489109f11aa375162cd47035215c32e14  data/users.csv
+[exit 0]
+
+$ git add data/ && git status -s data/
+D  data/.gitkeep
+A  data/lockout_users.csv
+A  data/orders.csv
+A  data/search.csv
+A  data/users.csv
+[exit 0]
+
+$ scripts/sut.sh reset
+backend: không chạy
+backend: đã bật, PID 178248, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+[exit 0]
+
+$ python3 scripts/seed.py 1000
+đã đăng ký 1000 tài khoản luồng chính
+đã đăng ký 20 tài khoản nhánh đăng nhập sai
+đã nạp 200 sản phẩm, id 6..205
+  ghi data/users.csv: 1000 dòng dữ liệu
+  ghi data/lockout_users.csv: 20 dòng dữ liệu
+  ghi data/orders.csv: 97 dòng dữ liệu
+xong. data/search.csv là file viết tay, không bị thay đổi.
+[exit 0]
+
+$ sha256sum data/*.csv | diff - /tmp/claude-1000/-home-npdinh-study-Homeworks/bfeefbea-0d4e-4976-b89f-e5037f552cdf/scratchpad/sha1.txt && echo 'sha256 giống hệt lượt 1'
+sha256 giống hệt lượt 1
+[exit 0]
+
+$ git diff --stat -- data/ | wc -l; git diff --quiet -- data/ && echo 'git diff rỗng: CSV sau lượt 2 giống hệt bản đã stage ở lượt 1'
+0
+git diff rỗng: CSV sau lượt 2 giống hệt bản đã stage ở lượt 1
+[exit 0]
+
+$ python3 scripts/verify_data.py | grep -E '^\[|KẾT QUẢ|Trong DB'
+Trong DB: 1022 user, 205 sản phẩm
+[ĐẠT] K1: đăng nhập 1000 dòng của users.csv: mã trả về {200: 1000}, 1000 dòng có token và đúng email
+[ĐẠT] K2: 1020 email trong hai CSV, 1020 email khác nhau; email trùng trong DB: 0; email CSV không có đúng 1 bản ghi trong DB: 0
+[ĐẠT] K3: 20 tài khoản nhánh đăng nhập sai: 20 tồn tại và chưa bị khóa; trùng với luồng chính: 0
+[ĐẠT] K4: 97 product_id của orders.csv (97 id khác nhau, từ 1 tới 203): 97 id trả đúng sản phẩm; {'lẻ': 49, 'chẵn': 48}; kiểu của price: {'int': 49, 'str': 48}
+[ĐẠT] K4b: quantity là số nguyên dương: {'1': 33, '2': 32, '3': 32}; 20 địa chỉ khác nhau, không địa chỉ nào rỗng
+[ĐẠT] K5: 23 từ khóa: 23 trả mã 200 và khớp expect_hit
+[ĐẠT] K6: không giá trị nào chứa dấu phẩy, nháy kép, nháy đơn, gạch chéo ngược hay khoảng trắng thừa ở đầu cuối
+KẾT QUẢ: mọi phép kiểm đều đạt
+[exit 0]
+
+=== ĐỐI CHỨNG: script kiểm chứng có bắt được dữ liệu sai không ===
+$ echo '9999,1,Dia chi sai' >> data/orders.csv; echo 'Samsung,0' >> data/search.csv; echo 'hw05_user0001@test.local,MatKhauKhac1' >> data/users.csv
+[exit 0]
+
+$ python3 scripts/verify_data.py | grep -E '^\[|^ {9}|SAI|KẾT QUẢ'
+[KHÔNG ĐẠT] K1: đăng nhập 1001 dòng của users.csv: mã trả về {200: 1000, 401: 1}, 1000 dòng có token và đúng email
+         hw05_user0001@test.local: HTTP 401
+[KHÔNG ĐẠT] K2: 1021 email trong hai CSV, 1020 email khác nhau; email trùng trong DB: 0; email CSV không có đúng 1 bản ghi trong DB: 0
+         hw05_user0001@test.local
+[ĐẠT] K3: 20 tài khoản nhánh đăng nhập sai: 20 tồn tại và chưa bị khóa; trùng với luồng chính: 0
+[KHÔNG ĐẠT] K4: 98 product_id của orders.csv (98 id khác nhau, từ 1 tới 9999): 97 id trả đúng sản phẩm; {'lẻ': 49, 'chẵn': 48}; kiểu của price: {'int': 49, 'str': 48}
+         product_id 9999: HTTP 200, body {}
+[ĐẠT] K4b: quantity là số nguyên dương: {'1': 34, '2': 32, '3': 32}; 21 địa chỉ khác nhau, không địa chỉ nào rỗng
+  Samsung               0           200  26   <-- SAI
+[KHÔNG ĐẠT] K5: 24 từ khóa: 23 trả mã 200 và khớp expect_hit
+         Samsung: HTTP 200, 26 kết quả, expect_hit=0
+[ĐẠT] K6: không giá trị nào chứa dấu phẩy, nháy kép, nháy đơn, gạch chéo ngược hay khoảng trắng thừa ở đầu cuối
+KẾT QUẢ: KHÔNG ĐẠT (K1, K2, K4, K5)
+[exit 0]
+
+$ git checkout -- data/ && git diff --quiet -- data/ && echo 'đã khôi phục 3 file CSV về bản đã stage'
+đã khôi phục 3 file CSV về bản đã stage
+[exit 0]
+
+$ python3 scripts/verify_data.py | tail -1
+KẾT QUẢ: mọi phép kiểm đều đạt
+[exit 0]
+
+=== THỜI GIAN MỘT LẦN RESET + SEED ===
+$ time (scripts/sut.sh reset > /dev/null && python3 scripts/seed.py 1000 > /dev/null)
+
+real	0m8.127s
+user	0m1.078s
+sys	0m0.633s
+[exit 0]
+
+$ git diff --quiet -- data/ && echo 'git diff vẫn rỗng sau lượt seed thứ 3'
+git diff vẫn rỗng sau lượt seed thứ 3
+[exit 0]
+
+=== KẾT THÚC: tắt backend ===
+$ scripts/sut.sh stop; scripts/sut.sh status
+backend: đã dừng (PID 178711)
+backend: không chạy
+[exit 0]
+
