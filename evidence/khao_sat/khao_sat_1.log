@@ -1,0 +1,394 @@
+[backend bật: cd backend && node server.js, PID 121983, 2026-11-30T12:16:52]
+
+======== 3. TRẠNG THÁI DỮ LIỆU BAN ĐẦU ========
+$ curl -s $B/api/products -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1},{"id":2,"name":"Samsung Galaxy S24 Ultra","price":28000000,"description":"Màn hình hiển thị xuất sắc, camera siêu zoom","imageUrl":"https://placehold.co/300x300/png?text=Samsung+S24","category_id":1},{"id":3,"name":"MacBook Pro M3","price":45000000,"description":"Laptop chuyên nghiệp mạnh mẽ","imageUrl":"https://placehold.co/300x300/png?text=Macbook+Pro","category_id":2},{"id":4,"name":"Tai nghe AirPods Pro 2","price":6000000,"description":"Chống ồn chủ động xuất sắc","imageUrl":"https://placehold.co/300x300/png?text=AirPods+Pro","category_id":3},{"id":5,"name":"Bàn phím cơ Keychron Q1","price":4000000,"description":"Gõ cực sướng, thiết kế kim loại","imageUrl":"https://placehold.co/300x300/png?text=Keychron+Q1","category_id":3}]
+[HTTP 200] [0.003241s]
+
+$ curl -s $B/api/products | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d), [p["id"] for p in d])'
+5 [1, 2, 3, 4, 5]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":1,"name":"Admin User","email":"admin@eshop.com","role":"admin","login_attempts":0,"locked_until":null,"shipping_address":null},{"id":2,"name":"Test User","email":"test@eshop.com","role":"user","login_attempts":0,"locked_until":null,"shipping_address":null}]
+[HTTP 200] [0.009389s]
+
+$ curl -s $B/api/admin/orders -H "Authorization: Bearer $ADMIN" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[]
+[HTTP 200] [0.005574s]
+
+$ ps -o pid,rss,vsz,etime,args -p 121983
+    PID   RSS    VSZ     ELAPSED COMMAND
+ 121983 68700 1322216      00:00 node server.js
+
+
+======== 1.1 POST /api/login ========
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"test@eshop.com","password":"Test1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Login successful","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTYwMTU4MTJ9.Xad2HkYEHEtxnZmjoYNrwuBW297kjarwh99Y6im6nHs","user":{"id":2,"name":"Test User","email":"test@eshop.com","password":"Test1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}}
+[HTTP 200] [0.007380s]
+
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"khongco@eshop.com","password":"x"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Invalid email or password"}
+[HTTP 401] [0.003444s]
+
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Invalid email or password"}
+[HTTP 401] [0.008061s]
+
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"test@eshop.com"' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Expected &#39;,&#39; or &#39;}&#39; after property value in JSON at position 25 (line 1 column 26)<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at parse (/home/
+... [cắt bớt, tổng 1242 ký tự]
+
+$ curl -s -X POST $B/api/login -d 'email=test@eshop.com&password=Test1234!' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>TypeError: Cannot destructure property &#39;email&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/npdinh/study/Homeworks/eshop-sut-main/backend/server.js:33:11<br> &nbsp; 
+... [cắt bớt, tổng 1433 ký tự]
+
+$ echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null; echo
+{"id":2,"role":"user","iat":1796015812}
+
+
+======== 1.2 GET /api/products?search= ========
+$ curl -s "$B/api/products?search=iPhone" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1}]
+[HTTP 200] [0.002637s]
+
+$ curl -s "$B/api/products?search=iphone" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1}]
+[HTTP 200] [0.002182s]
+
+$ curl -s "$B/api/products?search=Pro" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1},{"id":3,"name":"MacBook Pro M3","price":45000000,"description":"Laptop chuyên nghiệp mạnh mẽ","imageUrl":"https://placehold.co/300x300/png?text=Macbook+Pro","category_id":2},{"id":4,"name":"Tai nghe AirPods Pro 2","price":6000000,"description":"Chống ồn chủ động xuất sắc","imageUrl":"https://placehold.co/300x300/png?text=AirPods+Pro","category_id":3}]
+[HTTP 200] [0.005669s]
+
+$ curl -s "$B/api/products?search=khongcosanpham" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[]
+[HTTP 200] [0.002691s]
+
+$ curl -s "$B/api/products?search=" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1},{"id":2,"name":"Samsung 
+... [cắt bớt, tổng 937 ký tự]
+
+$ curl -s -G $B/api/products --data-urlencode 'search=Bàn phím' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":5,"name":"Bàn phím cơ Keychron Q1","price":4000000,"description":"Gõ cực sướng, thiết kế kim loại","imageUrl":"https://placehold.co/300x300/png?text=Keychron+Q1","category_id":3}]
+[HTTP 200] [0.002419s]
+
+$ curl -s -G $B/api/products --data-urlencode 'search=bàn phím' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":5,"name":"Bàn phím cơ Keychron Q1","price":4000000,"description":"Gõ cực sướng, thiết kế kim loại","imageUrl":"https://placehold.co/300x300/png?text=Keychron+Q1","category_id":3}]
+[HTTP 200] [0.002474s]
+
+$ curl -s -G $B/api/products --data-urlencode 'search=Điện' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[]
+[HTTP 200] [0.001908s]
+
+$ curl -s "$B/api/products?search=Bàn phím" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+
+[HTTP 000] [0.000000s]
+
+$ curl -s -G $B/api/products --data-urlencode "search=a'b" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+<h1>Database Error</h1><p>SQLITE_ERROR: near "b": syntax error</p>
+[HTTP 500] [0.002981s]
+
+$ curl -s -G $B/api/products --data-urlencode "search=%" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1},{"id":2,"name":"Samsung 
+... [cắt bớt, tổng 937 ký tự]
+
+
+======== 1.3 GET /api/products/:id ========
+$ curl -s $B/api/products/1 -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1}
+[HTTP 200] [0.003546s]
+
+$ curl -s $B/api/products/2 -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"id":2,"name":"Samsung Galaxy S24 Ultra","price":"28000000","description":"Màn hình hiển thị xuất sắc, camera siêu zoom","imageUrl":"https://placehold.co/300x300/png?text=Samsung+S24","category_id":1}
+[HTTP 200] [0.002223s]
+
+$ curl -s $B/api/products/999 -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{}
+[HTTP 200] [0.002018s]
+
+$ curl -s $B/api/products/abc -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{}
+[HTTP 200] [0.002085s]
+
+$ curl -s $B/api/products/0 -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{}
+[HTTP 200] [0.001964s]
+
+
+======== 1.4 POST /api/cart ========
+$ curl -s -X POST $B/api/cart -H 'Content-Type: application/json' -d '{"product_id":1,"quantity":1}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Unauthorized"}
+[HTTP 401] [0.001895s]
+
+$ curl -s -X POST $B/api/cart -H 'Content-Type: application/json' -H 'Authorization: Bearer abc.def.ghi' -d '{"product_id":1,"quantity":1}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Forbidden"}
+[HTTP 403] [0.002598s]
+
+$ curl -s -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"product_id":1,"quantity":1}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Added to cart"}
+[HTTP 200] [0.003041s]
+
+$ curl -s -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"product_id":1,"quantity":1}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Added to cart"}
+[HTTP 200] [0.003314s]
+
+$ curl -s -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"product_id":999,"quantity":-5}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Added to cart"}
+[HTTP 200] [0.003150s]
+
+$ curl -s -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Added to cart"}
+[HTTP 200] [0.002441s]
+
+$ curl -s -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"bat_ky":"gi cung duoc"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Added to cart"}
+[HTTP 200] [0.002322s]
+
+$ curl -s $B/api/cart -H "Authorization: Bearer $TOKEN" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"product_id":1,"quantity":1},{"product_id":1,"quantity":1},{"product_id":999,"quantity":-5},{},{"bat_ky":"gi cung duoc"}]
+[HTTP 200] [0.002324s]
+
+
+======== 1.5 POST /api/checkout ========
+$ curl -s -X POST $B/api/checkout -H 'Content-Type: application/json' -d '{"total_amount":30000000,"shipping_address":"1 Nguyen Hue, Q1"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Unauthorized"}
+[HTTP 401] [0.001921s]
+
+$ curl -s -X POST $B/api/checkout -H 'Content-Type: application/json' -H 'Authorization: Bearer abc.def.ghi' -d '{"total_amount":30000000,"shipping_address":"1 Nguyen Hue, Q1"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Forbidden"}
+[HTTP 403] [0.001878s]
+
+$ curl -s -X POST $B/api/checkout -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"total_amount":30000000,"shipping_address":"1 Nguyen Hue, Q1"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Checkout successful","orderId":1}
+[HTTP 200] [0.016469s]
+
+$ curl -s -X POST $B/api/checkout -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"total_amount":1,"shipping_address":"1 Nguyen Hue, Q1"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Checkout successful","orderId":2}
+[HTTP 200] [0.007778s]
+
+$ curl -s -X POST $B/api/checkout -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Checkout successful","orderId":3}
+[HTTP 200] [0.008827s]
+
+$ curl -s -X POST $B/api/checkout -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"total_amount":"abc","shipping_address":""}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Checkout successful","orderId":4}
+[HTTP 200] [0.006664s]
+
+# Giỏ hàng sau khi checkout:
+$ curl -s $B/api/cart -H "Authorization: Bearer $TOKEN" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"product_id":1,"quantity":1},{"product_id":1,"quantity":1},{"product_id":999,"quantity":-5},{},{"bat_ky":"gi cung duoc"}]
+[HTTP 200] [0.001983s]
+
+# Checkout khi giỏ trống (user mới đăng ký, chưa thêm gì vào giỏ):
+$ curl -s -X POST $B/api/register -H 'Content-Type: application/json' -d '{"name":"KS Empty","email":"ks_empty@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"User registered successfully","id":3}
+[HTTP 200] [0.006631s]
+
+$ curl -s $B/api/cart -H "Authorization: Bearer $TOKEN2" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[]
+[HTTP 200] [0.002370s]
+
+$ curl -s -X POST $B/api/checkout -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN2" -d '{"total_amount":5000,"shipping_address":"x"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Checkout successful","orderId":5}
+[HTTP 200] [0.024461s]
+
+$ curl -s $B/api/admin/orders -H "Authorization: Bearer $ADMIN" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":5,"user_id":3,"total_amount":5000,"status":"pending","shipping_address":"x","created_at":"2026-11-30 05:16:53","user_name":"KS Empty"},{"id":4,"user_id":2,"total_amount":"abc","status":"pending","shipping_address":"","created_at":"2026-11-30 05:16:53","user_name":"Test User"},{"id":3,"user_id":2,"total_amount":null,"status":"pending","shipping_address":null,"created_at":"2026-11-30 05:16:53","user_name":"Test User"},{"id":2,"user_id":2,"total_amount":1,"status":"pending","shipping_address":"1 Nguyen Hue, Q1","created_at":"2026-11-30 05:16:53","user_name":"Test User"},{"id":1,"user_id":2,"total_amount":30000000,"status":"pending","shipping_address":"1 Nguyen Hue, Q1","created_at":"2026-11-30 05:16:53","user_name":"Test User"}]
+[HTTP 200] [0.003939s]
+
+
+======== 2. KHÓA TÀI KHOẢN ========
+$ curl -s -X POST $B/api/register -H 'Content-Type: application/json' -d '{"name":"ks_lock1","email":"ks_lock1@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"User registered successfully","id":4}
+[HTTP 200] [0.006470s]
+
+$ curl -s -X POST $B/api/register -H 'Content-Type: application/json' -d '{"name":"ks_lock2","email":"ks_lock2@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"User registered successfully","id":5}
+[HTTP 200] [0.006190s]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; [print(u["email"], "login_attempts=",u["login_attempts"], "locked_until=",u["locked_until"]) for u in json.load(sys.stdin) if u["email"].startswith("ks_lock")]'; date -u +'now(UTC)= %Y-%m-%dT%H:%M:%SZ'
+ks_lock1@test.local login_attempts= 0 locked_until= None
+ks_lock2@test.local login_attempts= 0 locked_until= None
+now(UTC)= 2026-11-30T05:16:53Z
+
+# ks_lock1: sai lần 1
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock1@test.local","password":"SAI"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Invalid email or password"}
+[HTTP 401] [0.002554s]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; [print(u["email"], "login_attempts=",u["login_attempts"], "locked_until=",u["locked_until"]) for u in json.load(sys.stdin) if u["email"].startswith("ks_lock")]'; date -u +'now(UTC)= %Y-%m-%dT%H:%M:%SZ'
+ks_lock1@test.local login_attempts= 2 locked_until= None
+ks_lock2@test.local login_attempts= 0 locked_until= None
+now(UTC)= 2026-11-30T05:16:53Z
+
+# ks_lock1: sai lần 2
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock1@test.local","password":"SAI"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Invalid email or password"}
+[HTTP 401] [0.002634s]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; [print(u["email"], "login_attempts=",u["login_attempts"], "locked_until=",u["locked_until"]) for u in json.load(sys.stdin) if u["email"].startswith("ks_lock")]'; date -u +'now(UTC)= %Y-%m-%dT%H:%M:%SZ'
+ks_lock1@test.local login_attempts= 4 locked_until= 2026-11-30T05:19:53.471Z
+ks_lock2@test.local login_attempts= 0 locked_until= None
+now(UTC)= 2026-11-30T05:16:53Z
+
+# ks_lock1: đăng nhập ĐÚNG mật khẩu ngay sau đó
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock1@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}
+[HTTP 403] [0.005198s]
+
+# ks_lock1: sai lần 3
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock1@test.local","password":"SAI"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}
+[HTTP 403] [0.003015s]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; [print(u["email"], "login_attempts=",u["login_attempts"], "locked_until=",u["locked_until"]) for u in json.load(sys.stdin) if u["email"].startswith("ks_lock")]'; date -u +'now(UTC)= %Y-%m-%dT%H:%M:%SZ'
+ks_lock1@test.local login_attempts= 4 locked_until= 2026-11-30T05:19:53.471Z
+ks_lock2@test.local login_attempts= 0 locked_until= None
+now(UTC)= 2026-11-30T05:16:53Z
+
+# ks_lock2: sai 1 lần rồi đăng nhập đúng
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock2@test.local","password":"SAI"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Invalid email or password"}
+[HTTP 401] [0.003330s]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; [print(u["email"], "login_attempts=",u["login_attempts"], "locked_until=",u["locked_until"]) for u in json.load(sys.stdin) if u["email"].startswith("ks_lock")]'; date -u +'now(UTC)= %Y-%m-%dT%H:%M:%SZ'
+ks_lock1@test.local login_attempts= 4 locked_until= 2026-11-30T05:19:53.471Z
+ks_lock2@test.local login_attempts= 2 locked_until= None
+now(UTC)= 2026-11-30T05:16:53Z
+
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock2@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Login successful","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTYwMTU4MTN9.Hl0ESIE7bVkKyYWOgEnQHNqWWFJdocQvS0E_fE2mRks","user":{"id":5,"name":"ks_
+... [cắt bớt, tổng 393 ký tự]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; [print(u["email"], "login_attempts=",u["login_attempts"], "locked_until=",u["locked_until"]) for u in json.load(sys.stdin) if u["email"].startswith("ks_lock")]'; date -u +'now(UTC)= %Y-%m-%dT%H:%M:%SZ'
+ks_lock1@test.local login_attempts= 4 locked_until= 2026-11-30T05:19:53.471Z
+ks_lock2@test.local login_attempts= 0 locked_until= None
+now(UTC)= 2026-11-30T05:16:53Z
+
+
+======== 4b. TRẠNG THÁI TÍCH LŨY: giỏ hàng trong RAM (chạy trong lúc chờ hết khóa) ========
+# RSS trước:
+$ ps -o pid,rss,vsz,etime,args -p 121983
+    PID   RSS    VSZ     ELAPSED COMMAND
+ 121983 71916 1323240      00:02 node server.js
+
+$ for i in $(seq 1 3000); do curl -s -o /dev/null -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"product_id":1,"quantity":1,"name":"iPhone 15 Pro Max","price":30000000}'; done; echo done 3000 POST /api/cart
+done 3000 POST /api/cart
+
+$ curl -s $B/api/cart -H "Authorization: Bearer $TOKEN" -o /dev/null -w 'GET /api/cart: HTTP %{http_code}, %{size_download} byte, %{time_total}s\n'
+GET /api/cart: HTTP 200, 222123 byte, 0.004662s
+
+$ curl -s $B/api/cart -H "Authorization: Bearer $TOKEN" | python3 -c 'import json,sys; print("so dong trong gio:", len(json.load(sys.stdin)))'
+so dong trong gio: 3005
+
+# RSS sau:
+$ ps -o pid,rss,vsz,etime,args -p 121983
+    PID   RSS    VSZ     ELAPSED COMMAND
+ 121983 102888 1356032     00:44 node server.js
+
+
+======== 2 (tiếp). THỜI GIAN KHÓA ========
+# ks_lock1: đăng nhập ĐÚNG mật khẩu, ~30s sau lần sai thứ 2 (thực tế 43s)
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock1@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}
+[HTTP 403] [0.002123s]
+
+# ks_lock1: đăng nhập ĐÚNG mật khẩu, ~60s sau lần sai thứ 2 (thực tế 60s)
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock1@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}
+[HTTP 403] [0.002488s]
+
+# ks_lock1: đăng nhập ĐÚNG mật khẩu, ~170s sau lần sai thứ 2 (thực tế 170s)
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock1@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}
+[HTTP 403] [0.002020s]
+
+# ks_lock1: đăng nhập ĐÚNG mật khẩu, ~185s sau lần sai thứ 2 (thực tế 185s)
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock1@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Login successful","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTYwMTU5OTh9.WCd3GUhjQ_8nwSBNz83fPV0J9ii8Y8W
+... [cắt bớt, tổng 415 ký tự]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; [print(u["email"], "login_attempts=",u["login_attempts"], "locked_until=",u["locked_until"]) for u in json.load(sys.stdin) if u["email"].startswith("ks_lock")]'; date -u +'now(UTC)= %Y-%m-%dT%H:%M:%SZ'
+ks_lock1@test.local login_attempts= 0 locked_until= None
+ks_lock2@test.local login_attempts= 0 locked_until= None
+now(UTC)= 2026-11-30T05:19:58Z
+
+
+======== 3 (tiếp). SAU KHI KHỞI ĐỘNG LẠI BACKEND ========
+# Trước khi khởi động lại:
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("users:", len(d), [u["email"] for u in d])'
+users: 5 ['admin@eshop.com', 'test@eshop.com', 'ks_empty@test.local', 'ks_lock1@test.local', 'ks_lock2@test.local']
+
+$ curl -s $B/api/admin/orders -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; print("orders:", len(json.load(sys.stdin)))'
+orders: 5
+
+$ curl -s $B/api/products | python3 -c 'import json,sys; print("products:", len(json.load(sys.stdin)))'
+products: 5
+
+[backend tắt, PID 121983]
+[backend bật: cd backend && node server.js, PID 127537, 2026-11-30T12:19:59]
+# Sau khi khởi động lại (token cũ vẫn dùng):
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("users:", len(d), [u["email"] for u in d])'
+users: 2 ['admin@eshop.com', 'test@eshop.com']
+
+$ curl -s $B/api/admin/orders -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; print("orders:", len(json.load(sys.stdin)))'
+orders: 0
+
+$ curl -s $B/api/products | python3 -c 'import json,sys; print("products:", len(json.load(sys.stdin)))'
+products: 5
+
+$ curl -s $B/api/cart -H "Authorization: Bearer $TOKEN" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[]
+[HTTP 200] [0.002807s]
+
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock1@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Invalid email or password"}
+[HTTP 401] [0.016877s]
+
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"test@eshop.com","password":"Test1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Login successful","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTYw
+... [cắt bớt, tổng 389 ký tự]
+
+$ ps -o pid,rss,vsz,etime,args -p 127537
+    PID   RSS    VSZ     ELAPSED COMMAND
+ 127537 69040 1321964      00:00 node server.js
+
+# Trùng email khi đăng ký:
+$ curl -s -X POST $B/api/register -H 'Content-Type: application/json' -d '{"name":"dup","email":"ks_dup@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"User registered successfully","id":3}
+[HTTP 200] [0.012361s]
+
+$ curl -s -X POST $B/api/register -H 'Content-Type: application/json' -d '{"name":"dup","email":"ks_dup@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"User registered successfully","id":4}
+[HTTP 200] [0.016219s]
+
+
+======== ĐƯA VỀ TRẠNG THÁI BAN ĐẦU ========
+[backend tắt, PID 127537]
+[backend bật: cd backend && node server.js, PID 127584, 2026-11-30T12:20:00]
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("users:", len(d), [(u["email"],u["login_attempts"],u["locked_until"]) for u in d])'
+users: 2 [('admin@eshop.com', 0, None), ('test@eshop.com', 0, None)]
+
+$ curl -s $B/api/admin/orders -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; print("orders:", len(json.load(sys.stdin)))'
+orders: 0
+
+$ curl -s $B/api/products | python3 -c 'import json,sys; print("products:", len(json.load(sys.stdin)))'
+products: 5
+
+[backend tắt, PID 127584]
+$ lsof -ti tcp:3000 -sTCP:LISTEN || echo 'cổng 3000 trống'
+cổng 3000 trống
+

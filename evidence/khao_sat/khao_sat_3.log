@@ -1,0 +1,20 @@
+[backend bật lại: cd backend && node server.js, 2026-11-30 12:27; các lệnh dưới đây gõ trực tiếp trong shell, B=http://localhost:3000, TOKEN lấy từ POST /api/login của test@eshop.com]
+
+$ curl -s -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":2}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Added to cart"}
+[HTTP 200] [0.007008s]
+
+$ curl -s $B/api/cart -H "Authorization: Bearer $TOKEN" -w '\n[HTTP %{http_code}]\n'
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":2}]
+[HTTP 200]
+
+$ curl -s -X POST $B/api/checkout -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"total_amount":60000000,"shipping_address":"123 Le Loi, TP.HCM"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"Checkout successful","orderId":1}
+[HTTP 200] [0.009195s]
+
+# Header Authorization thiếu tiền tố "Bearer":
+$ curl -s -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: $TOKEN" -d '{}' -w '\n[HTTP %{http_code}]\n'
+{"error":"Unauthorized"}
+[HTTP 401]
+
+[backend tắt; cổng 3000 trống]

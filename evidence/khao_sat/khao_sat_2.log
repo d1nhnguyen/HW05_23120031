@@ -1,0 +1,129 @@
+[backend bật: cd backend && node server.js, PID 128409, 2026-11-30T12:20:38]
+
+======== BỔ SUNG A. Body sai định dạng ở /api/login ========
+$ curl -s -o /dev/null -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"test@eshop.com"' -w 'HTTP %{http_code}, Content-Type: %{content_type}\n'
+HTTP 400, Content-Type: text/html; charset=utf-8
+
+$ curl -s -o /dev/null -X POST $B/api/login -d 'email=test@eshop.com&password=Test1234!' -w 'HTTP %{http_code}, Content-Type: %{content_type}\n'
+HTTP 500, Content-Type: text/html; charset=utf-8
+
+$ curl -s -X POST $B/api/login -d 'email=test@eshop.com&password=Test1234!' | grep -o 'TypeError[^<]*<br>[^<]*' | head -1
+TypeError: Cannot destructure property &#39;email&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /home/npdinh/study/Homeworks/eshop-sut-main/backend/server.js:33:11
+
+
+======== BỔ SUNG B. Tìm kiếm: mã hóa URL và hoa/thường có dấu ========
+$ curl -s "$B/api/products?search=Bàn phím" -o /dev/null -w 'HTTP %{http_code}\n'; echo "curl exit code: $?"
+HTTP 000
+curl exit code: 3
+
+$ curl -s "$B/api/products?search=Bàn" -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+
+[HTTP 400] [0.001812s]
+
+$ curl -s -G $B/api/products --data-urlencode 'search=BÀN PHÍM' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[]
+[HTTP 200] [0.003242s]
+
+$ curl -s -G $B/api/products --data-urlencode 'search=BàN PHíM' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":5,"name":"Bàn phím cơ Keychron Q1","price":4000000,"description":"Gõ cực sướng, thiết kế kim loại","imageUrl":"https://placehold.co/300x300/png?text=Keychron+Q1","category_id":3}]
+[HTTP 200] [0.002636s]
+
+$ curl -s -G $B/api/products --data-urlencode 'search=phím cơ' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[{"id":5,"name":"Bàn phím cơ Keychron Q1","price":4000000,"description":"Gõ cực sướng, thiết kế kim loại","imageUrl":"https://placehold.co/300x300/png?text=Keychron+Q1","category_id":3}]
+[HTTP 200] [0.004645s]
+
+$ curl -s -G $B/api/products --data-urlencode 'search=cao cấp' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+[]
+[HTTP 200] [0.002919s]
+
+
+======== BỔ SUNG C. Đối chứng tăng RSS: 3000 GET so với 3000 POST /api/cart ========
+# RSS lúc mới bật:
+$ ps -o pid,rss,vsz,etime,args -p 128409
+    PID   RSS    VSZ     ELAPSED COMMAND
+ 128409 68988 1322336      00:00 node server.js
+
+$ for i in $(seq 1 3000); do curl -s -o /dev/null $B/api/products/1; done; echo done 3000 GET /api/products/1
+done 3000 GET /api/products/1
+
+# RSS sau 3000 GET:
+$ ps -o pid,rss,vsz,etime,args -p 128409
+    PID   RSS    VSZ     ELAPSED COMMAND
+ 128409 104312 1358300     00:44 node server.js
+
+$ for i in $(seq 1 3000); do curl -s -o /dev/null $B/api/products/1; done; echo done 3000 GET /api/products/1 lan 2
+done 3000 GET /api/products/1 lan 2
+
+# RSS sau 6000 GET:
+$ ps -o pid,rss,vsz,etime,args -p 128409
+    PID   RSS    VSZ     ELAPSED COMMAND
+ 128409 105556 1358516     01:23 node server.js
+
+$ for i in $(seq 1 3000); do curl -s -o /dev/null -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"product_id":1,"quantity":1,"name":"iPhone 15 Pro Max","price":30000000}'; done; echo done 3000 POST /api/cart
+done 3000 POST /api/cart
+
+# RSS sau 3000 POST cart:
+$ ps -o pid,rss,vsz,etime,args -p 128409
+    PID   RSS    VSZ     ELAPSED COMMAND
+ 128409 97068 1353092      02:06 node server.js
+
+$ for i in $(seq 1 3000); do curl -s -o /dev/null -X POST $B/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"product_id":1,"quantity":1,"name":"iPhone 15 Pro Max","price":30000000}'; done; echo done 3000 POST /api/cart
+done 3000 POST /api/cart
+
+# RSS sau 6000 POST cart:
+$ ps -o pid,rss,vsz,etime,args -p 128409
+    PID   RSS    VSZ     ELAPSED COMMAND
+ 128409 104112 1356644     02:46 node server.js
+
+$ curl -s $B/api/cart -H "Authorization: Bearer $TOKEN" -o /dev/null -w 'GET /api/cart: HTTP %{http_code}, %{size_download} byte, %{time_total}s\n'
+GET /api/cart: HTTP 200, 444001 byte, 0.010377s
+
+
+======== BỔ SUNG D. Sai mật khẩu sau khi hết khóa ========
+$ curl -s -X POST $B/api/register -H 'Content-Type: application/json' -d '{"name":"ks_lock3","email":"ks_lock3@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"message":"User registered successfully","id":3}
+[HTTP 200] [0.014865s]
+
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock3@test.local","password":"SAI"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Invalid email or password"}
+[HTTP 401] [0.002330s]
+
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock3@test.local","password":"SAI"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Invalid email or password"}
+[HTTP 401] [0.001981s]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; [print(u["email"], "login_attempts=",u["login_attempts"], "locked_until=",u["locked_until"]) for u in json.load(sys.stdin) if u["email"].startswith("ks_lock")]'; date -u +'now(UTC)= %Y-%m-%dT%H:%M:%SZ'
+ks_lock3@test.local login_attempts= 4 locked_until= 2026-11-30T05:26:24.260Z
+now(UTC)= 2026-11-30T05:23:24Z
+
+# 185s sau khi bị khóa: sai mật khẩu thêm 1 lần
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock3@test.local","password":"SAI"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Invalid email or password"}
+[HTTP 401] [0.002469s]
+
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; [print(u["email"], "login_attempts=",u["login_attempts"], "locked_until=",u["locked_until"]) for u in json.load(sys.stdin) if u["email"].startswith("ks_lock")]'; date -u +'now(UTC)= %Y-%m-%dT%H:%M:%SZ'
+ks_lock3@test.local login_attempts= 6 locked_until= 2026-11-30T05:29:29.328Z
+now(UTC)= 2026-11-30T05:26:29Z
+
+# đăng nhập đúng ngay sau đó
+$ curl -s -X POST $B/api/login -H 'Content-Type: application/json' -d '{"email":"ks_lock3@test.local","password":"Pass1234!"}' -w '\n[HTTP %{http_code}] [%{time_total}s]\n'
+{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}
+[HTTP 403] [0.001860s]
+
+
+======== ĐƯA VỀ TRẠNG THÁI BAN ĐẦU ========
+[backend tắt, PID 128409]
+[backend bật: cd backend && node server.js, PID 144891, 2026-11-30T12:26:29]
+$ curl -s $B/api/admin/users -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("users:", len(d), [(u["email"],u["login_attempts"],u["locked_until"]) for u in d])'
+users: 2 [('admin@eshop.com', 0, None), ('test@eshop.com', 0, None)]
+
+$ curl -s $B/api/admin/orders -H "Authorization: Bearer $ADMIN" | python3 -c 'import json,sys; print("orders:", len(json.load(sys.stdin)))'
+orders: 0
+
+$ curl -s $B/api/products | python3 -c 'import json,sys; print("products:", len(json.load(sys.stdin)))'
+products: 5
+
+[backend tắt, PID 144891]
+$ lsof -ti tcp:3000 -sTCP:LISTEN || echo 'cổng 3000 trống'
+cổng 3000 trống
+
