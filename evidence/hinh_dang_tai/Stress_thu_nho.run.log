@@ -1,0 +1,23 @@
+=================== 23120031_Stress_20261130 → evidence/hinh_dang_tai/Stress_thu_nho (2026-11-30T15:37:12+07:00) ===================
+backend: không chạy
+backend: đã bật, PID 260519, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+summary =  28753 in 00:10:31 =   45.5/s Avg:     4 Min:     0 Max:    44 Err:     0 (0.00%)
+summary =  31045 in 00:11:01 =   46.9/s Avg:     4 Min:     0 Max:    44 Err:     0 (0.00%)
+summary =  33334 in 00:11:31 =   48.2/s Avg:     4 Min:     0 Max:    44 Err:     0 (0.00%)
+summary =  35496 in 00:12:00 =   49.3/s Avg:     4 Min:     0 Max:    44 Err:     0 (0.00%)
+... end of run
+{"plan": "23120031_Stress_20261130", "jmeter_args": "-Jbase=50 -Jstep=20", "accounts": 3500, "heap": "2g",
+ "started": "2026-11-30T15:37:27+07:00", "ended": "2026-11-30T15:49:30+07:00", "wall_s": 723,
+ "node_pid": 260519, "node_alive_after": true, "orders_in_db_after": 6890,
+ "jmeter_log_errors": 0, "jmeter_oom": 0,
+ "mem_avail_before_mb": 8804, "listen_overflows": 0, "syn_retrans": 8,
+ "thermal_throttle_events": "195",
+ "power_profile": "balanced", "ac_online": "1",
+ "governor": "powersave",
+ "epp": "balance_performance",
+ "no_turbo": "0", "hostname": "home"}
+backend: đã dừng (PID 260519)
+=================== xong 23120031_Stress_20261130 (2026-11-30T15:49:32+07:00) ===================
+stress shape exit 1

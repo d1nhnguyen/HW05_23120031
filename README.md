@@ -52,6 +52,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Workflow và baseline | [report/03_workflow_baseline.md](report/03_workflow_baseline.md) |
 | Dò điểm gãy | [report/04_do_diem_gay.md](report/04_do_diem_gay.md) |
 | Plan Load | [report/05_plan_load.md](report/05_plan_load.md) |
+| Plan Stress | [report/06_plan_stress.md](report/06_plan_stress.md) |
 
 ## Test summary
 
