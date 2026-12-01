@@ -36,7 +36,7 @@ ADMIN=$(tok admin@eshop.com 'Admin123!')
 export ADMIN B J PW
 
 # ---------- BUG-01 (phần 1): khóa tài khoản; phần chờ 35 giây và 185 giây nằm ở cuối script ----------
-start BUG-01_khoa_tai_khoan "FR-02: bộ đếm đăng nhập sai, ngưỡng khóa và thời gian khóa"
+start da_biet_issue33-34_khoa_tai_khoan "FR-02: bộ đếm đăng nhập sai, ngưỡng khóa và thời gian khóa"
 reg "Bug01 A" bug01a@test.local; reg "Bug01 B" bug01b@test.local
 say "## Hai tài khoản mới đăng ký (mật khẩu đúng là $PW)"; users bug01
 say "## Sai mật khẩu lần 1"
@@ -55,14 +55,14 @@ curl -s -o /dev/null -X POST $B/api/login -H "$J" -d '{"email":"bug01b@test.loca
 LOG01=$LOG
 
 # ---------- BUG-02: mật khẩu dạng rõ trong response ----------
-start BUG-02_mat_khau_dang_ro "SEC-01: mật khẩu không được lưu dưới dạng plaintext"
+start BUG-70_mat_khau_dang_ro "SEC-01: mật khẩu không được lưu dưới dạng plaintext"
 reg "Bug02" bug02@test.local
 run "$c -X POST $B/api/login -H '$J' -d '{\"email\":\"bug02@test.local\",\"password\":\"$PW\"}'"
 say "## Trường password trong response:"
 run "curl -s -X POST $B/api/login -H '$J' -d '{\"email\":\"bug02@test.local\",\"password\":\"$PW\"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"user\"][\"password\"])'"
 
 # ---------- BUG-03: SQL injection ở tìm kiếm ----------
-start BUG-03_sql_injection_tim_kiem "SEC-05: truy vấn phải dùng Parameterized Query (GET /api/products?search=)"
+start BUG-71_sql_injection_tim_kiem "SEC-05: truy vấn phải dùng Parameterized Query (GET /api/products?search=)"
 say "## Đối chứng: từ khóa không khớp sản phẩm nào"
 run "$c -G $B/api/products --data-urlencode 'search=zzz'"
 say "## Một dấu nháy đơn làm hỏng câu SQL; thông báo lỗi của SQLite lộ ra ngoài"
@@ -73,7 +73,7 @@ say "## UNION đọc bảng users qua endpoint công khai, không cần token (c
 run "$c -G $B/api/products --data-urlencode \"search=zzz' UNION SELECT id,email,password,role,null,null FROM users --\""
 
 # ---------- BUG-04: API sản phẩm không yêu cầu token ----------
-start BUG-04_products_khong_can_token "FR-12 / SEC-02 / SEC-03: POST/PUT/DELETE /api/products phải yêu cầu token admin"
+start BUG-72_products_khong_can_token "FR-12 / SEC-02 / SEC-03: POST/PUT/DELETE /api/products phải yêu cầu token admin"
 say "## Đối chứng: một API admin khác có kiểm tra token"
 run "$c $B/api/admin/users"
 say "## Thêm sản phẩm, KHÔNG gửi header Authorization"
@@ -88,7 +88,7 @@ run "$c -X DELETE $B/api/products/$PID4"
 run "$c $B/api/products/$PID4"
 
 # ---------- BUG-05 và BUG-06: checkout ----------
-start BUG-05_checkout_nhan_total_cua_client "FR-08: backend phải tự tính lại tổng tiền, không chấp nhận total_amount do client gửi"
+start da_biet_issue5_checkout_nhan_total_cua_client "FR-08: backend phải tự tính lại tổng tiền, không chấp nhận total_amount do client gửi"
 reg "Bug05" bug05@test.local; T5=$(tok bug05@test.local "$PW"); export T5
 say "## \$T5 là token của bug05@test.local (tài khoản mới, giỏ trống)"
 say "## Thêm 1 iPhone 15 Pro Max giá 30 000 000 vào giỏ"
@@ -99,7 +99,7 @@ run "$c -X POST $B/api/checkout -H '$J' -H \"Authorization: Bearer \$T5\" -d '{\
 say "## Đơn hàng được ghi nhận với tổng tiền nào?"
 run "$c $B/api/orders/my-orders -H \"Authorization: Bearer \$T5\""
 
-start BUG-06_gio_hang_khong_xoa_sau_checkout "FR-08: sau thanh toán thành công, giỏ hàng được xóa"
+start da_biet_issue4_gio_hang_khong_xoa_sau_checkout "FR-08: sau thanh toán thành công, giỏ hàng được xóa"
 say "## Tiếp tục với tài khoản bug05@test.local, ngay sau lần checkout thành công ở BUG-05"
 run "$c $B/api/cart -H \"Authorization: Bearer \$T5\""
 say "## Checkout lần nữa mà không thêm gì vào giỏ: tạo thêm một đơn hàng"
@@ -107,7 +107,7 @@ run "$c -X POST $B/api/checkout -H '$J' -H \"Authorization: Bearer \$T5\" -d '{\
 run "$c $B/api/cart -H \"Authorization: Bearer \$T5\""
 
 # ---------- BUG-07: thêm cùng sản phẩm tạo dòng mới ----------
-start BUG-07_gio_hang_khong_cong_don "FR-07: thêm cùng một sản phẩm vào giỏ sẽ tăng số lượng, không tạo dòng mới"
+start da_biet_issue54_gio_hang_khong_cong_don "FR-07: thêm cùng một sản phẩm vào giỏ sẽ tăng số lượng, không tạo dòng mới"
 reg "Bug07" bug07@test.local; T7=$(tok bug07@test.local "$PW"); export T7
 say "## \$T7 là token của bug07@test.local (tài khoản mới, giỏ trống)"
 run "$c $B/api/cart -H \"Authorization: Bearer \$T7\""
@@ -117,7 +117,7 @@ run "$c -X POST $B/api/cart -H '$J' -H \"Authorization: Bearer \$T7\" -d '{\"id\
 run "$c $B/api/cart -H \"Authorization: Bearer \$T7\""
 
 # ---------- BUG-08: đăng ký trùng email ----------
-start BUG-08_dang_ky_trung_email "FR-01: email phải là duy nhất trong hệ thống"
+start da_biet_issue20_dang_ky_trung_email "FR-01: email phải là duy nhất trong hệ thống"
 run "$c -X POST $B/api/register -H '$J' -d '{\"name\":\"Bug08 lan 1\",\"email\":\"bug08@test.local\",\"password\":\"$PW\"}'"
 run "$c -X POST $B/api/register -H '$J' -d '{\"name\":\"Bug08 lan 2\",\"email\":\"bug08@test.local\",\"password\":\"$PW\"}'"
 say "## Danh sách người dùng (qua API admin), lọc theo email đó:"

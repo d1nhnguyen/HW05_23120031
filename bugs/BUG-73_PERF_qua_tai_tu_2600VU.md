@@ -1,6 +1,10 @@
-<!-- Bản nháp issue. Dán phần từ dòng "Tiêu đề" trở xuống vào GitHub; sinh viên tự tạo issue bằng tay. -->
+<!-- Bản nháp issue cho repo d1nhnguyen/eshop-sut. Đã đối chiếu với 115 issue có sẵn ngày 01/12/2026: chưa có issue nào về nội dung này. Sinh viên tự tạo issue bằng tay. -->
 
-**Tiêu đề:** [Hiệu năng] Từ 2600 người dùng đồng thời, login chờ nhiều giây (p95 1–5 giây) dù CPU của backend chưa đầy; ở 3000 người dùng throughput giảm và có lỗi không mở được kết nối
+**Tiêu đề:** [PERF] [BUG-73] Từ 2600 người dùng đồng thời, login chờ nhiều giây (p95 1–5 giây) dù CPU của backend chưa đầy; ở 3000 người dùng throughput giảm và có lỗi không mở được kết nối
+
+**Nhãn:** `HW05` (repo `d1nhnguyen/eshop-sut` chưa có nhãn này; cần tạo trước)
+
+**Người báo:** 23120031 · **Ngày:** 2026-12-01 · **Thành phần:** Backend – `POST /api/login`, `POST /api/checkout` dưới tải · **Mức độ / Ưu tiên:** Major / Trung bình · **Tái hiện được:** ở mọi lượt cắm sạc đã chạy từ 2600 VU trở lên (3 lượt ở 2600 VU, 1 lượt ở 2900, 1 lượt ở 3000)
 
 **Loại:** Vấn đề hiệu năng · **Yêu cầu liên quan:** README của SUT **không có** yêu cầu hiệu năng nào; đối chiếu với tiêu chí tự đặt của bài kiểm thử (xem "Kết quả mong đợi"). Endpoint: `POST /api/login` (FR-02), `POST /api/checkout` (FR-08)
 
@@ -8,7 +12,7 @@
 
 | | |
 |---|---|
-| SUT | EShop backend (`eshop-sut-main/backend`), `node server.js`, cổng 3000, SQLite. Bản phát cho môn học, không có mã commit; README ghi "Phiên bản: 2.0 — Cập nhật: 2026-05-14"; SHA-256 của `backend/server.js`: `47573ce5a6bf9a894748d2bb56cc8d1659ad7acd033fdd6db6b3e4d9473eb487` |
+| SUT | EShop backend, `d1nhnguyen/eshop-sut` commit `85af3ba` (bản `eshop-sut-main` chạy local; `backend/server.js` và `backend/database.js` trùng từng byte với commit này), `node server.js`, cổng 3000, SQLite |
 | Node.js / hệ điều hành | v22.23.4 / Ubuntu 24.04.5 LTS, kernel 7.0.0-44 |
 | Máy | Một laptop Dell Latitude 3520 (i5-1135G7, 4 nhân 8 luồng, 16 GB RAM, không swap) chạy **cả backend lẫn JMeter**; cắm sạc (`ac_online: 1`, `epp: balance_performance`) |
 | Công cụ | Apache JMeter 5.6.3, chế độ dòng lệnh, không plugin, heap 2 GB |
@@ -69,7 +73,7 @@ Thêm từ đợt dò ngày 30/11 (cùng máy, giữ 120 giây): 2600 VU cho p95
 
 ## Mức độ nghiêm trọng
 
-**Trung bình.** Vượt khoảng 2600 người dùng đồng thời, người dùng chờ nhiều giây để đăng nhập và thanh toán; ở 3000 một phần nhỏ không kết nối được. Không mất dữ liệu, không có lỗi 5xx, và hệ thống hồi phục ngay khi tải giảm. Không xếp cao hơn vì README không đặt mục tiêu tải, và ngưỡng đo được phụ thuộc vào máy thử.
+**Major / Trung bình.** Vượt khoảng 2600 người dùng đồng thời, người dùng chờ nhiều giây để đăng nhập và thanh toán; ở 3000 một phần nhỏ không kết nối được. Không mất dữ liệu, không có lỗi 5xx, và hệ thống hồi phục ngay khi tải giảm. Không xếp cao hơn vì README không đặt mục tiêu tải, và ngưỡng đo được phụ thuộc vào máy thử.
 
 ## Bằng chứng
 

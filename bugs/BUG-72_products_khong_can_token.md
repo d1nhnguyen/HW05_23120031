@@ -1,6 +1,10 @@
-<!-- Bản nháp issue. Dán phần từ dòng "Tiêu đề" trở xuống vào GitHub; sinh viên tự tạo issue bằng tay. -->
+<!-- Bản nháp issue cho repo d1nhnguyen/eshop-sut. Đã đối chiếu với 115 issue có sẵn ngày 01/12/2026: chưa có issue nào về nội dung này. Sinh viên tự tạo issue bằng tay. -->
 
-**Tiêu đề:** [FR-12] POST/PUT/DELETE /api/products không yêu cầu token: ai cũng thêm, sửa, xóa được sản phẩm
+**Tiêu đề:** [API] [BUG-72] [FR-12] POST/PUT/DELETE /api/products không yêu cầu token: ai cũng thêm, sửa, xóa được sản phẩm
+
+**Nhãn:** `HW05` (repo `d1nhnguyen/eshop-sut` chưa có nhãn này; cần tạo trước), `bug`
+
+**Người báo:** 23120031 · **Ngày:** 2026-12-01 · **Thành phần:** Backend – `POST`, `PUT`, `DELETE /api/products` · **Mức độ / Ưu tiên:** Critical / Cao · **Tái hiện được:** Luôn luôn
 
 **Loại:** Bảo mật · **Yêu cầu liên quan:** FR-12; SEC-02; SEC-03
 
@@ -9,7 +13,7 @@
 | | |
 |---|---|
 | SUT | EShop backend (`eshop-sut-main/backend`), bật bằng `node server.js`, cổng 3000 |
-| Phiên bản SUT | Bản phát cho môn học, không có lịch sử git nên không có mã commit. README của SUT ghi "Phiên bản: 2.0 — Cập nhật: 2026-05-14"; `backend/package.json` ghi `1.0.0`. SHA-256 của `backend/server.js`: `47573ce5a6bf9a894748d2bb56cc8d1659ad7acd033fdd6db6b3e4d9473eb487` |
+| Phiên bản SUT | `d1nhnguyen/eshop-sut`, commit `85af3ba` (bản `eshop-sut-main` chạy local; `backend/server.js` và `backend/database.js` trùng từng byte với commit này: blob `34f55a2` và `bd11e99`) |
 | Node.js | v22.23.4 (express ^5.2.1, sqlite3 ^6.0.1, jsonwebtoken ^9.0.3) |
 | Hệ điều hành | Ubuntu 24.04.5 LTS, kernel 7.0.0-44, máy `home` (Dell Latitude 3520) |
 | Dữ liệu | Backend vừa khởi động lại: 2 user, 5 sản phẩm, 0 đơn hàng |
@@ -17,7 +21,7 @@
 
 ## Các bước tái hiện
 
-Không lệnh nào dưới đây gửi header `Authorization`.
+Không lệnh nào dưới đây gửi header `Authorization`. (Tên sản phẩm "BUG-04 …" trong các lệnh là mã tạm dùng lúc tái hiện, trước khi issue này được đánh số BUG-72; giữ nguyên để khớp với log.)
 
 1. Đối chứng, một API admin khác: `curl -s http://localhost:3000/api/admin/users`
 2. Thêm sản phẩm:
@@ -52,11 +56,11 @@ Bước 2, 3, 4 phải trả 401 khi không có token, như bước 1.
 
 ## Mức độ nghiêm trọng
 
-**Nghiêm trọng.** Bất kỳ ai gọi được API đều đổi giá, đổi tên hoặc xóa toàn bộ danh mục sản phẩm mà không cần tài khoản. Vi phạm trực tiếp FR-12, SEC-02 và SEC-03. Chưa thử `/api/categories` và `/api/coupons`; issue này chỉ khẳng định về `/api/products`.
+**Critical / Cao.** Bất kỳ ai gọi được API đều đổi giá, đổi tên hoặc xóa toàn bộ danh mục sản phẩm mà không cần tài khoản. Vi phạm trực tiếp FR-12, SEC-02 và SEC-03. Chưa thử `/api/categories` và `/api/coupons`; issue này chỉ khẳng định về `/api/products`.
 
 ## Bằng chứng
 
-- Lệnh và output đầy đủ của lần tái hiện ngày 01/12/2026: [`evidence/bugs/BUG-04_products_khong_can_token.log`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/evidence/bugs/BUG-04_products_khong_can_token.log)
+- Lệnh và output đầy đủ của lần tái hiện ngày 01/12/2026: [`evidence/bugs/BUG-72_products_khong_can_token.log`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/evidence/bugs/BUG-72_products_khong_can_token.log)
 - Script tái hiện: [`scripts/bugs/tai_hien.sh`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/scripts/bugs/tai_hien.sh)
 - POST không token được dùng từ 30/11/2026 để nạp 200 sản phẩm test ([`scripts/seed.py`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/scripts/seed.py), mô tả ở [`report/02_du_lieu_test.md`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/report/02_du_lieu_test.md)). PUT và DELETE được thử lần đầu ở lần tái hiện này.
 
