@@ -7,7 +7,7 @@
 - **Lượt chạy:** một lần duy nhất, 20:44:19–20:48:33 ngày 01/12/2026, do sinh viên tự chạy trên terminal, có phần mềm quay màn hình chạy suốt lượt.
 - **Kết quả không bị xóa hay sửa.** File `.jtl` là bản thô nguyên vẹn; chỉ tên file được đổi (mục 1).
 - **Video của lượt này đã bị xóa nhầm** sau khi các khung hình ở mục 9 được cắt ra. Tám ảnh đó là phần còn lại của video.
-- **Một lượt chạy lại khi cắm sạc**, với tên kết quả không có hậu tố, là việc còn phải làm ([báo cáo plan Spike, mục 3](07_plan_spike.md)).
+- **Lượt chạy lại khi cắm sạc**, với tên kết quả không có hậu tố, đã được thực hiện lúc 21:39 cùng ngày: [báo cáo 14](14_ket_qua_spike_vuot_nguong_cam_sac.md), có bảng so hai lượt ở mục 7.1. Các chỗ bên dưới ghi "chưa có lượt đối chứng khi cắm sạc" là viết trước lượt đó và được giữ nguyên.
 
 ## 0. Kết luận nào còn dùng được
 

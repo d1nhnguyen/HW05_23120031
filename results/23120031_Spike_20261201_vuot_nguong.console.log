@@ -1,0 +1,23 @@
+Creating summariser <summary>
+Created the tree successfully using test-plans/23120031_Spike_20261201.jmx
+Starting standalone test @ 2026 Dec 1 21:39:11 ICT (1796135951819)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +    740 in 00:00:18 =   41.3/s Avg:     3 Min:     0 Max:    40 Err:     0 (0.00%) Active: 182 Started: 182 Finished: 0
+summary +   2982 in 00:00:30 =   99.4/s Avg:     3 Min:     0 Max:    22 Err:     0 (0.00%) Active: 202 Started: 202 Finished: 0
+summary =   3722 in 00:00:48 =   77.7/s Avg:     3 Min:     0 Max:    40 Err:     0 (0.00%)
+summary +  16467 in 00:00:30 =  548.9/s Avg:    59 Min:     0 Max:   797 Err:     0 (0.00%) Active: 2602 Started: 2602 Finished: 0
+summary =  20189 in 00:01:18 =  259.1/s Avg:    49 Min:     0 Max:   797 Err:     0 (0.00%)
+summary +  34063 in 00:00:30 = 1135.4/s Avg:   298 Min:     0 Max:  4950 Err:     0 (0.00%) Active: 2602 Started: 2602 Finished: 0
+summary =  54252 in 00:01:48 =  502.6/s Avg:   206 Min:     0 Max:  4950 Err:     0 (0.00%)
+summary +  24862 in 00:00:30 =  828.8/s Avg:   528 Min:     0 Max:  5065 Err:     0 (0.00%) Active: 202 Started: 2602 Finished: 2400
+summary =  79114 in 00:02:18 =  573.6/s Avg:   307 Min:     0 Max:  5065 Err:     0 (0.00%)
+summary +   3028 in 00:00:30 =  100.9/s Avg:     7 Min:     0 Max:   392 Err:     0 (0.00%) Active: 202 Started: 2602 Finished: 2400
+summary =  82142 in 00:02:48 =  489.1/s Avg:   296 Min:     0 Max:  5065 Err:     0 (0.00%)
+summary +   3037 in 00:00:30 =  101.2/s Avg:     3 Min:     0 Max:    47 Err:     0 (0.00%) Active: 202 Started: 2602 Finished: 2400
+summary =  85179 in 00:03:18 =  430.3/s Avg:   285 Min:     0 Max:  5065 Err:     0 (0.00%)
+summary +   3029 in 00:00:30 =  101.0/s Avg:     4 Min:     0 Max:    36 Err:     0 (0.00%) Active: 202 Started: 2602 Finished: 2400
+summary =  88208 in 00:03:48 =  387.0/s Avg:   276 Min:     0 Max:  5065 Err:     0 (0.00%)
+summary +   2248 in 00:00:25 =   91.7/s Avg:     3 Min:     0 Max:    20 Err:     0 (0.00%) Active: 0 Started: 2602 Finished: 2602
+summary =  90456 in 00:04:12 =  358.3/s Avg:   269 Min:     0 Max:  5065 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 21:43:24 ICT (1796136204526)
+... end of run

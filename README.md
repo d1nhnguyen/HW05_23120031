@@ -60,6 +60,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Plan Soak | [report/11_plan_soak.md](report/11_plan_soak.md) |
 | Lượt bổ sung chạy bằng pin: Spike vượt ngưỡng (không so được với các lượt cắm sạc) | [report/12_ket_qua_spike_vuot_nguong.md](report/12_ket_qua_spike_vuot_nguong.md) |
 | Lượt bổ sung chạy bằng pin: Soak (chỉ dùng được phần RSS theo thời gian) | [report/13_ket_qua_soak_pin.md](report/13_ket_qua_soak_pin.md) |
+| Lượt bổ sung Spike vượt ngưỡng (đỉnh 2600 VU), chạy khi cắm sạc, có bảng so với lượt chạy bằng pin | [report/14_ket_qua_spike_vuot_nguong_cam_sac.md](report/14_ket_qua_spike_vuot_nguong_cam_sac.md) |
 
 ## Test summary
 
@@ -67,7 +68,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 
 | Mục | Kết quả |
 |---|---|
-| Kịch bản đã chạy | Load (01/12/2026): 1000 VU, 498,9 request/giây khi giữ tải, 0 lỗi, p95 checkout 28 ms. Stress (01/12/2026): bậc thang 1000 → 3000 VU, ổn tới 2200 VU, gãy ở 2600 VU (p95 login 1033 ms), throughput cao nhất 1269,5 request/giây, 30 lỗi hết thời gian chờ kết nối. Spike (01/12/2026): 200 → 1800 VU trong 10 giây, 894,4 request/giây ở đỉnh, 0 lỗi, p95 login 43 ms, hồi phục trong vòng 5 giây |
+| Kịch bản đã chạy | Load (01/12/2026): 1000 VU, 498,9 request/giây khi giữ tải, 0 lỗi, p95 checkout 28 ms. Stress (01/12/2026): bậc thang 1000 → 3000 VU, ổn tới 2200 VU, gãy ở 2600 VU (p95 login 1033 ms), throughput cao nhất 1269,5 request/giây, 30 lỗi hết thời gian chờ kết nối. Spike (01/12/2026): 200 → 1800 VU trong 10 giây, 894,4 request/giây ở đỉnh, 0 lỗi, p95 login 43 ms, hồi phục trong vòng 5 giây. Lượt bổ sung Spike vượt ngưỡng (01/12/2026, cắm sạc): 200 → 2600 VU trong 10 giây, 1098,2 request/giây ở đỉnh, 0 lỗi, p95 login 3808 ms (quá tải), hết quá tải trong vòng 5 giây sau khi tải rút |
 | Nhóm endpoint đã phủ | – |
 | Ngưỡng endurance (RPS ổn định tối đa, trần bộ nhớ) | – |
 | Số bug / performance issue | – |
