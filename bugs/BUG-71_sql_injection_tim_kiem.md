@@ -1,8 +1,8 @@
-<!-- Bản nháp issue cho repo d1nhnguyen/eshop-sut. Đã đối chiếu với 115 issue có sẵn ngày 01/12/2026: chưa có issue nào về nội dung này. Sinh viên tự tạo issue bằng tay. -->
+<!-- Đã tạo thành issue #117 ngày 02/12/2026: https://github.com/d1nhnguyen/eshop-sut/issues/117 (Claude tạo bằng gh theo yêu cầu của sinh viên, ảnh đính bằng gh issue edit --attach). File này là bản nguồn của nội dung issue. -->
 
 **Tiêu đề:** [API] [BUG-71] [SEC-05] SQL injection ở GET /api/products?search=: đọc được email và mật khẩu của mọi tài khoản mà không cần đăng nhập
 
-**Nhãn:** `HW05` (repo `d1nhnguyen/eshop-sut` chưa có nhãn này; cần tạo trước), `bug`
+**Nhãn:** `HW05`, `bug`
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-01 · **Thành phần:** Backend – `GET /api/products?search=` · **Mức độ / Ưu tiên:** Critical / Cao · **Tái hiện được:** Luôn luôn
 

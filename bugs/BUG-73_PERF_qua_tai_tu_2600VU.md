@@ -1,8 +1,8 @@
-<!-- Bản nháp issue cho repo d1nhnguyen/eshop-sut. Đã đối chiếu với 115 issue có sẵn ngày 01/12/2026: chưa có issue nào về nội dung này. Sinh viên tự tạo issue bằng tay. -->
+<!-- Đã tạo thành issue #119 ngày 02/12/2026: https://github.com/d1nhnguyen/eshop-sut/issues/119 (Claude tạo bằng gh theo yêu cầu của sinh viên, ảnh đính bằng gh issue edit --attach). File này là bản nguồn của nội dung issue. -->
 
 **Tiêu đề:** [PERF] [BUG-73] Từ 2600 người dùng đồng thời, login chờ nhiều giây (p95 1–5 giây) dù CPU của backend chưa đầy; ở 3000 người dùng throughput giảm và có lỗi không mở được kết nối
 
-**Nhãn:** `HW05` (repo `d1nhnguyen/eshop-sut` chưa có nhãn này; cần tạo trước)
+**Nhãn:** `HW05`
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-01 · **Thành phần:** Backend – `POST /api/login`, `POST /api/checkout` dưới tải · **Mức độ / Ưu tiên:** Major / Trung bình · **Tái hiện được:** ở mọi lượt cắm sạc đã chạy từ 2600 VU trở lên (3 lượt ở 2600 VU, 1 lượt ở 2900, 1 lượt ở 3000)
 

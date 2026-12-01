@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tạo nhãn HW05 và bốn issue BUG-70..BUG-73 trên d1nhnguyen/eshop-sut, rồi đính ảnh.
-# SINH VIÊN TỰ CHẠY script này trong terminal của mình (Claude không chạy nó).
+# Đã chạy một lần ngày 02/12/2026 (Claude chạy theo yêu cầu của sinh viên), tạo #116–#119. Script tự dừng nếu issue mới nhất không còn là #115, nên không tạo trùng.
 # Cách đính ảnh giống HW03: `gh issue edit <số> --attach '<file>#<chú thích>'` (cần gh >= 2.102).
 # Dùng:  scripts/bugs/tao_issue.sh          # chạy thật
 #        DRY=1 scripts/bugs/tao_issue.sh    # chỉ in ra các lệnh sẽ chạy

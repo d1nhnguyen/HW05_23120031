@@ -1,21 +1,22 @@
 # Danh sách lỗi và vấn đề hiệu năng của HW05
 
-- **Chưa có issue nào được tạo hay bình luận trên GitHub.** Sinh viên tự làm bằng tay.
+- **Bốn issue mới đã được tạo ngày 02/12/2026** trên `d1nhnguyen/eshop-sut`: #116, #117, #118, #119, nhãn `HW05` và `bug`, dưới tài khoản `d1nhnguyen`. Theo yêu cầu của sinh viên, Claude tạo nhãn, tạo issue và đính ảnh bằng `gh` ([`scripts/bugs/tao_issue.sh`](../scripts/bugs/tao_issue.sh), cùng cách với HW03); ảnh terminal và ảnh biểu đồ do sinh viên tự chụp. **Chưa bình luận vào issue cũ nào.**
+- **Ảnh chụp trang GitHub:** [`screenshots_github/`](screenshots_github/) gồm danh sách lọc theo nhãn `HW05` và trang của từng issue.
 - **Nguồn:** báo cáo 01 tới 17; chỉ đưa vào thứ đã quan sát được trên hệ thống đang chạy.
 - **Tái hiện:** ngày 01/12/2026, 23:12–23:15, trên backend vừa reset, bằng [`scripts/bugs/tai_hien.sh`](../scripts/bugs/tai_hien.sh); lệnh và output thật ở [`evidence/bugs/`](../evidence/bugs/).
 - **Đối chiếu với repo chung:** `d1nhnguyen/eshop-sut` có 115 issue (tới `[GUI] [BUG-69]`). Mười ứng viên ban đầu được đối chiếu với danh sách đó, đọc nội dung các issue có vẻ trùng, và tìm theo từ khóa trong toàn bộ tiêu đề lẫn nội dung.
 - **Phiên bản SUT:** `d1nhnguyen/eshop-sut` commit `85af3ba`. Bản `eshop-sut-main` chạy local không có thư mục `.git`, nhưng `backend/server.js` và `backend/database.js` trùng từng byte với commit này (blob `34f55a2` và `bd11e99`, so bằng `git hash-object`). Bản danh sách trước ghi "không có mã commit"; điều đó sai và đã được sửa.
 
-## 1. Issue mới cần tạo (4)
+## 1. Issue mới đã tạo (4)
 
-Đánh số nối tiếp từ BUG-70; nhãn `HW05` (repo chưa có nhãn này, cần tạo trước).
+Đánh số nối tiếp từ BUG-70; nhãn `HW05` và `bug`.
 
 | Mã | Tiêu đề | Yêu cầu | Loại | Mức độ / Ưu tiên | Tái hiện 01/12 | Bản nháp |
 |---|---|---|---|---|---|---|
-| BUG-70 | `[API] [BUG-70] [SEC-01]` Mật khẩu được lưu và trả về ở dạng rõ: response của `POST /api/login` chứa trường `password` | SEC-01 | Bảo mật | Major / Cao | Được | [BUG-70](BUG-70_mat_khau_dang_ro.md) |
-| BUG-71 | `[API] [BUG-71] [SEC-05]` SQL injection ở `GET /api/products?search=`: đọc được email và mật khẩu của mọi tài khoản mà không cần đăng nhập | SEC-05, FR-05 | Bảo mật | Critical / Cao | Được | [BUG-71](BUG-71_sql_injection_tim_kiem.md) |
-| BUG-72 | `[API] [BUG-72] [FR-12]` `POST/PUT/DELETE /api/products` không yêu cầu token | FR-12, SEC-02, SEC-03 | Bảo mật | Critical / Cao | Được | [BUG-72](BUG-72_products_khong_can_token.md) |
-| BUG-73 | `[PERF] [BUG-73]` Từ 2600 người dùng đồng thời, login chờ nhiều giây (p95 1–5 giây) dù CPU của backend chưa đầy; ở 3000 người dùng throughput giảm và có lỗi không mở được kết nối | Không có yêu cầu hiệu năng trong README; tiêu chí tự đặt | Hiệu năng | Major / Trung bình | Bằng các lượt JMeter; số từ `.jtl` | [BUG-73](BUG-73_PERF_qua_tai_tu_2600VU.md) |
+| BUG-70 ([#116](https://github.com/d1nhnguyen/eshop-sut/issues/116)) | `[API] [BUG-70] [SEC-01]` Mật khẩu được lưu và trả về ở dạng rõ: response của `POST /api/login` chứa trường `password` | SEC-01 | Bảo mật | Major / Cao | Được | [BUG-70](BUG-70_mat_khau_dang_ro.md) |
+| BUG-71 ([#117](https://github.com/d1nhnguyen/eshop-sut/issues/117)) | `[API] [BUG-71] [SEC-05]` SQL injection ở `GET /api/products?search=`: đọc được email và mật khẩu của mọi tài khoản mà không cần đăng nhập | SEC-05, FR-05 | Bảo mật | Critical / Cao | Được | [BUG-71](BUG-71_sql_injection_tim_kiem.md) |
+| BUG-72 ([#118](https://github.com/d1nhnguyen/eshop-sut/issues/118)) | `[API] [BUG-72] [FR-12]` `POST/PUT/DELETE /api/products` không yêu cầu token | FR-12, SEC-02, SEC-03 | Bảo mật | Critical / Cao | Được | [BUG-72](BUG-72_products_khong_can_token.md) |
+| BUG-73 ([#119](https://github.com/d1nhnguyen/eshop-sut/issues/119)) | `[PERF] [BUG-73]` Từ 2600 người dùng đồng thời, login chờ nhiều giây (p95 1–5 giây) dù CPU của backend chưa đầy; ở 3000 người dùng throughput giảm và có lỗi không mở được kết nối | Không có yêu cầu hiệu năng trong README; tiêu chí tự đặt | Hiệu năng | Major / Trung bình | Bằng các lượt JMeter; số từ `.jtl` | [BUG-73](BUG-73_PERF_qua_tai_tu_2600VU.md) |
 
 **Kết quả tìm trùng cho bốn mục này** (tìm trong tiêu đề và nội dung của cả 115 issue):
 
@@ -56,9 +57,7 @@ Kiểm sơ bộ của sinh viên (BUG-01 ↔ #33, #34; BUG-05 ↔ #5; BUG-06 ↔
 
 Không ứng viên nào bị loại vì không tái hiện được.
 
-## 5. Việc sinh viên cần làm
+## 5. Việc còn lại
 
-1. Tạo nhãn `HW05` trong `d1nhnguyen/eshop-sut`.
-2. Đọc bốn bản nháp, sửa lời cho đúng ý mình, chạy lại lệnh và **tự chụp ảnh** theo mục "Ảnh cần đính kèm" của từng file, rồi tạo issue bằng tay.
-3. Nếu muốn, bình luận vào #34, #5, #4, #54 theo cột "Điều mới" ở mục 2.
-4. Chụp ảnh danh sách issue lưu vào thư mục này, và cập nhật dòng số lỗi trong README sau khi đã tạo.
+1. (Tùy chọn) Bình luận vào #34, #5, #4, #54 theo cột "Điều mới" ở mục 2; chưa làm.
+2. Ghi việc Claude tạo issue vào AI Audit Report.
