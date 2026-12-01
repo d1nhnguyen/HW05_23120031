@@ -57,6 +57,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Kết quả Load | [report/08_ket_qua_load.md](report/08_ket_qua_load.md) |
 | Kết quả Stress | [report/09_ket_qua_stress.md](report/09_ket_qua_stress.md) |
 | Kết quả Spike | [report/10_ket_qua_spike.md](report/10_ket_qua_spike.md) |
+| Plan Soak | [report/11_plan_soak.md](report/11_plan_soak.md) |
 
 ## Test summary
 

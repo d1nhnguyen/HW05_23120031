@@ -1,0 +1,36 @@
+File: evidence/hinh_dang_tai/Soak_thu_nho.jtl
+Tổng số mẫu: 6288; mẫu cuối kết thúc ở giây 180.4. Mốc 0 là lúc JMeter bắt đầu test (dòng 'Running the test!' của evidence/hinh_dang_tai/Soak_thu_nho.jmeter.log); mẫu đầu tiên của .jtl bắt đầu 2.1 giây sau mốc này.
+
+Thời điểm khởi động thread theo log của JMeter (giây, tính từ mốc 0):
+  nhóm             số thread  thread đầu khởi động  thread cuối khởi động  thread đầu kết thúc
+  Luồng chính             75                   0.3                   29.9                177.8
+  Đăng nhập sai            2                   0.4                    0.9                179.3
+
+Thời điểm của từng Thread Group theo .jtl (giây):
+  nhóm              delay thiết kế  mẫu đầu tiên  dừng thiết kế  mẫu cuối cùng  thread thiết kế  grpThreads lớn nhất
+  Luồng chính                    0           2.1            180          180.4               75                   75
+  Đăng nhập sai                  0           2.6            180          179.8                2                    2
+
+Số thread hoạt động theo thời gian (mỗi ô: đo được / thiết kế đúng lịch):
+       giây |    Luồng chính |  Đăng nhập sai |  tổng thiết kế |  tổng đo được | allThreads | mẫu/giây |
+       0-10 |        25 / 25 |          2 / 2 |             27 |            27 |         27 |      5.5 |
+      10-20 |        50 / 50 |          2 / 2 |             52 |            52 |         52 |     18.2 |
+      20-30 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     31.0 |
+      30-40 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.8 |
+      40-50 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.6 |
+      50-60 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     37.2 |
+      60-70 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.2 |
+      70-80 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     37.9 |
+      80-90 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     37.1 |
+     90-100 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.2 |
+    100-110 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.9 |
+    110-120 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.8 |
+    120-130 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.5 |
+    130-140 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.4 |
+    140-150 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.3 |
+    150-160 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     37.4 |
+    160-170 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.4 |
+    170-180 |        75 / 75 |          2 / 2 |             77 |            77 |         77 |     38.4 |
+    180-190 |         10 / 0 |          0 / 0 |              0 |            10 |         10 |      1.0 |
+
+KẾT QUẢ: hình dạng tải khớp thiết kế ở mọi khoảng 10 giây (dung sai 2 thread và 1 giây)
