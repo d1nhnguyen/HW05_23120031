@@ -57,5 +57,7 @@ Trường `user.password` đúng bằng mật khẩu vừa gõ. Giá trị trong
 
 ## Ảnh cần đính kèm (sinh viên tự chụp)
 
+Ảnh sinh viên đã chụp ngày 02/12/2026, kéo vào issue theo thứ tự: `evidence/bugs/BUG-70_01_login_tra_mat_khau.png`. Danh sách dưới đây là gợi ý ban đầu.
+
 1. Terminal: lệnh đăng nhập và response có `"password":"Bug12345!"`.
 2. (Tùy chọn) Tab Network của trình duyệt khi đăng nhập ở frontend web, phần Response của `/api/login`.

@@ -54,14 +54,14 @@ curl -s -o /dev/null -X POST $B/api/login -H "$J" -d '{"email":"bug01b@test.loca
 curl -s -o /dev/null -X POST $B/api/login -H "$J" -d '{"email":"bug01b@test.local","password":"sai"}'
 LOG01=$LOG
 
-# ---------- BUG-02: mật khẩu dạng rõ trong response ----------
+# ---------- BUG-70: mật khẩu dạng rõ trong response ----------
 start BUG-70_mat_khau_dang_ro "SEC-01: mật khẩu không được lưu dưới dạng plaintext"
 reg "Bug02" bug02@test.local
 run "$c -X POST $B/api/login -H '$J' -d '{\"email\":\"bug02@test.local\",\"password\":\"$PW\"}'"
 say "## Trường password trong response:"
 run "curl -s -X POST $B/api/login -H '$J' -d '{\"email\":\"bug02@test.local\",\"password\":\"$PW\"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"user\"][\"password\"])'"
 
-# ---------- BUG-03: SQL injection ở tìm kiếm ----------
+# ---------- BUG-71: SQL injection ở tìm kiếm ----------
 start BUG-71_sql_injection_tim_kiem "SEC-05: truy vấn phải dùng Parameterized Query (GET /api/products?search=)"
 say "## Đối chứng: từ khóa không khớp sản phẩm nào"
 run "$c -G $B/api/products --data-urlencode 'search=zzz'"
@@ -72,16 +72,16 @@ run "curl -s -G $B/api/products --data-urlencode \"search=zzz' OR '1'='1' --\" |
 say "## UNION đọc bảng users qua endpoint công khai, không cần token (cột name = email, cột price = mật khẩu, cột description = role)"
 run "$c -G $B/api/products --data-urlencode \"search=zzz' UNION SELECT id,email,password,role,null,null FROM users --\""
 
-# ---------- BUG-04: API sản phẩm không yêu cầu token ----------
+# ---------- BUG-72: API sản phẩm không yêu cầu token ----------
 start BUG-72_products_khong_can_token "FR-12 / SEC-02 / SEC-03: POST/PUT/DELETE /api/products phải yêu cầu token admin"
 say "## Đối chứng: một API admin khác có kiểm tra token"
 run "$c $B/api/admin/users"
 say "## Thêm sản phẩm, KHÔNG gửi header Authorization"
-run "$c -X POST $B/api/products -H '$J' -d '{\"name\":\"BUG-04 khong token\",\"price\":1,\"description\":\"x\",\"imageUrl\":\"\",\"category_id\":1}'"
-PID4=$(curl -s -G $B/api/products --data-urlencode 'search=BUG-04' | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d[0]["id"] if d else "")')
+run "$c -X POST $B/api/products -H '$J' -d '{\"name\":\"BUG-72 khong token\",\"price\":1,\"description\":\"x\",\"imageUrl\":\"\",\"category_id\":1}'"
+PID4=$(curl -s -G $B/api/products --data-urlencode 'search=BUG-72' | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d[0]["id"] if d else "")')
 run "$c $B/api/products/$PID4"
 say "## Sửa sản phẩm đó, KHÔNG gửi token"
-run "$c -X PUT $B/api/products/$PID4 -H '$J' -d '{\"name\":\"BUG-04 da sua\",\"price\":2,\"description\":\"y\",\"imageUrl\":\"\",\"category_id\":1}'"
+run "$c -X PUT $B/api/products/$PID4 -H '$J' -d '{\"name\":\"BUG-72 da sua\",\"price\":2,\"description\":\"y\",\"imageUrl\":\"\",\"category_id\":1}'"
 run "$c $B/api/products/$PID4"
 say "## Xóa sản phẩm đó, KHÔNG gửi token"
 run "$c -X DELETE $B/api/products/$PID4"

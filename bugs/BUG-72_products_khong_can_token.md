@@ -21,16 +21,16 @@
 
 ## Các bước tái hiện
 
-Không lệnh nào dưới đây gửi header `Authorization`. (Tên sản phẩm "BUG-04 …" trong các lệnh là mã tạm dùng lúc tái hiện, trước khi issue này được đánh số BUG-72; giữ nguyên để khớp với log.)
+Không lệnh nào dưới đây gửi header `Authorization`.
 
 1. Đối chứng, một API admin khác: `curl -s http://localhost:3000/api/admin/users`
 2. Thêm sản phẩm:
    ```
-   curl -s -X POST http://localhost:3000/api/products -H 'Content-Type: application/json' -d '{"name":"BUG-04 khong token","price":1,"description":"x","imageUrl":"","category_id":1}'
+   curl -s -X POST http://localhost:3000/api/products -H 'Content-Type: application/json' -d '{"name":"BUG-72 khong token","price":1,"description":"x","imageUrl":"","category_id":1}'
    ```
 3. Sửa sản phẩm vừa tạo (id trả về ở bước 2, ở đây là 6):
    ```
-   curl -s -X PUT http://localhost:3000/api/products/6 -H 'Content-Type: application/json' -d '{"name":"BUG-04 da sua","price":2,"description":"y","imageUrl":"","category_id":1}'
+   curl -s -X PUT http://localhost:3000/api/products/6 -H 'Content-Type: application/json' -d '{"name":"BUG-72 da sua","price":2,"description":"y","imageUrl":"","category_id":1}'
    ```
 4. Xóa: `curl -s -X DELETE http://localhost:3000/api/products/6`
 5. Sau mỗi bước, đọc lại bằng `curl -s http://localhost:3000/api/products/6`.
@@ -66,6 +66,8 @@ Bước 2, 3, 4 phải trả 401 khi không có token, như bước 1.
 
 ## Ảnh cần đính kèm (sinh viên tự chụp)
 
+Ảnh sinh viên đã chụp ngày 02/12/2026, kéo vào issue theo thứ tự: `evidence/bugs/BUG-72_01_post_khong_token.png`, `evidence/bugs/BUG-72_02_put_delete_khong_token.png`. Danh sách dưới đây là gợi ý ban đầu.
+
 1. Terminal: bước 1 trả 401 và bước 2 trả 200 trong cùng một khung hình.
 2. Terminal: bước 4 (DELETE không token) trả 200.
-3. (Tùy chọn) Trang chủ frontend web hiện sản phẩm "BUG-04 khong token" sau bước 2.
+3. (Tùy chọn) Trang chủ frontend web hiện sản phẩm "BUG-72 khong token" sau bước 2.

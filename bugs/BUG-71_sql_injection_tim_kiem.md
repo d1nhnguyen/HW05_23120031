@@ -85,6 +85,8 @@ Từ khóa được ghép thẳng vào câu SQL, nên người gọi viết đư
 
 ## Ảnh cần đính kèm (sinh viên tự chụp)
 
+Ảnh sinh viên đã chụp ngày 02/12/2026, kéo vào issue theo thứ tự: `evidence/bugs/BUG-71_01_loi_500.png`, `evidence/bugs/BUG-71_02_union_doc_users.png`. Danh sách dưới đây là gợi ý ban đầu.
+
 1. Terminal: lệnh ở bước 2 và trang lỗi `SQLITE_ERROR`.
 2. Terminal: lệnh ở bước 4 và output có `admin@eshop.com` cùng mật khẩu.
 3. (Tùy chọn) Ô tìm kiếm của frontend web với từ khóa `a'b`.

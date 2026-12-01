@@ -83,7 +83,12 @@ Thêm từ đợt dò ngày 30/11 (cùng máy, giữ 120 giây): 2600 VU cho p95
 
 ## Ảnh cần đính kèm (sinh viên tự chụp)
 
-1. Ảnh JMeter và `htop` trong cùng khung hình ở bậc 5 hoặc 6 của Stress (đã có trong `evidence/stress/`).
-2. Khung hình giây 126 của Spike vượt ngưỡng: `evidence/spike_vuot_nguong/05_giay126_cuoi_dinh_khong_loi.png` (`Avg: 298 ... Max: 4950`, `node` 39,6% CPU).
-3. Biểu đồ "Response Times Over Time" trong HTML report của lượt Stress (mở `reports/23120031_Stress_20261201/index.html`, mục Charts → Over Time).
-4. Ảnh Summary Report của lượt Stress trong GUI (đã có ở báo cáo 09, mục 3.6).
+Hai ảnh có sẵn trong repo, kéo thẳng vào issue:
+
+1. `evidence/stress/09_summary_report_gui.png`: Summary Report của lượt Stress trong GUI của JMeter.
+2. `evidence/spike_vuot_nguong/05_giay126_cuoi_dinh_khong_loi.png`: giây 126 của Spike vượt ngưỡng, terminal JMeter và `htop` trong cùng khung hình (`Avg: 298 ... Max: 4950`, `node` 39,6% CPU).
+
+Ảnh nên chụp thêm:
+
+3. Ảnh JMeter và `htop` trong cùng khung hình ở bậc 5 hoặc 6 của Stress (đã có trong `evidence/stress/`, ví dụ `06_16-45-23_vua_het_bac5_2600VU.png`).
+4. Biểu đồ "Response Times Over Time" trong HTML report của lượt Stress (mở `reports/23120031_Stress_20261201/index.html`, mục Charts → Over Time).
