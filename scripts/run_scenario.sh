@@ -2,9 +2,9 @@
 # Chạy một test plan JMeter ở chế độ dòng lệnh, kèm ghi tài nguyên và thông tin lượt chạy.
 #
 # Dùng:  scripts/run_scenario.sh <tên plan, không có .jmx> <tiền tố file kết quả> [tham số -J...]
-#   ví dụ (chính thức):  REPORT_DIR=reports/23120031_Load_20261130 \
-#                        scripts/run_scenario.sh 23120031_Load_20261130 results/23120031_Load_20261130
-#   ví dụ (thu nhỏ):     scripts/run_scenario.sh 23120031_Load_20261130 evidence/hinh_dang_tai/Load_thu_nho -Jvu=50
+#   ví dụ (chính thức):  REPORT_DIR=reports/23120031_Load_20261201 \
+#                        scripts/run_scenario.sh 23120031_Load_20261201 results/23120031_Load_20261201
+#   ví dụ (thu nhỏ):     scripts/run_scenario.sh 23120031_Load_20261201 evidence/hinh_dang_tai/Load_thu_nho -Jvu=50
 #
 # Sinh ra: <tiền tố>.jtl, .jmeter.log, .gc.log, .monitor.csv, .backend.log, .meta.json
 # Biến môi trường:

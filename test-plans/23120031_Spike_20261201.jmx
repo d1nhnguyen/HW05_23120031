@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
   <hashTree>
-    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="23120031_Spike_20261130">
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="23120031_Spike_20261201">
       <stringProp name="TestPlan.comments">Spike test: nền 200 người dùng ảo chạy suốt 250 giây. Ở giây 60, nhóm đột biến thêm 1600 VU trong 10 giây (tổng 1800), giữ 60 giây rồi dừng ở giây 130. Từ giây 130 tới 250 chỉ còn nền, để quan sát hồi phục. Đỉnh 1800 là mức cao nhất chạy sạch khi tăng tải từ từ. Cần fragment_workflow.jmx và fragment_lockout.jmx cùng thư mục. Think-time 1-3 giây, assertion và CSV nằm trong fragment. Chỉ dùng thành phần gốc của JMeter 5.6.3.</stringProp>
       <boolProp name="TestPlan.functional_mode">false</boolProp>
       <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>

@@ -1,7 +1,8 @@
 # Plan Load
 
-- **File:** [`test-plans/23120031_Load_20261130.jmx`](../test-plans/23120031_Load_20261130.jmx)
+- **File:** [`test-plans/23120031_Load_20261201.jmx`](../test-plans/23120031_Load_20261201.jmx)
 - **Trạng thái:** đã viết và chạy thử thu nhỏ. **Lượt chính thức chưa chạy.**
+- **Đổi tên ngày 01/12/2026:** plan được đổi từ `23120031_Load_20261130` sang `23120031_Load_20261201` trước lượt chạy chính thức, để ngày trong tên trùng ngày chạy. Lượt chạy thử thu nhỏ trong báo cáo này chạy ngày 30/11 khi plan còn mang tên cũ, nên các file bằng chứng của nó (`.meta.json`, `.run.log`, `.jmeter.log` trong `evidence/hinh_dang_tai/`) vẫn ghi tên cũ. Nội dung plan không đổi; khác biệt duy nhất là thuộc tính `testname`.
 - **Căn cứ:** tham số ở [mục 7 của báo cáo dò điểm gãy](04_do_diem_gay.md), đã được duyệt.
 
 ## 1. Thiết kế
@@ -21,7 +22,7 @@
 Cây test plan:
 
 ```
-23120031_Load_20261130
+23120031_Load_20261201
 ├─ Thread Group "Luồng chính"     1000 thread, ramp-up 120 s, duration 420 s → Include fragment_workflow.jmx
 ├─ Thread Group "Đăng nhập sai"   2 thread, duration 420 s                   → Include fragment_lockout.jmx
 └─ Aggregate Report
@@ -40,8 +41,8 @@ Plan chỉ dùng thành phần gốc của JMeter 5.6.3. Workflow, CSV, think-ti
 Lệnh cho lượt chính thức (chưa chạy):
 
 ```
-REPORT_DIR=reports/23120031_Load_20261130 MIN_AVAIL=6000 \
-  scripts/run_scenario.sh 23120031_Load_20261130 results/23120031_Load_20261130
+REPORT_DIR=reports/23120031_Load_20261201 MIN_AVAIL=6000 \
+  scripts/run_scenario.sh 23120031_Load_20261201 results/23120031_Load_20261201
 ```
 
 ## 3. Chạy thử thu nhỏ
@@ -49,7 +50,7 @@ REPORT_DIR=reports/23120031_Load_20261130 MIN_AVAIL=6000 \
 Số người dùng ảo chia cho 20 (50 thay cho 1000); thời gian giữ nguyên, để kiểm đúng lịch.
 
 ```
-scripts/run_scenario.sh 23120031_Load_20261130 evidence/hinh_dang_tai/Load_thu_nho -Jvu=50
+scripts/run_scenario.sh 23120031_Load_20261201 evidence/hinh_dang_tai/Load_thu_nho -Jvu=50
 python3 scripts/load_shape.py evidence/hinh_dang_tai/Load_thu_nho.jtl \
   --jmeter-log evidence/hinh_dang_tai/Load_thu_nho.jmeter.log \
   --group "Luồng chính:0:120:420:50" --group "Đăng nhập sai:0:1:420:2"

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
   <hashTree>
-    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="23120031_Load_20261130">
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="23120031_Load_20261201">
       <stringProp name="TestPlan.comments">Load test: ramp-up 120 giây lên 1000 người dùng ảo, giữ 300 giây (tổng 420 giây). 1000 VU bằng khoảng 55% mức ổn định cao nhất đo được khi dò điểm gãy (1800 VU). Cần fragment_workflow.jmx và fragment_lockout.jmx cùng thư mục. Think-time 1-3 giây, assertion và CSV nằm trong fragment. Chỉ dùng thành phần gốc của JMeter 5.6.3.</stringProp>
       <boolProp name="TestPlan.functional_mode">false</boolProp>
       <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>

@@ -1,7 +1,8 @@
 # Plan Spike
 
-- **File:** [`test-plans/23120031_Spike_20261130.jmx`](../test-plans/23120031_Spike_20261130.jmx)
+- **File:** [`test-plans/23120031_Spike_20261201.jmx`](../test-plans/23120031_Spike_20261201.jmx)
 - **Trạng thái:** đã viết và chạy thử thu nhỏ. **Lượt chính thức chưa chạy.**
+- **Đổi tên ngày 01/12/2026:** plan được đổi từ `23120031_Spike_20261130` sang `23120031_Spike_20261201` trước lượt chạy chính thức, để ngày trong tên trùng ngày chạy. Lượt chạy thử thu nhỏ trong báo cáo này chạy ngày 30/11 khi plan còn mang tên cũ, nên các file bằng chứng của nó (`.meta.json`, `.run.log`, `.jmeter.log` trong `evidence/hinh_dang_tai/`) vẫn ghi tên cũ. Nội dung plan không đổi; khác biệt duy nhất là thuộc tính `testname`.
 - **Căn cứ:** tham số ở [mục 7 của báo cáo dò điểm gãy](04_do_diem_gay.md), đã được duyệt.
 
 ## 1. Thiết kế
@@ -31,7 +32,7 @@ Một nhóm nền chạy suốt và một nhóm đột biến bật lên rồi t
 Cây test plan:
 
 ```
-23120031_Spike_20261130
+23120031_Spike_20261201
 ├─ Thread Group "Nền"        200 thread, delay  0 s, ramp-up 20 s, duration 250 s → Include fragment_workflow.jmx
 ├─ Thread Group "Đột biến"  1600 thread, delay 60 s, ramp-up 10 s, duration  70 s → Include fragment_workflow.jmx
 ├─ Thread Group "Đăng nhập sai"   2 thread, duration 250 s                        → Include fragment_lockout.jmx
@@ -43,8 +44,8 @@ Số người dùng đổi được bằng `-JbaseVu` và `-JburstVu`. Thời l�
 Lệnh cho lượt chính thức (chưa chạy):
 
 ```
-REPORT_DIR=reports/23120031_Spike_20261130 MIN_AVAIL=6000 \
-  scripts/run_scenario.sh 23120031_Spike_20261130 results/23120031_Spike_20261130
+REPORT_DIR=reports/23120031_Spike_20261201 MIN_AVAIL=6000 \
+  scripts/run_scenario.sh 23120031_Spike_20261201 results/23120031_Spike_20261201
 ```
 
 ## 2. Chạy thử thu nhỏ
@@ -52,7 +53,7 @@ REPORT_DIR=reports/23120031_Spike_20261130 MIN_AVAIL=6000 \
 Số người dùng ảo chia cho 20 (nền 10, đột biến 80); thời gian giữ nguyên. Cách đọc hình dạng tải từ `.jtl` mô tả ở [báo cáo plan Load, mục 3.1](05_plan_load.md).
 
 ```
-scripts/run_scenario.sh 23120031_Spike_20261130 evidence/hinh_dang_tai/Spike_thu_nho -JbaseVu=10 -JburstVu=80
+scripts/run_scenario.sh 23120031_Spike_20261201 evidence/hinh_dang_tai/Spike_thu_nho -JbaseVu=10 -JburstVu=80
 python3 scripts/load_shape.py evidence/hinh_dang_tai/Spike_thu_nho.jtl \
   --jmeter-log evidence/hinh_dang_tai/Spike_thu_nho.jmeter.log \
   --group "Nền:0:20:250:10" --group "Đột biến:60:10:70:80" --group "Đăng nhập sai:0:1:250:2"
