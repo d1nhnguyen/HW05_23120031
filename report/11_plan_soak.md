@@ -1,7 +1,7 @@
 # Plan Soak
 
 - **File:** [`test-plans/23120031_Soak_20261201.jmx`](../test-plans/23120031_Soak_20261201.jmx)
-- **Trạng thái:** đã viết và chạy thử thu nhỏ. **Lượt chính thức (cắm sạc) chưa chạy.**
+- **Trạng thái:** đã viết, chạy thử thu nhỏ, và **đã chạy lượt chính thức khi cắm sạc lúc 21:57 ngày 01/12/2026; kết quả ở [báo cáo 15](15_ket_qua_soak.md).** Phần dưới đây được giữ như đã viết trước khi chạy.
 - **Lượt chạy bằng pin:** plan này đã được chạy một lần lúc 20:59 ngày 01/12/2026 khi máy dùng pin (`ac_online: 0`, `epp: balance_power`). Kết quả đó được giữ nguyên với hậu tố `_pin` và mô tả ở [báo cáo 13](13_ket_qua_soak_pin.md); nó chỉ trả lời được câu hỏi về dạng đường tăng RSS, không trả lời được câu hỏi về p95. Từ ngày 01/12, `scripts/run_scenario.sh` dừng ngay nếu máy không cắm sạc.
 - **Căn cứ:** tham số ở [mục 7 của báo cáo dò điểm gãy](04_do_diem_gay.md), đã được duyệt.
 - **Vai trò:** đây là bài endurance của đề bài, chạy bổ sung sau ba kịch bản Load, Stress, Spike.

@@ -6,7 +6,7 @@
 - **Lượt chạy:** một lần duy nhất, 20:59:00–21:16:02 ngày 01/12/2026, do sinh viên tự chạy trên terminal, có phần mềm quay màn hình chạy suốt lượt. Lượt này bắt đầu 10 phút sau khi lượt Spike vượt ngưỡng (cũng chạy bằng pin, [báo cáo 12](12_ket_qua_spike_vuot_nguong.md)) kết thúc.
 - **Kết quả không bị xóa hay sửa.** File `.jtl` là bản thô nguyên vẹn (654 684 mẫu, 93,2 MB); chỉ tên file được đổi (mục 1).
 - **Video của lượt này đã bị xóa nhầm** sau khi các khung hình ở mục 8 được cắt ra.
-- **Một lượt Soak chạy lại khi cắm sạc**, với tên kết quả không có hậu tố, là việc còn phải làm ([báo cáo plan Soak](11_plan_soak.md)). Đó mới là lượt endurance chính thức của bài.
+- **Lượt Soak chạy lại khi cắm sạc**, với tên kết quả không có hậu tố, đã được thực hiện lúc 21:57 cùng ngày: [báo cáo 15](15_ket_qua_soak.md), có bảng so hai lượt ở mục 6. Đó là lượt endurance chính thức của bài. Các chỗ bên dưới ghi "chờ lượt cắm sạc" là viết trước lượt đó và được giữ nguyên.
 
 ## 0. Kết luận nào còn dùng được
 
