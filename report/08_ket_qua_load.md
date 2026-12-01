@@ -168,7 +168,7 @@ Con số 69 khớp với hành vi khóa đã khảo sát: 20 tài khoản, mỗi
 | Total | 179979 | 0 | 4,64 | 2 | 6 | 8 | 13 | 71 |
 
 - **Số mẫu, số lỗi, trung bình, trung vị và giá trị lớn nhất trùng khớp** với bảng ở mục 3.2.
-- **Percentile của năm bước trong workflow lệch nhau nhiều nhất 1 ms** (ví dụ p95 của login: 22 trong HTML report, 23 theo script). JMeter tính percentile theo cách khác với nearest-rank. Riêng nhánh đăng nhập sai lệch nhiều hơn ở p99 (40 so với 35): nhánh này chỉ có 428 mẫu, nên chỉ 4–5 mẫu nằm trên mốc p99 và kết quả phụ thuộc mạnh vào cách tính.
+- **Percentile của năm bước trong workflow lệch nhau nhiều nhất 1 ms** (ví dụ p95 của login: 22 trong HTML report, 23 theo script). Nguyên nhân, xác định ở [báo cáo Stress, mục 3.5](09_ket_qua_stress.md): HTML report tính percentile trên 20 000 mẫu gần nhất của mỗi sampler chứ không trên cả lượt. Với lượt Load, tải ổn định nên hai cách tính gần như trùng nhau. Riêng nhánh đăng nhập sai lệch nhiều hơn ở p99 (40 so với 35): nhánh này chỉ có 428 mẫu, nên chỉ 4–5 mẫu nằm trên mốc p99 và kết quả phụ thuộc mạnh vào cách nội suy.
 - **Throughput trong HTML report (429,4 request/giây cho Total) là của cả lượt, gồm ramp-up**, nên thấp hơn 498,9 của giai đoạn giữ tải.
 
 ## 4. Đơn hàng trong DB

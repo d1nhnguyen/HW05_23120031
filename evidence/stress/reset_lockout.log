@@ -1,0 +1,28 @@
+=== TRƯỚC KHI RESET: trạng thái DB do lượt Stress để lại, đọc ở chế độ chỉ đọc (2026-12-01T16:50:30+07:00) ===
+$ /home/npdinh/Android/Sdk/platform-tools/sqlite3 -readonly /home/npdinh/study/Homeworks/eshop-sut-main/backend/database.sqlite "select count(*) as orders from orders; select count(*) as lock_accounts_locked from users where email like 'hw05_lock%' and locked_until is not null; select email, login_attempts, locked_until from users where email like 'hw05_lock%' order by email limit 3; select count(*) as main_accounts_touched from users where email like 'hw05_user%' and (login_attempts<>0 or locked_until is not null);"
+129495
+20
+hw05_lock01@test.local|10|2026-12-01T09:48:32.054Z
+hw05_lock02@test.local|10|2026-12-01T09:48:33.802Z
+hw05_lock03@test.local|10|2026-12-01T09:48:33.309Z
+0
+
+=== RESET ===
+$ scripts/sut.sh reset && python3 scripts/seed.py 3500 | tail -1
+backend: không chạy
+backend: đã bật, PID 30326, cổng 3000, log /tmp/eshop-sut-hw05-1000/backend.log
+reset: dữ liệu đã về seed (2 user, 5 sản phẩm, 0 đơn hàng)
+xong. data/search.csv là file viết tay, không bị thay đổi.
+
+=== SAU KHI RESET ===
+$ T=$(curl -s -X POST localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"admin@eshop.com","password":"Admin123!"}' | python3 -c 'import json,sys;print(json.load(sys.stdin)["token"])'); curl -s localhost:3000/api/admin/users -H "Authorization: Bearer $T" | python3 -c 'import json,sys; d=json.load(sys.stdin); lk=[u for u in d if u["email"].startswith("hw05_lock")]; print("users:", len(d), "| tài khoản nhánh đăng nhập sai:", len(lk), "| đang khóa:", sum(1 for u in lk if u["locked_until"]), "| login_attempts khác 0:", sum(1 for u in d if u["login_attempts"]))'; curl -s localhost:3000/api/admin/orders -H "Authorization: Bearer $T" | python3 -c 'import json,sys; print("orders:", len(json.load(sys.stdin)))'
+users: 3522 | tài khoản nhánh đăng nhập sai: 20 | đang khóa: 0 | login_attempts khác 0: 0
+orders: 0
+
+$ curl -s -o /dev/null -w 'hw05_lock01 đăng nhập đúng mật khẩu: HTTP %{http_code}\n' -X POST localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"hw05_lock01@test.local","password":"Hw05!Lk01"}'
+hw05_lock01 đăng nhập đúng mật khẩu: HTTP 200
+
+$ scripts/sut.sh stop; scripts/sut.sh status
+backend: đã dừng (PID 30326)
+backend: không chạy
+

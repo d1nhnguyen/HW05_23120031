@@ -121,6 +121,7 @@ def main():
     ap.add_argument("prefix")
     ap.add_argument("--window", action="append", default=[], help="tên:từ:tới (giây, tính từ lúc JMeter bắt đầu test)")
     ap.add_argument("--json", default=None)
+    ap.add_argument("--series", type=int, default=0, help="in thêm chuỗi thời gian, mỗi dòng dài chừng này giây")
     args = ap.parse_args()
     P = args.prefix
 
@@ -219,6 +220,40 @@ def main():
                                                   "Lời gọi ghi node TB (/giây)", "RAM khả dụng min (MB)", "Xung nhịp TB (MHz)",
                                                   "Nhiệt độ max (°C)", "Số lần hạ xung do nhiệt",
                                                   "CPU tiến trình khác TB / max (% một lõi)"], rows_out)
+
+    # ---- Chuỗi thời gian
+    if args.series:
+        step = args.series
+        print(f"### Chuỗi thời gian, mỗi dòng {step} giây (mẫu xếp theo lúc bắt đầu; thời gian tính bằng ms)\n")
+        buckets = collections.defaultdict(list)
+        for r in rows:
+            buckets[int((int(r["timeStamp"]) - t0) // (step * 1000))].append(r)
+        out = []
+        for b in range(0, max(buckets) + 1):
+            w = buckets.get(b, [])
+
+            def el(label):
+                return sorted(int(r["elapsed"]) for r in w if r["label"] == label)
+
+            login = [r for r in w if r["label"] == STEPS[0]]
+            post = sorted(int(r["elapsed"]) - int(r["Connect"]) for r in login)
+            syn = 100 * sum(int(r["Connect"]) >= 900 for r in login) / len(login) if login else 0
+            l1, s2, s3, s4, s5 = (el(x) for x in STEPS)
+            m = [r for r in mon if t0 + b * step * 1000 <= int(r["ts_ms"]) < t0 + (b + 1) * step * 1000 and r.get("node_main_cpu")]
+            mc = [float(r["node_main_cpu"]) for r in m]
+            sw = [float(r["node_syscw"]) for r in m if r.get("node_syscw")]
+            out.append([f"{b * step}–{(b + 1) * step}", max((int(r["allThreads"]) for r in w), default=0),
+                        f(sum(len(x) for x in (l1, s2, s3, s4, s5)) / step, 0), f(len(l1) / step, 1),
+                        f"{f(pctl(l1, 50))} / {f(pctl(l1, 95))}", f"{f(pctl(post, 50))} / {f(pctl(post, 95))}", f(syn, 1),
+                        f"{f(pctl(s2, 50))} / {f(pctl(s2, 95))} / {f(pctl(s2, 99))}",
+                        f"{f(pctl(s4, 50))} / {f(pctl(s4, 95))} / {f(pctl(s4, 99))}",
+                        f"{f(pctl(s5, 50))} / {f(pctl(s5, 95))}",
+                        sum(r["success"] != "true" for r in w),
+                        f"{statistics.mean(mc):.0f} / {max(mc):.0f}" if mc else "-",
+                        f(statistics.mean(sw), 0) if sw else "-"])
+        table(["Giây", "allThreads max", "Request/giây", "Vòng/giây", "Login: trung vị / p95", "Login sau kết nối: trung vị / p95",
+               "Login có Connect ≥ 900 ms (%)", "Search: trung vị / p95 / p99", "Cart: trung vị / p95 / p99",
+               "Checkout: trung vị / p95", "Lỗi", "CPU luồng chính node TB / max", "Lời gọi ghi node (/giây)"], out)
 
     # ---- Đối chiếu đơn hàng
     ok_checkout = sum(1 for r in rows if r["label"] == STEPS[4] and r["success"] == "true")
