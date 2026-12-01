@@ -230,8 +230,27 @@ Lượt Stress không có mức 50 VU, nên mốc của (a) và (b) lấy từ m
 | 2 (1400 VU) | Không | 0,499 | 0% | 24 ms | +40,0% | Ổn |
 | 3 (1800 VU) | Không | 0,499 | 0% | 18 ms | +28,6% | Ổn |
 | 4 (2200 VU) | **Có:** login 41 ms ≥ 25 ms | 0,498 | 0% | 41 ms | +21,9% | **Bắt đầu suy giảm** |
-| 5 (2600 VU) | Có: login, search, detail, cart | 0,488 | 0% | **1033 ms** | +15,8% | **Gãy** theo (d) |
+| 5 (2600 VU) | Có: login, search, detail, cart | 0,488 | 0% | **1033 ms** (2016 ms nếu cửa sổ lệch muộn 1,7 giây; mục 4.0) | +15,8% | **Gãy** theo (d) |
 | 6 (3000 VU) | Có: cả năm bước | **0,380** | 0,14% | 4933 ms | **−10,3%** | Gãy theo (d) và (e); suy giảm theo (b) |
+
+### 4.0 Độ nhạy của p95 login ở bậc 5 theo mốc cửa sổ (bổ sung ngày 01/12)
+
+Con số 1033 ms phụ thuộc mạnh vào việc cửa sổ 90 giây được đặt ở đâu, vì đoạn sụp nằm gọn trong 15 giây cuối của bậc:
+
+| Cửa sổ (giây, tính từ dòng `Running the test!`) | Mẫu login | p95 login | p99 login | Trung vị |
+|---|---|---|---|---|
+| 508–598 | 23 065 | 675 ms | 3145 ms | 33 ms |
+| 509–599 | 23 088 | 747 ms | 3455 ms | 35 ms |
+| **510–600** (cửa sổ của báo cáo này) | 23 088 | **1033 ms** | 3549 ms | 37 ms |
+| 511–601 | 23 070 | 1566 ms | 3549 ms | 39 ms |
+| **511,7–601,7** (mốc 0 là mẫu đầu tiên của `.jtl`) | 23 067 | **2016 ms** | 3549 ms | 41 ms |
+| 512,2–602,2 (bậc 5 thực tế lên đủ thread ở giây 512,2) | 23 045 | 2039 ms | 3549 ms | 42 ms |
+| 515–605 | 22 837 | 2052 ms | 3553 ms | 47 ms |
+
+- **Dịch cửa sổ 2 giây làm p95 tăng gấp đôi, từ 1033 lên khoảng 2016 ms.** Mốc 0 của báo cáo này là lúc JMeter bắt đầu test; nếu lấy mốc 0 là mẫu đầu tiên của `.jtl` (muộn hơn 1,7 giây), cùng cửa sổ "giây 510–600" sẽ cho 2016 ms. Hai con số đều đúng với mốc của mình.
+- **Lý do:** trong 75 giây đầu của cửa sổ (giây 510–585), p95 của login chỉ là 449 ms trên 19 135 mẫu. Trong 15 giây cuối (giây 585–600), nó là 3604 ms trên 3953 mẫu. 15 giây cuối đóng góp khoảng 17% số mẫu, nên mốc p95 của cả cửa sổ nằm đúng ở ranh giới giữa hai đoạn: thêm hay bớt một hai giây của đoạn sụp là đủ để đẩy nó qua lại giữa vài trăm và vài nghìn mili giây.
+- **Kết luận "gãy ở bậc 5" không đổi** với các mốc từ 510 trở đi, nhưng với cửa sổ sớm hơn 1–2 giây (508–598, 509–599) p95 lại dưới 1 giây. Vì vậy kết luận này nên được đọc cùng với chuỗi thời gian ở mục 4.1: hệ thống sụp ở giây 585–600 của lượt chạy, khi đang ở 2600 VU. Một con số p95 cho cả bậc không mô tả được một bậc có hai trạng thái.
+- p99 (3549 ms) và trung vị (37–42 ms) ổn định hơn nhiều trước việc dịch cửa sổ.
 
 - **Bậc bắt đầu suy giảm: bậc 4 (2200 VU)**, theo điều kiện (a).
 - **Bậc gãy: bậc 5 (2600 VU)**, theo điều kiện (d): p95 của login là 1033 ms.
