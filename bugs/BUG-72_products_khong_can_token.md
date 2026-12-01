@@ -60,7 +60,7 @@ Bước 2, 3, 4 phải trả 401 khi không có token, như bước 1.
 
 ## Bằng chứng
 
-- Lệnh và output đầy đủ của lần tái hiện ngày 01/12/2026: [`evidence/bugs/BUG-72_products_khong_can_token.log`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/evidence/bugs/BUG-72_products_khong_can_token.log)
+- Lệnh và output đầy đủ của lần tái hiện ngày 01/12/2026: [`evidence/bugs/BUG-72_products_khong_can_token.log`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/evidence/bugs/BUG-72_products_khong_can_token.log) (trong log, sản phẩm thử mang tên "BUG-04 khong token"; ảnh chụp ngày 02/12 dùng tên "BUG-72 khong token", kết quả như nhau)
 - Script tái hiện: [`scripts/bugs/tai_hien.sh`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/scripts/bugs/tai_hien.sh)
 - POST không token được dùng từ 30/11/2026 để nạp 200 sản phẩm test ([`scripts/seed.py`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/scripts/seed.py), mô tả ở [`report/02_du_lieu_test.md`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/report/02_du_lieu_test.md)). PUT và DELETE được thử lần đầu ở lần tái hiện này.
 

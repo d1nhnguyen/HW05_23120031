@@ -21,10 +21,10 @@
 
 ## Các bước tái hiện
 
-1. Đăng ký tài khoản `bug02@test.local` / `Bug12345!`.
+1. Đăng ký tài khoản `bug70@test.local` / `Bug12345!`.
 2. Đăng nhập:
    ```
-   curl -s -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug02@test.local","password":"Bug12345!"}'
+   curl -s -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug70@test.local","password":"Bug12345!"}'
    ```
 3. Đọc trường `user.password` trong response.
 
@@ -39,7 +39,7 @@ Response của đăng nhập không được chứa mật khẩu, và giá trị
 ## Kết quả thực tế
 
 ```
-{"message":"Login successful","token":"eyJ...","user":{"id":5,"name":"Bug02","email":"bug02@test.local","password":"Bug12345!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}}
+{"message":"Login successful","token":"eyJ...","user":{"id":3,"name":"Bug 70","email":"bug70@test.local","password":"Bug12345!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}}
 [HTTP 200]
 ```
 
@@ -51,7 +51,7 @@ Trường `user.password` đúng bằng mật khẩu vừa gõ. Giá trị trong
 
 ## Bằng chứng
 
-- Lệnh và output đầy đủ của lần tái hiện ngày 01/12/2026: [`evidence/bugs/BUG-70_mat_khau_dang_ro.log`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/evidence/bugs/BUG-70_mat_khau_dang_ro.log)
+- Lệnh và output đầy đủ của lần tái hiện ngày 01/12/2026: [`evidence/bugs/BUG-70_mat_khau_dang_ro.log`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/evidence/bugs/BUG-70_mat_khau_dang_ro.log) (lần đó dùng tài khoản `bug02@test.local`; ảnh chụp ngày 02/12 dùng `bug70@test.local`, kết quả như nhau)
 - Script tái hiện: [`scripts/bugs/tai_hien.sh`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/scripts/bugs/tai_hien.sh)
 - Lần quan sát đầu tiên (30/11/2026): [`report/01_khao_sat_endpoint.md`](https://github.com/d1nhnguyen/HW05_23120031/blob/main/report/01_khao_sat_endpoint.md), mục 1.1.
 
