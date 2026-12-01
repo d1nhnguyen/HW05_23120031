@@ -62,6 +62,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Lượt bổ sung chạy bằng pin: Soak (chỉ dùng được phần RSS theo thời gian) | [report/13_ket_qua_soak_pin.md](report/13_ket_qua_soak_pin.md) |
 | Lượt bổ sung Spike vượt ngưỡng (đỉnh 2600 VU), chạy khi cắm sạc, có bảng so với lượt chạy bằng pin | [report/14_ket_qua_spike_vuot_nguong_cam_sac.md](report/14_ket_qua_spike_vuot_nguong_cam_sac.md) |
 | Kết quả Soak (endurance, cắm sạc), có bảng so với lượt chạy bằng pin | [report/15_ket_qua_soak.md](report/15_ket_qua_soak.md) |
+| Lượt Soak bổ sung ở 2000 VU: câu hỏi, dự đoán, lệnh chạy (chưa chạy) | [report/16_plan_soak_2000VU.md](report/16_plan_soak_2000VU.md) |
 
 ## Test summary
 
