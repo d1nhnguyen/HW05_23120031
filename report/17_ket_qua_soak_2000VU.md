@@ -418,6 +418,35 @@ Mốc 0 của test (22:42:29,229) ứng với giây 19,2 của video. Giây củ
 - **Dòng tổng 958 000 mẫu, 0 lỗi, max 1029 ms** trùng với `.jtl`. Con số `937.2/s` của JMeter là trung bình cả lượt, gồm cả ramp-up và nhánh đăng nhập sai; 996,4 là của năm bước workflow trong giai đoạn giữ tải.
 - **CPU của tiến trình `node` trong ảnh là 61–66% khi giữ tải,** khớp với trung bình 64,2% của `monitor.csv`.
 
+### 8.1 Ghi chú về video: terminal ngừng hiển thị dòng mới từ 22:58:30
+
+**Hiện tượng.** Từ khoảng 22:58:30, cửa sổ terminal trong video ngừng hiện thêm dòng mới; dòng cuối cùng nhìn thấy là `summary = 897477 in 00:16:01`. Theo sinh viên, nguyên nhân là lỡ chạm bàn phím trong lúc quay. Các khung hình đã mở xem:
+
+| Giây của test | Giờ | Terminal | `htop` |
+|---|---|---|---|
+| 1000 (ảnh 07) | 22:59:09 | Dừng ở dòng `00:16:01`; phần dưới trống | `node server.js` 64,8% CPU, RES 279M |
+| 1066 | 23:00:15 | Vẫn dừng ở dòng `00:16:01` | **Trống** |
+| 1090 | 23:00:39 | Vẫn dừng ở dòng `00:16:01` | Trống |
+| 1110 (ảnh 08) | 23:00:59, 3 giây trước khi video kết thúc | Hiện đủ phần còn lại: dòng tổng `958000 in 00:17:02`, `end of run`, `meta.json`, dòng `xong`, rồi nhiều dấu nhắc lệnh trống | Trống |
+
+- **Terminal hiển thị lại ở 20 giây cuối của video** (giữa 23:00:39 và 23:00:59), nên ảnh 08 vẫn có đủ dòng tổng và `meta.json`. Trong khoảng 22:58:30–23:00:39 thì video không cho thấy output mới.
+- **`htop` trống ở các khung hình lúc 23:00 là đúng:** `run_scenario.sh` tắt backend sau khi chạy xong (`meta.json` ghi `ended: 22:59:57`, dòng `xong` ghi 23:00:01), nên bộ lọc `server.js` không còn tiến trình nào.
+
+**Số liệu không bị ảnh hưởng.** Hai điều đã kiểm lại:
+
+| Kiểm tra | Kết quả |
+|---|---|
+| `results/23120031_Soak_2000VU_20261201.console.log` | Có đủ 71 dòng `summary`, tới `summary = 958000 in 00:17:02 = 937.2/s ... Err: 0 (0.00%)`, rồi `Tidying up ... @ 2026 Dec 1 22:59:31` và `... end of run` |
+| `results/23120031_Soak_2000VU_20261201.jtl` | 958 001 dòng: 1 dòng tiêu đề và **958 000 mẫu**; bản `.jtl.gz` giải nén cũng 958 001 dòng; SHA-256 không đổi (`035e0696…32537c2d`) |
+| `jmeter.log` (có giờ từng dòng) | Các dòng `summary` vẫn được ghi đúng nhịp 30 giây trong lúc terminal đứng: 22:58:30,000 → 22:59:00,001 → 22:59:30,000 → 22:59:31,676 |
+| Số mẫu mỗi 10 giây trong `.jtl`, giây 940–1020 | 9929–10 019 mẫu, không đổi trước và sau 22:58:30 |
+
+JMeter vì vậy vẫn chạy và ghi kết quả bình thường; chỉ phần hiển thị trên terminal bị đứng.
+
+**Việc này không liên quan tới đợt khựng ở giây 720–722.** Đợt khựng bắt đầu lúc 22:54:30 (giây 720,9 theo mốc `Running the test!`; giây 718,8 theo mốc mẫu đầu tiên của `.jtl`), tức **4 phút trước** khi terminal ngừng hiển thị. Ở ảnh 06 (22:56:59) terminal vẫn cuộn bình thường và đã hiện dòng `Max: 1029` của đợt khựng. **Nguyên nhân của đợt khựng vẫn chưa được xác định** (mục 3.2).
+
+**Về 14 lần login chậm ở giây 987,9 (22:58:57; giây 985,8 theo mốc mẫu đầu tiên của `.jtl`), đã ghi ở mục 3.2:** đợt này rơi vào 27 giây sau khi terminal ngừng hiển thị. Không có số liệu nào nối hai việc với nhau: đợt này có cùng dấu hiệu phía backend như đợt ở giây 720–722 (số lời gọi ghi của `node` giảm, iowait tăng, thời gian mở kết nối vẫn dưới 2 ms), và JMeter vẫn gửi đủ mẫu. Nhưng với một lượt chạy, cũng không loại trừ được hẳn; nguyên nhân của nó cũng chưa xác định.
+
 ## 9. Giới hạn
 
 | Nội dung | Tình trạng |
@@ -429,5 +458,6 @@ Mốc 0 của test (22:42:29,229) ứng với giây 19,2 của video. Giây củ
 | Hai đợt login chậm ở giây 720–722 và 987,9 | Quan sát được, chưa giải thích được (mục 3.2) |
 | Có phần mềm quay màn hình | Chiếm trung bình 0,51 lõi |
 | RSS là số đo của hệ điều hành | Không có số liệu về heap của Node |
+| Video của lượt này | Terminal không hiện output mới từ 22:58:30 tới 23:00:39 (mục 8.1); số liệu lấy từ `.jtl`, `console.log` và `jmeter.log`, không lấy từ video |
 | Bản `.jtl` thô không nằm trong repo | Có bản `.jtl.gz` và SHA-256 của bản thô (mục 1) |
 | Report view Graph Results trong GUI | Chưa có ảnh cho lượt này |
