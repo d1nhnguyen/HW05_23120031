@@ -114,7 +114,54 @@ KẾT QUẢ: hình dạng tải khớp thiết kế ở mọi khoảng 10 giây 
 - **Rơi về nền trong vòng 3 giây quanh giây 130.** Thread đầu tiên của nhóm kết thúc ở giây 127,6, sớm hơn lịch 2,4 giây: một thread không bắt đầu quãng nghỉ mới nếu quãng nghỉ đó vượt quá giờ dừng. Mẫu cuối cùng bắt đầu ở giây 130,4. Ở khoảng 130–140 còn thấy 17 thread của nhóm đột biến, là các thread đang hoàn tất mẫu cuối trong 0,4 giây đầu của khoảng đó.
 - **Throughput theo đúng hình dạng:** khoảng 6 mẫu/giây ở nền, khoảng 46 mẫu/giây ở đỉnh, rồi về lại khoảng 6 mẫu/giây.
 
-## 3. Chưa kiểm chứng
+## 3. Lượt bổ sung: Spike vượt ngưỡng (chưa chạy)
+
+**Đây là một lượt bổ sung, không thay cho lượt Spike chính thức.** Kết quả chính thức của kịch bản Spike là lượt đỉnh 1800 VU ở [báo cáo kết quả Spike](10_ket_qua_spike.md); lượt này dùng nguyên plan đó với một tham số khác.
+
+**Câu hỏi cần trả lời:** sau giây 130, khi tải rút về 200 VU, p95 của login và checkout có về lại mức trước đột biến trong 120 giây quan sát hay không?
+
+Vì sao cần lượt này: ở lượt chính thức, đỉnh 1800 VU nằm trong vùng ổn định, nên hệ thống không quá tải khi đột biến kết thúc và gần như không có gì để hồi phục ([báo cáo kết quả Spike, mục 4](10_ket_qua_spike.md)). Mức 2600 VU là mức hệ thống đã gãy ở cả đợt dò lẫn lượt Stress, và cả hai lần đó đều cho thấy hệ thống đã sụp thì không tự hồi phục **khi tải còn nguyên**. Chưa có số liệu nào về việc nó hồi phục ra sao khi tải được rút đi.
+
+| | Lượt chính thức | Lượt bổ sung |
+|---|---|---|
+| Plan | `23120031_Spike_20261201.jmx` | Cùng file, không sửa |
+| Nền | 200 VU | 200 VU |
+| Nhóm đột biến | 1600 VU (mặc định) | **2400 VU** (`-JburstVu=2400`) |
+| Đỉnh | 1800 VU | **2600 VU** |
+| Lịch | Đột biến giây 60–70, giữ tới giây 130, quan sát tới giây 250 | Như lượt chính thức |
+| File kết quả | `results/23120031_Spike_20261201.*` | `results/23120031_Spike_20261201_vuot_nguong.*` |
+| HTML report | `reports/23120031_Spike_20261201/` | `reports/23120031_Spike_20261201_vuot_nguong/` |
+
+Lệnh (chưa chạy):
+
+```
+REPORT_DIR=reports/23120031_Spike_20261201_vuot_nguong MIN_AVAIL=6000 \
+  scripts/run_scenario.sh 23120031_Spike_20261201 results/23120031_Spike_20261201_vuot_nguong -JburstVu=2400
+```
+
+Thời lượng: khoảng 4,5 phút (25 giây reset và seed, 250 giây tải, rồi sinh HTML report). Tham số `-JburstVu` được ghi lại trong trường `jmeter_args` của `meta.json`.
+
+Điều biết trước khi chạy, ghi lại để so với kết quả:
+
+- **Số thread lớn nhất là 2602**, nhỏ hơn số tài khoản (3500).
+- **JMeter phải khởi động 240 thread mỗi giây**, cao hơn mức đã chạy thật (167 thread/giây ở lượt chính thức). Chưa biết nó có kịp không; sau khi chạy phải kiểm bằng `load_shape.py` và các dòng `Thread started` trong log.
+- **Trong 10 giây đột biến sẽ có khoảng 260 kết nối mới mỗi giây** (240 của nhóm đột biến cộng 20 của nền), vượt mức 240–250 mà đợt dò ước lượng là trần nhận kết nối của backend. Dự đoán, chưa phải kết luận: login sẽ chậm ngay từ lúc đột biến ập vào, khác với lượt chính thức.
+- **Đỉnh chỉ giữ 60 giây.** Ở đợt dò, 2600 VU sụp sau khoảng 45 giây giữ; ở Stress sau khoảng 75 giây. Có thể hệ thống sụp trong 60 giây này, cũng có thể không.
+- **Nếu hệ thống không sụp trong lượt này** thì câu hỏi về hồi phục vẫn chưa được trả lời, và báo cáo sẽ ghi đúng như vậy.
+
+Phân tích sau khi chạy dùng cùng các cửa sổ như lượt chính thức, để so được từng giai đoạn:
+
+```
+python3 scripts/load_shape.py results/23120031_Spike_20261201_vuot_nguong.jtl \
+  --jmeter-log results/23120031_Spike_20261201_vuot_nguong.jmeter.log \
+  --group "Nền:0:20:250:200" --group "Đột biến:60:10:70:2400" --group "Đăng nhập sai:0:1:250:2"
+
+python3 scripts/analyze_run.py results/23120031_Spike_20261201_vuot_nguong --series 5 \
+  --window "Trước đột biến:20:60" --window "Tăng đột biến:60:70" \
+  --window "Trong đột biến:70:130" --window "Sau đột biến:130:250"
+```
+
+## 4. Chưa kiểm chứng
 
 | Nội dung | Tình trạng |
 |---|---|
