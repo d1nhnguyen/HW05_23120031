@@ -114,7 +114,9 @@ KẾT QUẢ: hình dạng tải khớp thiết kế ở mọi khoảng 10 giây 
 - **Rơi về nền trong vòng 3 giây quanh giây 130.** Thread đầu tiên của nhóm kết thúc ở giây 127,6, sớm hơn lịch 2,4 giây: một thread không bắt đầu quãng nghỉ mới nếu quãng nghỉ đó vượt quá giờ dừng. Mẫu cuối cùng bắt đầu ở giây 130,4. Ở khoảng 130–140 còn thấy 17 thread của nhóm đột biến, là các thread đang hoàn tất mẫu cuối trong 0,4 giây đầu của khoảng đó.
 - **Throughput theo đúng hình dạng:** khoảng 6 mẫu/giây ở nền, khoảng 46 mẫu/giây ở đỉnh, rồi về lại khoảng 6 mẫu/giây.
 
-## 3. Lượt bổ sung: Spike vượt ngưỡng (chưa chạy)
+## 3. Lượt bổ sung: Spike vượt ngưỡng
+
+**Đã chạy ngày 01/12/2026; kết quả ở [báo cáo 12](12_ket_qua_spike_vuot_nguong.md).** Phần dưới đây là thiết kế và các dự đoán, viết trước khi chạy và giữ nguyên.
 
 **Đây là một lượt bổ sung, không thay cho lượt Spike chính thức.** Kết quả chính thức của kịch bản Spike là lượt đỉnh 1800 VU ở [báo cáo kết quả Spike](10_ket_qua_spike.md); lượt này dùng nguyên plan đó với một tham số khác.
 
@@ -132,7 +134,7 @@ Vì sao cần lượt này: ở lượt chính thức, đỉnh 1800 VU nằm tro
 | File kết quả | `results/23120031_Spike_20261201.*` | `results/23120031_Spike_20261201_vuot_nguong.*` |
 | HTML report | `reports/23120031_Spike_20261201/` | `reports/23120031_Spike_20261201_vuot_nguong/` |
 
-Lệnh (chưa chạy):
+Lệnh:
 
 ```
 REPORT_DIR=reports/23120031_Spike_20261201_vuot_nguong MIN_AVAIL=6000 \
