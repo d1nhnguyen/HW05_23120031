@@ -1,0 +1,77 @@
+Creating summariser <summary>
+Created the tree successfully using test-plans/23120031_Soak_20261201.jmx
+Starting standalone test @ 2026 Dec 1 22:42:29 ICT (1796139749222)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:02 =    0.5/s Avg:    53 Min:    53 Max:    53 Err:     0 (0.00%) Active: 33 Started: 33 Finished: 0
+summary +   3669 in 00:00:29 =  128.5/s Avg:     3 Min:     0 Max:    52 Err:     0 (0.00%) Active: 511 Started: 511 Finished: 0
+summary =   3670 in 00:00:31 =  120.2/s Avg:     3 Min:     0 Max:    53 Err:     0 (0.00%)
+summary +  11200 in 00:00:30 =  373.4/s Avg:     2 Min:     0 Max:    62 Err:     0 (0.00%) Active: 1011 Started: 1011 Finished: 0
+summary =  14870 in 00:01:01 =  245.7/s Avg:     2 Min:     0 Max:    62 Err:     0 (0.00%)
+summary +  18609 in 00:00:30 =  620.4/s Avg:     4 Min:     0 Max:    63 Err:     0 (0.00%) Active: 1511 Started: 1511 Finished: 0
+summary =  33479 in 00:01:31 =  369.8/s Avg:     3 Min:     0 Max:    63 Err:     0 (0.00%)
+summary +  26162 in 00:00:30 =  872.1/s Avg:     3 Min:     0 Max:    69 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary =  59641 in 00:02:01 =  494.9/s Avg:     3 Min:     0 Max:    69 Err:     0 (0.00%)
+summary +  29824 in 00:00:30 =  994.0/s Avg:    10 Min:     0 Max:   184 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary =  89465 in 00:02:31 =  594.4/s Avg:     6 Min:     0 Max:   184 Err:     0 (0.00%)
+summary +  29950 in 00:00:30 =  998.4/s Avg:    10 Min:     0 Max:   226 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 119415 in 00:03:01 =  661.5/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29945 in 00:00:30 =  998.2/s Avg:     6 Min:     0 Max:   128 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 149360 in 00:03:31 =  709.5/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29970 in 00:00:30 =  998.9/s Avg:     7 Min:     0 Max:   168 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 179330 in 00:04:01 =  745.6/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  30053 in 00:00:30 = 1001.9/s Avg:     5 Min:     0 Max:    87 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 209383 in 00:04:31 =  774.0/s Avg:     6 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29963 in 00:00:30 =  998.8/s Avg:     8 Min:     0 Max:   191 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 239346 in 00:05:01 =  796.4/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29977 in 00:00:30 =  999.2/s Avg:     6 Min:     0 Max:    97 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 269323 in 00:05:31 =  814.8/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29731 in 00:00:30 =  991.1/s Avg:     8 Min:     0 Max:   205 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 299054 in 00:06:01 =  829.5/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29899 in 00:00:30 =  996.6/s Avg:     8 Min:     0 Max:   116 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 328953 in 00:06:31 =  842.3/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29840 in 00:00:30 =  994.7/s Avg:     6 Min:     0 Max:   107 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 358793 in 00:07:01 =  853.2/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29935 in 00:00:30 =  997.8/s Avg:     7 Min:     0 Max:   134 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 388728 in 00:07:31 =  862.8/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29931 in 00:00:30 =  997.7/s Avg:    11 Min:     0 Max:   175 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 418659 in 00:08:01 =  871.3/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29982 in 00:00:30 =  999.3/s Avg:     6 Min:     0 Max:   108 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 448641 in 00:08:31 =  878.8/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29915 in 00:00:30 =  997.2/s Avg:    10 Min:     0 Max:   197 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 478556 in 00:09:01 =  885.4/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29854 in 00:00:30 =  995.2/s Avg:     8 Min:     0 Max:   221 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 508410 in 00:09:31 =  891.1/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29971 in 00:00:30 =  999.0/s Avg:     7 Min:     0 Max:   120 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 538381 in 00:10:01 =  896.5/s Avg:     7 Min:     0 Max:   226 Err:     0 (0.00%)
+summary +  29930 in 00:00:30 =  997.7/s Avg:     9 Min:     0 Max:   232 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 568311 in 00:10:31 =  901.3/s Avg:     7 Min:     0 Max:   232 Err:     0 (0.00%)
+summary +  29860 in 00:00:30 =  995.3/s Avg:     7 Min:     0 Max:   169 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 598171 in 00:11:01 =  905.6/s Avg:     7 Min:     0 Max:   232 Err:     0 (0.00%)
+summary +  29977 in 00:00:30 =  999.2/s Avg:     7 Min:     0 Max:    99 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 628148 in 00:11:31 =  909.7/s Avg:     7 Min:     0 Max:   232 Err:     0 (0.00%)
+summary +  29898 in 00:00:30 =  996.4/s Avg:     8 Min:     0 Max:   138 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 658046 in 00:12:01 =  913.3/s Avg:     7 Min:     0 Max:   232 Err:     0 (0.00%)
+summary +  29803 in 00:00:30 =  993.5/s Avg:    20 Min:     0 Max:  1029 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 687849 in 00:12:31 =  916.5/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +  29905 in 00:00:30 =  997.0/s Avg:     8 Min:     0 Max:   261 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 717754 in 00:13:01 =  919.6/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +  29944 in 00:00:30 =  998.1/s Avg:     5 Min:     0 Max:    66 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 747698 in 00:13:31 =  922.5/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +  29962 in 00:00:30 =  998.8/s Avg:     7 Min:     0 Max:   163 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 777660 in 00:14:01 =  925.2/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +  29999 in 00:00:30 = 1000.0/s Avg:     7 Min:     0 Max:   127 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 807659 in 00:14:31 =  927.8/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +  29939 in 00:00:30 =  997.9/s Avg:    11 Min:     0 Max:   227 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 837598 in 00:15:01 =  930.1/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +  29908 in 00:00:30 =  997.0/s Avg:     7 Min:     0 Max:   113 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 867506 in 00:15:31 =  932.3/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +  29971 in 00:00:30 =  999.0/s Avg:     6 Min:     0 Max:   168 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 897477 in 00:16:01 =  934.4/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +  29860 in 00:00:30 =  995.3/s Avg:    12 Min:     0 Max:   523 Err:     0 (0.00%) Active: 2002 Started: 2002 Finished: 0
+summary = 927337 in 00:16:31 =  936.2/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +  29857 in 00:00:30 =  995.3/s Avg:    11 Min:     0 Max:   542 Err:     0 (0.00%) Active: 793 Started: 2002 Finished: 1209
+summary = 957194 in 00:17:01 =  937.9/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+summary +    806 in 00:00:02 =  480.9/s Avg:    72 Min:     0 Max:   516 Err:     0 (0.00%) Active: 0 Started: 2002 Finished: 2002
+summary = 958000 in 00:17:02 =  937.2/s Avg:     8 Min:     0 Max:  1029 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 22:59:31 ICT (1796140771676)
+... end of run

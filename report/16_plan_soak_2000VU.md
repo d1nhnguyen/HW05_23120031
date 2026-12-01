@@ -1,6 +1,6 @@
 # Lượt Soak bổ sung ở 2000 VU: câu hỏi, dự đoán và lệnh chạy
 
-- **Trạng thái: CHƯA CHẠY.** File này được viết và commit trước khi chạy (22:40 ngày 01/12/2026), để dự đoán không bị sửa theo kết quả. Sau khi chạy, kết quả sẽ nằm ở một báo cáo riêng; phần dự đoán ở đây giữ nguyên.
+- **Trạng thái: đã chạy lúc 22:42 ngày 01/12/2026; kết quả và phần so với dự đoán ở [báo cáo 17](17_ket_qua_soak_2000VU.md).** File này được viết và commit trước khi chạy (commit `20de438`, 22:40 cùng ngày), để dự đoán không bị sửa theo kết quả. Từ dòng dưới trở đi nội dung được giữ nguyên như lúc đó.
 - **Đây là lượt bổ sung, không thay cho lượt Soak 1500 VU.** Kết quả endurance đã có là lượt 1500 VU ở [báo cáo 15](15_ket_qua_soak.md).
 - **Plan:** [`test-plans/23120031_Soak_20261201.jmx`](../test-plans/23120031_Soak_20261201.jmx), không sửa, chạy với `-Jvu=2000`. Thiết kế của plan ở [báo cáo plan Soak](11_plan_soak.md).
 

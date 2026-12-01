@@ -62,7 +62,8 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Lượt bổ sung chạy bằng pin: Soak (chỉ dùng được phần RSS theo thời gian) | [report/13_ket_qua_soak_pin.md](report/13_ket_qua_soak_pin.md) |
 | Lượt bổ sung Spike vượt ngưỡng (đỉnh 2600 VU), chạy khi cắm sạc, có bảng so với lượt chạy bằng pin | [report/14_ket_qua_spike_vuot_nguong_cam_sac.md](report/14_ket_qua_spike_vuot_nguong_cam_sac.md) |
 | Kết quả Soak (endurance, cắm sạc), có bảng so với lượt chạy bằng pin | [report/15_ket_qua_soak.md](report/15_ket_qua_soak.md) |
-| Lượt Soak bổ sung ở 2000 VU: câu hỏi, dự đoán, lệnh chạy (chưa chạy) | [report/16_plan_soak_2000VU.md](report/16_plan_soak_2000VU.md) |
+| Lượt Soak bổ sung ở 2000 VU: câu hỏi, dự đoán, lệnh chạy (viết trước khi chạy) | [report/16_plan_soak_2000VU.md](report/16_plan_soak_2000VU.md) |
+| Kết quả lượt Soak bổ sung ở 2000 VU, so với dự đoán | [report/17_ket_qua_soak_2000VU.md](report/17_ket_qua_soak_2000VU.md) |
 
 ## Test summary
 
@@ -72,7 +73,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 |---|---|
 | Kịch bản đã chạy | Load (01/12/2026): 1000 VU, 498,9 request/giây khi giữ tải, 0 lỗi, p95 checkout 28 ms. Stress (01/12/2026): bậc thang 1000 → 3000 VU, ổn tới 2200 VU, gãy ở 2600 VU (p95 login 1033 ms), throughput cao nhất 1269,5 request/giây, 30 lỗi hết thời gian chờ kết nối. Spike (01/12/2026): 200 → 1800 VU trong 10 giây, 894,4 request/giây ở đỉnh, 0 lỗi, p95 login 43 ms, hồi phục trong vòng 5 giây. Lượt bổ sung Spike vượt ngưỡng (01/12/2026, cắm sạc): 200 → 2600 VU trong 10 giây, 1098,2 request/giây ở đỉnh, 0 lỗi, p95 login 3808 ms (quá tải), hết quá tải trong vòng 5 giây sau khi tải rút |
 | Nhóm endpoint đã phủ | – |
-| Ngưỡng endurance (RPS ổn định tối đa, trần bộ nhớ) | Soak (01/12/2026, cắm sạc): 748,6 request/giây (1500 VU) giữ 15 phút, 0 lỗi trên 719 640 mẫu, p95 mọi bước ≤ 22 ms và không đổi giữa 3 phút đầu và 3 phút cuối. RSS của backend tăng đều 127 → 234 MB (+5,79 MB/phút), không đi ngang; về 92 MB sau khi hết tải. Đây là mức đã chứng minh, chưa phải mức tối đa: chỉ chạy soak ở một mức tải ([báo cáo 15](report/15_ket_qua_soak.md)) |
+| Ngưỡng endurance (RPS ổn định tối đa, trần bộ nhớ) | Soak (01/12/2026, cắm sạc): 748,6 request/giây (1500 VU) giữ 15 phút, 0 lỗi trên 719 640 mẫu, p95 mọi bước ≤ 22 ms và không đổi giữa 3 phút đầu và 3 phút cuối. RSS của backend tăng đều 127 → 234 MB (+5,79 MB/phút), không đi ngang; về 92 MB sau khi hết tải. Lượt bổ sung ở 2000 VU (01/12/2026, cắm sạc): **996,4 request/giây giữ 15 phút, 0 lỗi trên 958 000 mẫu**, không phút nào chạm tiêu chí gãy; p95 login 45 ms (đã vượt ngưỡng "suy giảm" 25 ms), một lần khựng 2 giây (max 1029 ms). RSS tăng đều 160 → 280 MB (+7,99 MB/phút), lớn nhất 283 MB, không đi ngang; về 100 MB sau khi hết tải. Đây là mức cao nhất đã chứng minh, chưa phải mức tối đa: chưa chạy soak trên 2000 VU, và mỗi mức chỉ có một lượt ([báo cáo 15](report/15_ket_qua_soak.md), [báo cáo 17](report/17_ket_qua_soak_2000VU.md)) |
 | Số bug / performance issue | – |
 | Video demo (YouTube unlisted) | – |
 

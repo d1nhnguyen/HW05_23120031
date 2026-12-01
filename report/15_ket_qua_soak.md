@@ -14,6 +14,8 @@
 
 **Ngưỡng endurance đo được:** hệ thống giữ **748,6 request/giây (1500 VU, 149,7 vòng workflow mỗi giây) trong 15 phút, 0 lỗi trên 719 640 mẫu,** p95 của mọi bước không quá 22 ms và không mẫu nào quá 405 ms. **Bộ nhớ lớn nhất của backend là 234 MB,** đạt ở giây cuối của giai đoạn giữ tải; đó là giá trị lớn nhất đã thấy, không phải một trần mà hệ thống tự dừng lại.
 
+**Cập nhật sau khi viết báo cáo này:** một lượt Soak bổ sung ở 2000 VU, chạy lúc 22:42 cùng ngày, giữ được 996,4 request/giây trong 15 phút với 0 lỗi ([báo cáo 17](17_ket_qua_soak_2000VU.md)). Phần còn lại của báo cáo này được giữ như đã viết.
+
 Hai điều con số này **không** nói:
 
 - Nó không phải "throughput ổn định tối đa". Bài soak chỉ chạy một mức tải. Mức cao nhất đã thấy ổn định là 1800 VU (khoảng 900 request/giây), nhưng mức đó mới chỉ được giữ 90–120 giây ở đợt dò và lượt Stress.
