@@ -11,12 +11,25 @@
 | Câu hỏi của báo cáo 16 | Trả lời |
 |---|---|
 | 1. 2000 VU có giữ được 15 phút không? | **Có.** Không phút nào trong 15 phút giữ tải chạm tiêu chí "gãy". 996,4 request/giây, **0 lỗi trên 958 000 mẫu.** p95 login theo từng phút từ 32 tới 101 ms, p95 checkout từ 21 tới 35 ms; ngưỡng gãy là 1000 ms |
-| 2. Nếu sụp thì ở phút thứ mấy, có tự hồi phục không? | **Không sụp,** nên câu hỏi này không được trả lời. Có một lần khựng khoảng 2 giây ở giây 720–722 (phút giữ tải thứ 11): 299 lần login mất từ 500 ms trở lên, 21 lần trên 1 giây, lâu nhất 1029 ms. Nó tự hết và không làm phút đó thành phút gãy |
+| 2. Nếu sụp thì ở phút thứ mấy, có tự hồi phục không? | **Không sụp,** nên câu hỏi này không được trả lời. Có một lần khựng khoảng 2 giây ở giây 720–722 (phút giữ tải thứ 11): 299 lần login mất từ 500 ms trở lên, 21 lần trên 1 giây, lâu nhất 1029 ms. Một đợt nhỏ hơn ở giây 987,9 (phút thứ 15): 14 lần login mất 505–523 ms. Cả hai tự hết và không làm phút nào thành phút gãy |
 | 3. RSS cuối lượt? | **280 MB ở giây 1020,** lớn nhất 283 MB một giây sau đó. Tăng đều +7,99 MB mỗi phút (R² = 0,998), không đi ngang. Sau khi hết tải về 100 MB trong khoảng 15 giây |
 
 **Dự đoán chính của tôi (Claude) sai:** tôi đã đoán với mức tin khoảng 60% rằng sẽ có ít nhất một phút gãy. Các dự đoán về lỗi, throughput và RSS thì đúng (mục 6).
 
-**Mức endurance đã chứng minh tăng từ 748,6 lên 996,4 request/giây** (2000 VU, 199,3 vòng workflow mỗi giây, 15 phút, 0 lỗi). Hai điều kèm theo:
+**Mức endurance đã chứng minh tăng từ 748,6 lên 996,4 request/giây** (2000 VU, 199,3 vòng workflow mỗi giây, 15 phút, 0 lỗi).
+
+**Ngưỡng endurance, ghi cả hai đầu:**
+
+| | Mức tải | Bằng chứng |
+|---|---|---|
+| Đầu dưới: đã chứng minh giữ được | **2000 VU, 996 request/giây, 15 phút, 0 lỗi** | Lượt này |
+| Đầu trên: đã thấy gãy | **2600 VU** (p95 login ≥ 1 giây) | Stress bậc 5: p95 login 1033 ms sau khoảng 75 giây giữ ([báo cáo 09](09_ket_qua_stress.md)); Spike vượt ngưỡng cắm sạc: p95 login 3808 ms từ 10–15 giây sau khi lên đủ ([báo cáo 14](14_ket_qua_spike_vuot_nguong_cam_sac.md)); đợt dò: 4350 ms |
+| Khoảng giữa: 2200–2400 VU | Chưa có bài soak | 2200 VU sạch trong 90 giây ở Stress nhưng gãy ở đợt dò; 2400 VU chỉ có một lượt dò 120 giây (p95 login 583 ms) |
+| Bộ nhớ | **RSS của backend lên 283 MB và vẫn đang tăng khoảng 8 MB mỗi phút khi lượt chạy kết thúc; chưa thấy trần** | Mục 4 |
+
+Ngưỡng endurance thật vì vậy nằm đâu đó từ 2000 tới dưới 2600 VU; các lượt đã chạy không thu hẹp được hơn. Hai đầu không cùng loại bằng chứng: đầu dưới là 15 phút giữ tải, đầu trên là các lần giữ 60–120 giây.
+
+Hai điều kèm theo:
 
 - **Hệ thống ở 2000 VU đã "suy giảm" theo tiêu chí của [báo cáo dò, mục 1.3](04_do_diem_gay.md):** p95 login 45 ms, vượt ngưỡng 25 ms. Nó không gãy, nhưng không còn thoải mái như ở 1500 VU (p95 login 21 ms).
 - **Đây là kết quả của một lượt.** Ở đợt dò, 2000 VU đã cho một lượt sạch và một lượt gãy. Lượt này thêm một lượt sạch, dài hơn nhiều; nó không chứng minh rằng lượt nào ở 2000 VU cũng sạch.
@@ -156,14 +169,16 @@ Năm bước của workflow cộng lại: 896 752 mẫu, **996,4 request/giây, 
 | Mẫu mất từ 500 ms trở lên trong cả lượt | 377, trong đó 375 là login và 2 là login sai mật khẩu |
 | Bắt đầu trong giây 720–722 | 299 mẫu (31 + 197 + 71) |
 | Mất từ 1 giây trở lên | 21 mẫu, tất cả là login bắt đầu ở giây 720,9–721,0; lâu nhất 1029 ms |
-| Các cụm khác | 14 mẫu ở giây 987 (lâu nhất 523 ms); 64 mẫu ở giây 1020, lúc JMeter dừng 2000 thread |
+| Đợt thứ hai, trong giai đoạn giữ tải | **14 lần login bắt đầu ở giây 987,87–987,92** (22:58:57), mất 505–523 ms, xong trước giây 988,5. Theo mốc 0 là mẫu đầu tiên của `.jtl` (muộn hơn 2,1 giây) thì đó là giây 985,76–985,80 |
+| Ngoài giai đoạn giữ tải | 64 mẫu ở giây 1020, lúc JMeter dừng 2000 thread |
 | Search, detail, cart, checkout | Không mẫu nào tới 500 ms trong cả lượt (lớn nhất 263 ms) |
 
 - **Chỉ login bị ảnh hưởng.** Login là bước duy nhất mở kết nối TCP mới; bốn bước còn lại dùng lại kết nối đó.
 - **Trong hai giây đó,** CPU của luồng chính `node` giảm từ 46% xuống 40% rồi 30%, iowait của máy tăng từ 5,5% lên 8,8% (giá trị cao nhất của giai đoạn giữ tải), số lời gọi ghi của `node` giảm từ khoảng 4580 xuống 3824 mỗi giây. Backend làm ít việc hơn trong lúc request đang chờ, giống mô tả ở đợt dò và lượt Stress, nhưng ở đây chỉ kéo dài 2 giây.
 - **JMeter có một lần GC dừng 26 ms** ở cùng giây đó; 26 ms không giải thích được độ trễ 500–1029 ms.
-- **Nguyên nhân chưa được xác định.**
-- **Nó tự hết khi tải còn nguyên:** phút 12 là phút tốt nhất của cả lượt (p95 login 32 ms). Đây là một quan sát về một lần khựng 2 giây, không phải câu trả lời cho câu hỏi "hệ thống đã sụp có tự hồi phục không".
+- **Đợt thứ hai (giây 987,9) nhỏ hơn nhưng cùng dạng:** chỉ login bị ảnh hưởng, thời gian mở kết nối vẫn dưới 2 ms (thời gian chờ nằm sau khi kết nối đã mở), và trong giây đó số lời gọi ghi của `node` giảm từ khoảng 4700 xuống 3569, CPU luồng chính từ 47% xuống 42%, iowait tăng từ 5,1% lên 6,4–6,9%. Đợt này là nguồn của giá trị max 523 ms và p99 297 ms ở phút 15 (bảng 3.1).
+- **Nguyên nhân của cả hai đợt chưa được xác định.**
+- **Đợt đầu tự hết khi tải còn nguyên:** phút 12 là phút tốt nhất của cả lượt (p95 login 32 ms). Đây là một quan sát về một lần khựng 2 giây, không phải câu trả lời cho câu hỏi "hệ thống đã sụp có tự hồi phục không".
 - **Con số `Max: 1029` trên terminal** (ảnh 06 ở mục 8) là lần khựng này.
 
 ### 3.3 So với ngưỡng "suy giảm"
@@ -411,7 +426,7 @@ Mốc 0 của test (22:42:29,229) ứng với giây 19,2 của video. Giây củ
 | Câu hỏi 2 không được trả lời | Hệ thống không sụp, nên vẫn chưa biết một lần sụp ở mức tải sát ngưỡng có tự hồi phục khi tải còn nguyên không |
 | Mức cao nhất giữ được 15 phút | Chưa biết. Đã chứng minh 2000 VU; chưa chạy soak ở 2200 hay 2400 VU |
 | Chỉ 15 phút | Không biết RSS đi tới đâu sau mức 283 MB; không biết mức nhích 1–5 ms của p95 ở cuối lượt có phải là xu hướng |
-| Lần khựng ở giây 721 | Quan sát được, chưa giải thích được (mục 3.2) |
+| Hai đợt login chậm ở giây 720–722 và 987,9 | Quan sát được, chưa giải thích được (mục 3.2) |
 | Có phần mềm quay màn hình | Chiếm trung bình 0,51 lõi |
 | RSS là số đo của hệ điều hành | Không có số liệu về heap của Node |
 | Bản `.jtl` thô không nằm trong repo | Có bản `.jtl.gz` và SHA-256 của bản thô (mục 1) |
