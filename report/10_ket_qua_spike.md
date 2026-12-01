@@ -192,6 +192,8 @@ Mười giây tăng đột biến (giây 60–70) không gây chậm: p95 của 
 
 ### 3.3 Đợt kẹt ở giây 109–110
 
+Giây ở mục này tính từ dòng `Running the test!` của log, như mọi chỗ khác trong báo cáo. Theo giờ đồng hồ, đợt kẹt là 17:39:28,3–17:39:29,6. Nếu lấy mốc 0 là mẫu đầu tiên của `.jtl` (muộn hơn 2,0 giây), cùng đợt kẹt này rơi vào giây 107–109.
+
 Toàn bộ 480 mẫu mất từ 200 ms trở lên trong cả lượt chạy đều bắt đầu trong khoảng giây 109,6–110,7 và kết thúc trước giây 110,9. Ngoài khoảng đó không mẫu nào tới 200 ms.
 
 | Giây | p95 login / lớn nhất | p95 checkout / lớn nhất | CPU luồng chính `node` | iowait | Lời gọi ghi của `node` |
@@ -252,6 +254,37 @@ p95 và p99 của mọi sampler gần bằng giai đoạn trước đột biến
 Số mẫu, số lỗi, trung bình, trung vị và giá trị lớn nhất trùng với kết quả tính từ `.jtl` cho cả lượt. Percentile gần trùng (p99 của login: 372 so với 370) vì mỗi sampler có dưới 20 000 mẫu, nên cửa sổ trượt 20 000 mẫu của HTML report ([báo cáo Stress, mục 3.5](09_ket_qua_stress.md)) chứa cả lượt.
 
 **Số liệu "cả lượt" của một bài spike trộn ba giai đoạn rất khác nhau** (200 VU, 1800 VU, rồi 200 VU), nên các con số trong HTML report không mô tả giai đoạn nào cả. Số liệu để đọc là số liệu theo giai đoạn ở mục 3.1–3.4.
+
+### 3.7 Report view của plan: Response Time Graph
+
+Listener của plan Spike là Response Time Graph. Ảnh dưới do sinh viên chụp trong giao diện JMeter 5.6.3 lúc 18:19 ngày 01/12/2026: mở plan, nạp file `.jtl` chính thức vào listener. Không có test nào được chạy trong GUI (đồng hồ chạy `00:00:00`, bộ đếm thread `0/0`), và plan được đóng mà không lưu; `git status` xác nhận các file `.jmx` không đổi.
+
+![Response Time Graph của lượt Spike, nạp từ file .jtl chính thức](../evidence/spike/09_response_time_graph_gui.png)
+
+**Cách đọc biểu đồ:**
+
+- **Mỗi điểm là thời gian đáp ứng trung bình của một khoảng 5 giây**, không phải của một request và không phải p95. Trục ngang là giờ đồng hồ, mỗi nhãn là đầu một khoảng.
+- **Đỉnh ở nhãn 17:39:25 là đợt kẹt mô tả ở mục 3.3, không phải lúc đột biến ập vào.**
+  - Đợt kẹt: các mẫu chậm bắt đầu từ 17:39:28,260 tới 17:39:29,315, nằm trong khoảng 17:39:25–17:39:30 của biểu đồ. Theo mốc của báo cáo này (dòng `Running the test!`) đó là giây 109,6–110,7. Nếu lấy mốc 0 là mẫu đầu tiên của `.jtl` (muộn hơn 2,0 giây) thì cùng thời điểm đó là giây 107,6–108,6.
+  - Đột biến ập vào: 17:38:39 tới 17:38:49 (mục 2.1). Ở các điểm 17:38:35, 17:38:40 và 17:38:45, đường của mọi sampler gần như nằm ngang.
+- **Đường cao nhất (màu xanh lá, đỉnh khoảng 197 ms) là `01x POST /api/login (sai mật khẩu)`, nhánh chỉ có 2 thread.** Trong khoảng 5 giây đó nhánh này chỉ có 5 mẫu: 19, 27, 16, 332 và 592 ms. Hai mẫu rơi vào đợt kẹt kéo trung bình lên 197 ms. Đường này không đại diện cho người dùng của luồng chính.
+- **Đường cao thứ hai (màu xanh đậm, khoảng 134 ms) là login của luồng chính.** Trung bình 134 ms che đi việc trong đợt kẹt có mẫu lên tới 903 ms, còn phần lớn mẫu khác của cùng khoảng vẫn dưới 60 ms.
+- **Các gợn nhỏ khác** (ví dụ 17:38:25, 17:40:05, 17:40:20, cao nhất khoảng 20 ms ở đường checkout) là các đỉnh nhỏ đã nêu ở mục 4; chúng có cả trước và sau đột biến.
+
+Số trên biểu đồ so với trung bình tính từ `.jtl` theo cùng các khoảng 5 giây đồng hồ:
+
+| Khoảng 5 giây (bắt đầu) | 01 login | 01x login sai | 02 search | 03 detail | 04 cart | 05 checkout |
+|---|---|---|---|---|---|---|
+| 17:38:35 (ngay trước đột biến) | 2,7 | 1,3 | 1,9 | 2,0 | 1,6 | 7,1 |
+| 17:38:40 (đang tăng đột biến) | 2,7 | 4,8 | 2,0 | 1,8 | 1,3 | 7,6 |
+| 17:38:45 (đang tăng đột biến) | 3,1 | 3,2 | 1,8 | 2,0 | 1,2 | 5,5 |
+| 17:39:20 | 12,4 | 25,5 | 9,5 | 10,3 | 2,9 | 12,7 |
+| **17:39:25 (đợt kẹt)** | **134,5** | **197,2** | 46,1 | 51,2 | 22,3 | 51,6 |
+| 17:39:30 | 6,1 | 2,4 | 4,6 | 4,9 | 1,6 | 7,3 |
+
+Các giá trị này khớp với vị trí các điểm đọc được trên biểu đồ: ở 17:39:25, điểm của `01x` nằm sát vạch 200, của login giữa vạch 130 và 140, của checkout và detail ngay trên vạch 50, của search giữa 40 và 50, của cart ngay trên vạch 20. 197,2 ms là giá trị trung bình lớn nhất trong mọi khoảng và mọi sampler của cả lượt.
+
+**Điều biểu đồ này không cho thấy:** vì là trung bình, nó làm một lượt chạy có p99 của login 512 ms ở giai đoạn đỉnh trông như gần như phẳng, trừ một điểm. Nó cũng không có số người dùng theo thời gian, nên nhìn riêng biểu đồ không biết đột biến xảy ra lúc nào. Các kết luận về ba giai đoạn lấy từ mục 3.1–3.4.
 
 ## 4. Thời gian hồi phục
 
@@ -428,7 +461,7 @@ Cách quy đổi thời gian: mốc 0 của test (17:37:38,663) ứng với giâ
 
 | Nội dung | Tình trạng |
 |---|---|
-| Report view "Response Time Graph" của plan | Chưa có ảnh. Listener này chỉ vẽ trong giao diện JMeter; cần mở plan trong GUI, nạp `.jtl` vào listener rồi chụp |
+| Report view "Response Time Graph" của plan | Đã có (mục 3.7), chụp trong GUI bằng cách nạp `.jtl` chính thức, không chạy lại test |
 | Chỉ một lượt chạy | Không có lượt thứ hai. Đợt kẹt ở giây 109–110 xảy ra một lần; không biết nó có lặp lại không |
 | Có phần mềm quay màn hình | Điều kiện khác với Load và Stress; so sánh ở mục 7 bị ảnh hưởng |
 | Đỉnh 1800 VU nằm trong vùng ổn định | Kịch bản cho thấy hệ thống chịu được đột biến tới một mức nó vốn chịu được. Nó không cho biết điều gì xảy ra với đột biến lên 2600 VU hay hơn |

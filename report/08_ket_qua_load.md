@@ -171,6 +171,33 @@ Con số 69 khớp với hành vi khóa đã khảo sát: 20 tài khoản, mỗi
 - **Percentile của năm bước trong workflow lệch nhau nhiều nhất 1 ms** (ví dụ p95 của login: 22 trong HTML report, 23 theo script). Nguyên nhân, xác định ở [báo cáo Stress, mục 3.5](09_ket_qua_stress.md): HTML report tính percentile trên 20 000 mẫu gần nhất của mỗi sampler chứ không trên cả lượt. Với lượt Load, tải ổn định nên hai cách tính gần như trùng nhau. Riêng nhánh đăng nhập sai lệch nhiều hơn ở p99 (40 so với 35): nhánh này chỉ có 428 mẫu, nên chỉ 4–5 mẫu nằm trên mốc p99 và kết quả phụ thuộc mạnh vào cách nội suy.
 - **Throughput trong HTML report (429,4 request/giây cho Total) là của cả lượt, gồm ramp-up**, nên thấp hơn 498,9 của giai đoạn giữ tải.
 
+### 3.5 Report view của plan: Aggregate Report
+
+Listener của plan Load là Aggregate Report. Ảnh dưới do sinh viên chụp trong giao diện JMeter 5.6.3 lúc 18:10 ngày 01/12/2026: mở plan, nạp file `.jtl` chính thức vào listener qua ô Filename. Không có test nào được chạy trong GUI (đồng hồ chạy ở góc phải hiện `00:00:00`, bộ đếm thread `0/0`), và plan được đóng mà không lưu; `git status` xác nhận các file `.jmx` không đổi.
+
+![Aggregate Report của lượt Load, nạp từ file .jtl chính thức](../evidence/load/04_aggregate_report_gui.png)
+
+Số trong ảnh so với số tính từ `.jtl` (mục 3.2, cả lượt):
+
+| Sampler | Mẫu (ảnh / script) | Median | 90% Line | 95% Line | 99% Line | Maximum | Error % |
+|---|---|---|---|---|---|---|---|
+| 01 login | 36303 / 36303 | 3 / 3 | 13 / 13 | 23 / 23 | 38 / 38 | 71 / 71 | 0,00% / 0 lỗi |
+| 02 search | 36109 / 36109 | 2 / 2 | 11 / 11 | 20 / 20 | 36 / 36 | 67 / 67 | 0,00% / 0 lỗi |
+| 03 detail | 35909 / 35909 | 2 / 2 | 11 / 11 | 21 / 21 | 36 / 36 | 65 / 65 | 0,00% / 0 lỗi |
+| 04 cart | 35710 / 35710 | 1 / 1 | 2 / 2 | 4 / 4 | 12 / 12 | 36 / 36 | 0,00% / 0 lỗi |
+| 05 checkout | 35520 / 35520 | 5 / 5 | 17 / 17 | 28 / 28 | 38 / 38 | 70 / 70 | 0,00% / 0 lỗi |
+| 01x login sai | 428 / 428 | 2 / 2 | 11 / 11 | 19 / 19 | 35 / 35 | 52 / 52 | 0,00% / 0 lỗi |
+
+- **Mọi ô ở bảng trên trùng khớp.** Percentile của Aggregate Report trong GUI bằng đúng kết quả nearest-rank của script, khác với HTML report vốn lệch 1 ms ở vài ô (mục 3.4).
+- **Cột Average trong ảnh là số nguyên** (5, 4, 4, 1, 7, 4): JMeter bỏ phần thập phân. Script cho 5,2 / 4,3 / 4,4 / 1,4 / 7,9 / 4,9.
+
+**Cách đọc cột Throughput:**
+
+- **429,4/sec ở dòng TOTAL là trung bình của cả lượt chạy, gồm cả 120 giây ramp-up** khi số người dùng còn đang tăng từ 0. Nó bằng 179 979 mẫu chia cho khoảng thời gian từ mẫu đầu tới mẫu cuối (khoảng 419 giây).
+- **Con số mô tả mức tải 1000 VU là 498,9 request/giây** của giai đoạn giữ tải (mục 3.1), không phải 429,4. Lấy 429,4 làm "throughput ở 1000 VU" là đánh giá thấp hệ thống khoảng 14%.
+- **Throughput từng sampler trong ảnh (86,2–86,6/sec) cao hơn bảng ở mục 3.2 (84,3–86,2) một chút.** JMeter chia số mẫu của mỗi sampler cho khoảng thời gian riêng của sampler đó; script chia cho độ dài cả lượt (421 giây). Cả hai đều là trung bình cả lượt, và cả hai đều thấp hơn 99,8 của giai đoạn giữ tải.
+- Dòng TOTAL gộp cả 428 mẫu của nhánh đăng nhập sai.
+
 ## 4. Đơn hàng trong DB
 
 | | Số lượng |
@@ -237,7 +264,7 @@ Một ảnh thứ tư chụp lúc 16:24:36 gần như trùng với ảnh thứ b
 
 | Nội dung | Tình trạng |
 |---|---|
-| Report view "Aggregate Report" của plan | Chưa có ảnh. Listener này chỉ hiển thị trong giao diện JMeter; cần mở plan trong GUI, nạp `.jtl` vào Aggregate Report rồi chụp |
+| Report view "Aggregate Report" của plan | Đã có (mục 3.5), chụp trong GUI bằng cách nạp `.jtl` chính thức, không chạy lại test |
 | Chỉ một lượt chạy | Không có lượt thứ hai để ước lượng dao động giữa các lần chạy; so sánh ở mục 7 là với một mức khác (950 VU) của đợt dò |
 | JMeter và backend chạy chung một máy | Hai tiến trình chia nhau CPU, bộ nhớ đệm và nhiệt. Số đo là của cấu hình này, không phải của backend chạy riêng |
 | Thời gian đáp ứng đo qua localhost | Không có độ trễ mạng; người dùng thật sẽ thấy thời gian dài hơn |

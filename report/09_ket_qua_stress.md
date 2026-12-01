@@ -213,6 +213,36 @@ HTML report ghi trung vị của login là 1343 ms, trong khi trung vị thật 
 
 Ngay cả percentile "cả lượt" tính đúng cũng ít ý nghĩa với một bài stress, vì nó trộn sáu mức tải khác nhau. Số liệu để đọc là số liệu theo từng bậc ở mục 3.1–3.4.
 
+### 3.6 Report view của plan: Summary Report
+
+Listener của plan Stress là Summary Report. Ảnh dưới do sinh viên chụp trong giao diện JMeter 5.6.3 lúc 18:15 ngày 01/12/2026: mở plan, nạp file `.jtl` chính thức vào listener. Không có test nào được chạy trong GUI (đồng hồ chạy `00:00:00`, bộ đếm thread `0/0`), và plan được đóng mà không lưu; `git status` xác nhận các file `.jmx` không đổi. Cây bên trái của ảnh cho thấy sáu Thread Group "Bậc 1" tới "Bậc 6" và nhóm "Đăng nhập sai".
+
+![Summary Report của lượt Stress, nạp từ file .jtl chính thức](../evidence/stress/09_summary_report_gui.png)
+
+Số trong ảnh so với số tính từ `.jtl` cho cả lượt (`results/23120031_Stress_20261201.so_lieu.md`):
+
+| Sampler | Mẫu (ảnh / script) | Average (ms) | Max (ms) | Error % |
+|---|---|---|---|---|
+| 01 login | 131149 / 131149 | 427 / 427,1 | 6094 / 6094 | 0,02% / 30 lỗi trên 131149 (0,023%) |
+| 02 search | 129621 / 129621 | 14 / 14,8 | 3117 / 3117 | 0,00% / 0 lỗi |
+| 03 detail | 129583 / 129583 | 23 / 23,1 | 3179 / 3179 | 0,00% / 0 lỗi |
+| 04 cart | 129541 / 129541 | 24 / 24,7 | 1507 / 1507 | 0,00% / 0 lỗi |
+| 05 checkout | 129495 / 129495 | 264 / 264,9 | 3160 / 3160 | 0,00% / 0 lỗi |
+| 01x login sai | 666 / 666 | 167 / 167,8 | 5804 / 5804 | 0,00% / 0 lỗi |
+| TOTAL | 650055 / 650055 | 151 / 151,6 | 6094 / 6094 | 0,00% / 30 lỗi trên 650055 (0,005%) |
+
+- **Số mẫu, giá trị lớn nhất và số lỗi trùng khớp.** Cột Average trong ảnh bỏ phần thập phân (14,8 hiện là 14; 264,9 hiện là 264).
+- **Dòng TOTAL ghi Error % là 0,00%** dù có 30 lỗi: 30 trên 650 055 là 0,005%, bị làm tròn về 0. Số lỗi phải đọc ở từng sampler hoặc trong `.jtl`.
+- Throughput của nhánh đăng nhập sai hiện theo phút (`55.7/min`), các dòng khác theo giây.
+
+**Cách đọc cột Average và Throughput:**
+
+- **Cả hai đều là trung bình trộn sáu bậc tải, và không mô tả bậc nào.** Average của login là 427 ms, nhưng ở bốn bậc đầu trung vị của login là 2–5 ms, còn ở bậc 6 là 1323 ms. Không có lúc nào trong lượt chạy mà login "mất khoảng 427 ms".
+- **Throughput TOTAL 900,8/sec cũng vậy:** throughput thật đi từ 499 request/giây ở bậc 1 lên 1269,5 ở bậc 5 rồi giảm còn 1138,9 ở bậc 6 (mục 3.1). 900,8 không phải sức chịu tải của hệ thống, cũng không phải throughput ở lúc nó gãy.
+- **Cột Std. Dev. cho thấy điều đó ngay trong ảnh:** độ lệch chuẩn của login là 1113,99 ms, gấp 2,6 lần giá trị trung bình. Một trung bình có độ lệch lớn như vậy là trung bình của nhiều trạng thái khác nhau.
+- **Summary Report không có percentile.** Với bài stress, nó chỉ dùng được để kiểm số mẫu, số lỗi và giá trị lớn nhất.
+- **Mọi kết luận của báo cáo này lấy từ số liệu theo từng bậc** (mục 3.1–3.4 và mục 4), không lấy từ bảng này.
+
 ## 4. Bậc bắt đầu suy giảm và bậc gãy
 
 Tiêu chí đã khai ở [mục 1.3 của báo cáo dò điểm gãy](04_do_diem_gay.md), trước khi có kết quả này:
@@ -421,7 +451,7 @@ Do sinh viên tự chụp trong lúc chạy; terminal chạy JMeter và `htop` l
 
 | Nội dung | Tình trạng |
 |---|---|
-| Report view "Summary Report" của plan | Chưa có ảnh. Listener này chỉ hiển thị trong giao diện JMeter; cần mở plan trong GUI, nạp `.jtl` vào Summary Report rồi chụp |
+| Report view "Summary Report" của plan | Đã có (mục 3.6), chụp trong GUI bằng cách nạp `.jtl` chính thức, không chạy lại test |
 | Chỉ một lượt chạy | Không có lượt thứ hai. Ở vùng 2000–2400 VU kết quả đã từng khác nhau giữa các lượt (mục 8) |
 | Mỗi bậc chỉ giữ 90 giây | Bậc 5 mất 75 giây mới sụp. Một bậc chạy sạch trong 90 giây (như bậc 4) chưa chắc ổn định nếu giữ lâu hơn |
 | Trạng thái tích lũy qua các bậc | Đơn hàng, giỏ hàng và bộ nhớ của backend tăng dần từ bậc 1 tới bậc 6. Không tách được ảnh hưởng của mức tải khỏi ảnh hưởng của thời gian chạy |
