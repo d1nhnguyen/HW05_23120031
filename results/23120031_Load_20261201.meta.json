@@ -1,0 +1,10 @@
+{"plan": "23120031_Load_20261201", "jmeter_args": "", "accounts": 3500, "heap": "2g",
+ "started": "2026-12-01T16:16:51+07:00", "ended": "2026-12-01T16:23:59+07:00", "wall_s": 428,
+ "node_pid": 16661, "node_alive_after": true, "orders_in_db_after": 35520,
+ "jmeter_log_errors": 0, "jmeter_oom": 0,
+ "mem_avail_before_mb": 11348, "listen_overflows": 0, "syn_retrans": 0,
+ "thermal_throttle_events": "709",
+ "power_profile": "balanced", "ac_online": "1",
+ "governor": "powersave",
+ "epp": "balance_performance",
+ "no_turbo": "0", "hostname": "home"}

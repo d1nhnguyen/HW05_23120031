@@ -54,14 +54,15 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Plan Load | [report/05_plan_load.md](report/05_plan_load.md) |
 | Plan Stress | [report/06_plan_stress.md](report/06_plan_stress.md) |
 | Plan Spike | [report/07_plan_spike.md](report/07_plan_spike.md) |
+| Kết quả Load | [report/08_ket_qua_load.md](report/08_ket_qua_load.md) |
 
 ## Test summary
 
-Chưa chạy. Phần này được điền sau khi có kết quả thật.
+Đang cập nhật theo từng lượt chạy chính thức.
 
 | Mục | Kết quả |
 |---|---|
-| Kịch bản đã chạy | – |
+| Kịch bản đã chạy | Load (01/12/2026): 1000 VU, 498,9 request/giây khi giữ tải, 0 lỗi, p95 checkout 28 ms. Stress, Spike: chưa chạy |
 | Nhóm endpoint đã phủ | – |
 | Ngưỡng endurance (RPS ổn định tối đa, trần bộ nhớ) | – |
 | Số bug / performance issue | – |
