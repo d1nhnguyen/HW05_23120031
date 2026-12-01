@@ -1,0 +1,11 @@
+# SEC-01: mật khẩu không được lưu dưới dạng plaintext
+# Thời điểm: 2026-12-01T23:12:38+07:00. Backend vừa reset ở đầu script (2 user, 5 sản phẩm, 0 đơn hàng).
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug02@test.local","password":"Bug12345!"}'
+{"message":"Login successful","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTYxNDE1NTh9.bcqHE7yOARjPslu34V7xjflw83FDsBnAZwZ_yiTiDzs","user":{"id":5,"name":"Bug02","email":"bug02@test.local","password":"Bug12345!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":null}}
+[HTTP 200]
+
+## Trường password trong response:
+$ curl -s -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug02@test.local","password":"Bug12345!"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["user"]["password"])'
+Bug12345!
+

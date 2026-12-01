@@ -1,0 +1,68 @@
+# FR-02: bộ đếm đăng nhập sai, ngưỡng khóa và thời gian khóa
+# Thời điểm: 2026-12-01T23:12:38+07:00. Backend vừa reset ở đầu script (2 user, 5 sản phẩm, 0 đơn hàng).
+
+## Hai tài khoản mới đăng ký (mật khẩu đúng là Bug12345!)
+    3 bug01a@test.local login_attempts= 0 locked_until= None
+    4 bug01b@test.local login_attempts= 0 locked_until= None
+    now(UTC)= 2026-12-01T16:12:38Z
+
+## Sai mật khẩu lần 1
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug01a@test.local","password":"sai"}'
+{"error":"Invalid email or password"}
+[HTTP 401]
+
+    3 bug01a@test.local login_attempts= 2 locked_until= None
+    now(UTC)= 2026-12-01T16:12:38Z
+
+## Sai mật khẩu lần 2
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug01a@test.local","password":"sai"}'
+{"error":"Invalid email or password"}
+[HTTP 401]
+
+    3 bug01a@test.local login_attempts= 4 locked_until= 2026-12-01T16:15:38.378Z
+    now(UTC)= 2026-12-01T16:12:38Z
+
+## Đăng nhập ĐÚNG mật khẩu ngay sau lần sai thứ 2 (README: phải sai từ 3 lần mới khóa)
+$ curl -s -w "\n[HTTP %{http_code}]\n" -o /dev/null -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug01a@test.local","password":"Bug12345!"}'
+
+[HTTP 403]
+
+$ curl -s -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug01a@test.local","password":"Bug12345!"}'
+{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}
+## 35 giây sau lần sai thứ 2: đăng nhập ĐÚNG mật khẩu (README: khóa 30 giây)
+$ curl -s -w "\n[HTTP %{http_code}]\n" -o /dev/null -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug01a@test.local","password":"Bug12345!"}'
+
+[HTTP 403]
+
+    3 bug01a@test.local login_attempts= 4 locked_until= 2026-12-01T16:15:38.378Z
+    now(UTC)= 2026-12-01T16:13:13Z
+
+## 170 giây sau lần sai thứ 2: đăng nhập ĐÚNG mật khẩu
+$ curl -s -w "\n[HTTP %{http_code}]\n" -o /dev/null -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug01a@test.local","password":"Bug12345!"}'
+
+[HTTP 403]
+
+## 186 giây sau lần sai thứ 2: đăng nhập ĐÚNG mật khẩu
+$ curl -s -w "\n[HTTP %{http_code}]\n" -o /dev/null -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug01a@test.local","password":"Bug12345!"}'
+
+[HTTP 200]
+
+    3 bug01a@test.local login_attempts= 0 locked_until= None
+    now(UTC)= 2026-12-01T16:15:44Z
+
+## Tài khoản thứ hai (bug01b) bị khóa cùng lúc và KHÔNG đăng nhập lần nào trong lúc chờ. Sau khi hết khóa, sai MỘT lần:
+    4 bug01b@test.local login_attempts= 4 locked_until= 2026-12-01T16:15:38.478Z
+    now(UTC)= 2026-12-01T16:15:44Z
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug01b@test.local","password":"sai"}'
+{"error":"Invalid email or password"}
+[HTTP 401]
+
+    4 bug01b@test.local login_attempts= 6 locked_until= 2026-12-01T16:18:44.566Z
+    now(UTC)= 2026-12-01T16:15:44Z
+
+## ... rồi đăng nhập đúng mật khẩu ngay sau đó
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/login -H 'Content-Type: application/json' -d '{"email":"bug01b@test.local","password":"Bug12345!"}'
+{"error":"Tài khoản đã bị khóa. Vui lòng thử lại sau."}
+[HTTP 403]
+

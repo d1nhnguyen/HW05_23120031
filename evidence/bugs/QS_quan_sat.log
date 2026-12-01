@@ -1,0 +1,48 @@
+# Các hành vi README của SUT không quy định: chỉ ghi lại là quan sát
+# Thời điểm: 2026-12-01T23:12:39+07:00. Backend vừa reset ở đầu script (2 user, 5 sản phẩm, 0 đơn hàng).
+
+## QS-1: id sản phẩm không tồn tại trả 200 với {}
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/products/999999
+{}
+[HTTP 200]
+
+## QS-2: kiểu của price khác nhau giữa id lẻ và id chẵn
+$ curl -s http://localhost:3000/api/products/1 | python3 -c 'import json,sys; p=json.load(sys.stdin); print(p["id"], repr(p["price"]), type(p["price"]).__name__)'
+1 30000000 int
+
+$ curl -s http://localhost:3000/api/products/2 | python3 -c 'import json,sys; p=json.load(sys.stdin); print(p["id"], repr(p["price"]), type(p["price"]).__name__)'
+2 '28000000' str
+
+## QS-3: login không có Content-Type trả 500 kèm stack trace và đường dẫn file trên máy chủ
+$ curl -s -o /dev/null -w 'HTTP %{http_code}, Content-Type: %{content_type}\n' -X POST http://localhost:3000/api/login -d 'email=test@eshop.com&password=Test1234!'
+HTTP 500, Content-Type: text/html; charset=utf-8
+
+$ curl -s -X POST http://localhost:3000/api/login -d 'email=test@eshop.com&password=Test1234!' | grep -o 'TypeError[^<]*<br>[^<]*' | head -1 | sed "s#$HOME#~#"
+TypeError: Cannot destructure property &#39;email&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at ~/study/Homeworks/eshop-sut-main/backend/server.js:33:11
+
+## QS-4: giỏ hàng nhận sản phẩm không tồn tại, số lượng âm, và body bất kỳ
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $T7" -d '{"id":999999,"name":"khong ton tai","price":-5,"quantity":-3}'
+{"message":"Added to cart"}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $T7" -d '{}'
+{"message":"Added to cart"}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/cart -H "Authorization: Bearer $T7"
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1},{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1},{"id":999999,"name":"khong ton tai","price":-5,"quantity":-3},{}]
+[HTTP 200]
+
+## QS-5: payload của JWT không có trường exp
+$ echo "$T7" | cut -d. -f2 | python3 -c 'import sys,base64; s=sys.stdin.read().strip(); print(base64.urlsafe_b64decode(s+"="*(-len(s)%4)).decode())'
+{"id":7,"role":"user","iat":1796141559}
+
+## QS-6: checkout khi giỏ trống vẫn tạo đơn (tài khoản mới, chưa thêm gì vào giỏ)
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/cart -H "Authorization: Bearer $T6"
+[]
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/checkout -H 'Content-Type: application/json' -H "Authorization: Bearer $T6" -d '{"total_amount":5000,"shipping_address":"x"}'
+{"message":"Checkout successful","orderId":3}
+[HTTP 200]
+

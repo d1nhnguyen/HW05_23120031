@@ -1,0 +1,16 @@
+# FR-01: email phải là duy nhất trong hệ thống
+# Thời điểm: 2026-12-01T23:12:39+07:00. Backend vừa reset ở đầu script (2 user, 5 sản phẩm, 0 đơn hàng).
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/register -H 'Content-Type: application/json' -d '{"name":"Bug08 lan 1","email":"bug08@test.local","password":"Bug12345!"}'
+{"message":"User registered successfully","id":8}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/register -H 'Content-Type: application/json' -d '{"name":"Bug08 lan 2","email":"bug08@test.local","password":"Bug12345!"}'
+{"message":"User registered successfully","id":9}
+[HTTP 200]
+
+## Danh sách người dùng (qua API admin), lọc theo email đó:
+    8 bug08@test.local login_attempts= 0 locked_until= None
+    9 bug08@test.local login_attempts= 0 locked_until= None
+    now(UTC)= 2026-12-01T16:12:39Z
+

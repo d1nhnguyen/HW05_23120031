@@ -1,0 +1,35 @@
+# FR-12 / SEC-02 / SEC-03: POST/PUT/DELETE /api/products phải yêu cầu token admin
+# Thời điểm: 2026-12-01T23:12:38+07:00. Backend vừa reset ở đầu script (2 user, 5 sản phẩm, 0 đơn hàng).
+
+## Đối chứng: một API admin khác có kiểm tra token
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/admin/users
+{"error":"Unauthorized"}
+[HTTP 401]
+
+## Thêm sản phẩm, KHÔNG gửi header Authorization
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/products -H 'Content-Type: application/json' -d '{"name":"BUG-04 khong token","price":1,"description":"x","imageUrl":"","category_id":1}'
+{"message":"Product created","id":6}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/products/6
+{"id":6,"name":"BUG-04 khong token","price":"1","description":"x","imageUrl":"","category_id":1}
+[HTTP 200]
+
+## Sửa sản phẩm đó, KHÔNG gửi token
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X PUT http://localhost:3000/api/products/6 -H 'Content-Type: application/json' -d '{"name":"BUG-04 da sua","price":2,"description":"y","imageUrl":"","category_id":1}'
+{"message":"Product updated"}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/products/6
+{"id":6,"name":"BUG-04 da sua","price":"2","description":"y","imageUrl":"","category_id":1}
+[HTTP 200]
+
+## Xóa sản phẩm đó, KHÔNG gửi token
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X DELETE http://localhost:3000/api/products/6
+{"message":"Product deleted"}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/products/6
+{}
+[HTTP 200]
+

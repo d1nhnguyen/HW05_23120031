@@ -1,0 +1,21 @@
+# FR-07: thêm cùng một sản phẩm vào giỏ sẽ tăng số lượng, không tạo dòng mới
+# Thời điểm: 2026-12-01T23:12:38+07:00. Backend vừa reset ở đầu script (2 user, 5 sản phẩm, 0 đơn hàng).
+
+## $T7 là token của bug07@test.local (tài khoản mới, giỏ trống)
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/cart -H "Authorization: Bearer $T7"
+[]
+[HTTP 200]
+
+## Thêm cùng một sản phẩm (id 1) hai lần, mỗi lần số lượng 1
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $T7" -d '{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1}'
+{"message":"Added to cart"}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $T7" -d '{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1}'
+{"message":"Added to cart"}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/cart -H "Authorization: Bearer $T7"
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1},{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1}]
+[HTTP 200]
+

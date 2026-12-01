@@ -1,0 +1,23 @@
+# FR-08: backend phải tự tính lại tổng tiền, không chấp nhận total_amount do client gửi
+# Thời điểm: 2026-12-01T23:12:38+07:00. Backend vừa reset ở đầu script (2 user, 5 sản phẩm, 0 đơn hàng).
+
+## $T5 là token của bug05@test.local (tài khoản mới, giỏ trống)
+## Thêm 1 iPhone 15 Pro Max giá 30 000 000 vào giỏ
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/cart -H 'Content-Type: application/json' -H "Authorization: Bearer $T5" -d '{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1}'
+{"message":"Added to cart"}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/cart -H "Authorization: Bearer $T5"
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1}]
+[HTTP 200]
+
+## Đặt hàng với total_amount = 1
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/checkout -H 'Content-Type: application/json' -H "Authorization: Bearer $T5" -d '{"total_amount":1,"shipping_address":"123 Le Loi, TP.HCM"}'
+{"message":"Checkout successful","orderId":1}
+[HTTP 200]
+
+## Đơn hàng được ghi nhận với tổng tiền nào?
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/orders/my-orders -H "Authorization: Bearer $T5"
+[{"id":1,"user_id":6,"total_amount":1,"status":"pending","shipping_address":"123 Le Loi, TP.HCM","created_at":"2026-12-01 16:12:38"}]
+[HTTP 200]
+

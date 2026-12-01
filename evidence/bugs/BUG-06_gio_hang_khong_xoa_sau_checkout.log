@@ -1,0 +1,17 @@
+# FR-08: sau thanh toán thành công, giỏ hàng được xóa
+# Thời điểm: 2026-12-01T23:12:38+07:00. Backend vừa reset ở đầu script (2 user, 5 sản phẩm, 0 đơn hàng).
+
+## Tiếp tục với tài khoản bug05@test.local, ngay sau lần checkout thành công ở BUG-05
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/cart -H "Authorization: Bearer $T5"
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1}]
+[HTTP 200]
+
+## Checkout lần nữa mà không thêm gì vào giỏ: tạo thêm một đơn hàng
+$ curl -s -w "\n[HTTP %{http_code}]\n" -X POST http://localhost:3000/api/checkout -H 'Content-Type: application/json' -H "Authorization: Bearer $T5" -d '{"total_amount":30000000,"shipping_address":"123 Le Loi, TP.HCM"}'
+{"message":"Checkout successful","orderId":2}
+[HTTP 200]
+
+$ curl -s -w "\n[HTTP %{http_code}]\n" http://localhost:3000/api/cart -H "Authorization: Bearer $T5"
+[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1}]
+[HTTP 200]
+

