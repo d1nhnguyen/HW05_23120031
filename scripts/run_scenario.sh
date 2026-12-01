@@ -6,7 +6,8 @@
 #                        scripts/run_scenario.sh 23120031_Load_20261201 results/23120031_Load_20261201
 #   ví dụ (thu nhỏ):     scripts/run_scenario.sh 23120031_Load_20261201 evidence/hinh_dang_tai/Load_thu_nho -Jvu=50
 #
-# Sinh ra: <tiền tố>.jtl, .jmeter.log, .gc.log, .monitor.csv, .backend.log, .meta.json
+# Sinh ra: <tiền tố>.jtl, .jmeter.log, .console.log, .gc.log, .monitor.csv, .backend.log, .meta.json
+# Output của JMeter (các dòng summary mỗi 30 giây) hiện trực tiếp trên terminal trong lúc chạy và được lưu vào .console.log.
 # Biến môi trường:
 #   N           số tài khoản seed (mặc định 3500)
 #   HEAPSZ      heap của JMeter (mặc định 2g)
@@ -32,7 +33,7 @@ fi
 A=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
 if [ "$A" -lt "$MIN_AVAIL" ]; then echo "DỪNG: RAM khả dụng $A MB < $MIN_AVAIL MB" >&2; exit 3; fi
 mkdir -p "$(dirname "$OUT")"
-for ext in jtl jmeter.log gc.log monitor.csv backend.log meta.json SAFETY_STOP; do : > /dev/null; [ -e "$OUT.$ext" ] && mv -f "$OUT.$ext" "$OUT.$ext.cu"; done
+for ext in jtl jmeter.log console.log gc.log monitor.csv backend.log meta.json SAFETY_STOP; do : > /dev/null; [ -e "$OUT.$ext" ] && mv -f "$OUT.$ext" "$OUT.$ext.cu"; done
 if [ -n "${REPORT_DIR:-}" ] && [ -e "$REPORT_DIR" ]; then mv "$REPORT_DIR" "$REPORT_DIR.cu.$(date +%s)"; fi
 
 tcp_counter() {
@@ -55,7 +56,7 @@ REPORT_ARGS=()
 [ -n "${REPORT_DIR:-}" ] && REPORT_ARGS=(-e -o "$REPORT_DIR")
 HEAP="-Xms$HEAPSZ -Xmx$HEAPSZ -XX:MaxMetaspaceSize=256m" \
 JVM_ARGS="-Xlog:gc:file=$OUT.gc.log:time,uptime" \
-  jmeter -n -t "$JMX" -l "$OUT.jtl" -j "$OUT.jmeter.log" "${REPORT_ARGS[@]}" "$@" 2>&1 | grep -E "summary =|end of run|Error|Exception" | tail -5
+  jmeter -n -t "$JMX" -l "$OUT.jtl" -j "$OUT.jmeter.log" "${REPORT_ARGS[@]}" "$@" 2>&1 | grep --line-buffered -v '^WARN' | tee "$OUT.console.log"
 END=$(date +%s)
 LO1=$(tcp_counter ListenOverflows); SR1=$(tcp_counter TCPSynRetrans)
 TH1=$(rd /sys/devices/system/cpu/cpu0/thermal_throttle/package_throttle_count)
