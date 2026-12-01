@@ -1,0 +1,10 @@
+{"plan": "23120031_Soak_20261201", "jmeter_args": "", "accounts": 3500, "heap": "2g",
+ "started": "2026-12-01T20:58:58+07:00", "ended": "2026-12-01T21:16:25+07:00", "wall_s": 1047,
+ "node_pid": 14437, "node_alive_after": true, "orders_in_db_after": 130252,
+ "jmeter_log_errors": 0, "jmeter_oom": 0,
+ "mem_avail_before_mb": 11838, "listen_overflows": 4488, "syn_retrans": 3094,
+ "thermal_throttle_events": "0",
+ "power_profile": "balanced", "ac_online": "0",
+ "governor": "powersave",
+ "epp": "balance_power",
+ "no_turbo": "0", "hostname": "home"}

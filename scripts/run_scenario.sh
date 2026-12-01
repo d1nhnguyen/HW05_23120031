@@ -14,6 +14,12 @@
 #   REPORT_DIR  nếu đặt, sinh HTML report vào thư mục này
 #   MIN_AVAIL   RAM khả dụng tối thiểu (MB) để được chạy (mặc định 3000)
 #   FORCE=1     cho phép ghi đè kết quả đã có
+#   ALLOW_BATTERY=1  cho phép chạy khi máy không cắm sạc (mặc định: dừng)
+#
+# Vì sao phải cắm sạc: khi dùng pin, hệ điều hành chuyển sang ưu tiên tiết kiệm điện
+# (energy_performance_preference = balance_power) và CPU chạy ở xung nhịp thấp hơn nhiều.
+# Hai lượt chạy ngày 01/12/2026 (Spike vượt ngưỡng và Soak) đã vô tình chạy bằng pin và cho kết quả
+# không so được với các lượt cắm sạc; xem report/12 và report/13.
 set -u
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,6 +30,22 @@ N="${N:-3500}"; HEAPSZ="${HEAPSZ:-2g}"; MIN_AVAIL="${MIN_AVAIL:-3000}"
 STATE_DIR="${SUT_STATE_DIR:-${TMPDIR:-/tmp}/eshop-sut-hw05-$(id -u)}"
 JMX="test-plans/$PLAN.jmx"
 [ -f "$JMX" ] || { echo "không thấy $JMX" >&2; exit 2; }
+
+# Kiểm tra nguồn điện TRƯỚC mọi việc khác: không reset, không seed, không tạo file nào nếu máy đang dùng pin.
+AC_ONLINE_FILE="${AC_ONLINE_FILE:-/sys/class/power_supply/AC/online}"
+EPP_FILE=/sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference
+AC_NOW="$(cat "$AC_ONLINE_FILE" 2>/dev/null || echo '?')"
+EPP_NOW="$(cat "$EPP_FILE" 2>/dev/null || echo '?')"
+if [ "$AC_NOW" != 1 ]; then
+  if [ "${ALLOW_BATTERY:-0}" != 1 ]; then
+    echo "DỪNG: máy không cắm sạc (ac_online = $AC_NOW, đọc từ $AC_ONLINE_FILE; epp = $EPP_NOW)." >&2
+    echo "      Kết quả chạy bằng pin không so được với các lượt cắm sạc. Cắm sạc rồi chạy lại," >&2
+    echo "      hoặc đặt ALLOW_BATTERY=1 nếu cố ý chạy bằng pin (khi đó hãy đặt hậu tố _pin cho tên kết quả)." >&2
+    exit 3
+  fi
+  echo "CẢNH BÁO: chạy khi không cắm sạc theo ALLOW_BATTERY=1 (ac_online = $AC_NOW, epp = $EPP_NOW)."
+fi
+echo "nguồn điện: ac_online = $AC_NOW, epp = $EPP_NOW"
 if [ -e "$OUT.jtl" ] && [ "${FORCE:-0}" != 1 ]; then
   echo "DỪNG: $OUT.jtl đã tồn tại. Đặt FORCE=1 nếu thật sự muốn ghi đè." >&2; exit 3
 fi
@@ -82,7 +104,8 @@ cat > "$OUT.meta.json" <<META
  "power_profile": "$(powerprofilesctl get 2>/dev/null || echo '?')", "ac_online": "$(rd /sys/class/power_supply/AC/online)",
  "governor": "$(rd /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor)",
  "epp": "$(rd /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference)",
- "no_turbo": "$(rd /sys/devices/system/cpu/intel_pstate/no_turbo)", "hostname": "$(hostname)"}
+ "no_turbo": "$(rd /sys/devices/system/cpu/intel_pstate/no_turbo)", "hostname": "$(hostname)",
+ "ac_online_at_start": "$AC_NOW", "epp_at_start": "$EPP_NOW", "allow_battery": "${ALLOW_BATTERY:-0}"}
 META
 cat "$OUT.meta.json"
 [ -e "$OUT.SAFETY_STOP" ] && echo "LƯỢT CHẠY BỊ DỪNG VÌ GIỚI HẠN AN TOÀN: $(cat "$OUT.SAFETY_STOP")"

@@ -116,7 +116,9 @@ KẾT QUẢ: hình dạng tải khớp thiết kế ở mọi khoảng 10 giây 
 
 ## 3. Lượt bổ sung: Spike vượt ngưỡng
 
-**Đã chạy ngày 01/12/2026; kết quả ở [báo cáo 12](12_ket_qua_spike_vuot_nguong.md).** Phần dưới đây là thiết kế và các dự đoán, viết trước khi chạy và giữ nguyên.
+**Lượt này đã được chạy một lần lúc 20:44 ngày 01/12/2026, nhưng khi đó máy dùng pin** (`ac_online: 0`, `epp: balance_power`). Kết quả của lần chạy đó được giữ nguyên, đổi tên thêm hậu tố `_pin`, và mô tả ở [báo cáo 12](12_ket_qua_spike_vuot_nguong.md); nó không so được với các lượt cắm sạc. **Lượt chạy khi cắm sạc, với đúng tên kết quả ghi dưới đây, chưa được thực hiện.** Từ ngày 01/12, `scripts/run_scenario.sh` dừng ngay nếu máy không cắm sạc.
+
+Phần dưới đây là thiết kế và các dự đoán, viết trước lần chạy đầu và giữ nguyên.
 
 **Đây là một lượt bổ sung, không thay cho lượt Spike chính thức.** Kết quả chính thức của kịch bản Spike là lượt đỉnh 1800 VU ở [báo cáo kết quả Spike](10_ket_qua_spike.md); lượt này dùng nguyên plan đó với một tham số khác.
 

@@ -1,12 +1,59 @@
-# Kết quả lượt bổ sung: Spike vượt ngưỡng (đỉnh 2600 VU)
+# Kết quả lượt bổ sung CHẠY BẰNG PIN: Spike vượt ngưỡng (đỉnh 2600 VU)
+
+> **Lượt này chạy khi máy không cắm sạc.** `meta.json` ghi `ac_online: 0` và `epp: balance_power`; ở cùng mức tải, CPU chạy ở khoảng 63% xung nhịp của lượt cắm sạc. **Các số đo thời gian đáp ứng, tỉ lệ lỗi và thời điểm sụp của lượt này không so được với đợt dò, Load, Stress hay Spike chính thức, và không được dùng để kết luận về ngưỡng gãy của hệ thống.** Mọi file của lượt này mang hậu tố `_pin`.
 
 - **Đây là lượt bổ sung, không thay cho lượt Spike chính thức.** Kết quả chính thức của kịch bản Spike là lượt đỉnh 1800 VU ở [báo cáo 10](10_ket_qua_spike.md). Thiết kế và các dự đoán ghi trước khi chạy nằm ở [báo cáo plan Spike, mục 3](07_plan_spike.md).
 - **Plan:** [`test-plans/23120031_Spike_20261201.jmx`](../test-plans/23120031_Spike_20261201.jmx), không sửa, chạy với `-JburstVu=2400`.
-- **Lượt chạy:** một lần duy nhất, 20:44:19–20:48:33 ngày 01/12/2026, do sinh viên tự chạy trên terminal và quay video màn hình.
-- **Trả lời câu hỏi của lượt này: có.** Sau khi tải rút về 200 VU, p95 của login và checkout về lại mức trước đột biến ngay ở khoảng 5 giây đầu tiên không còn mẫu nào của nhóm đột biến (giây 135–140), và giữ ở mức đó suốt phần còn lại của 120 giây quan sát.
-- **Trong đột biến hệ thống sụp ngay:** 789 lần login hết thời gian chờ kết nối (6,95% số lần login của giai đoạn đỉnh), p95 của login 8095 ms, của checkout 2062 ms. Backend không chết và không trả mã 5xx.
-- **Lượt này chạy trong điều kiện khác mọi lượt trước: máy dùng pin, không cắm sạc** (mục 1.1). Vì vậy mức độ sụp ở đây không so trực tiếp được với đợt dò hay lượt Stress.
-- **File `.jtl` là bản thô nguyên vẹn;** không bị sửa, lọc hay cắt. Lượt chạy không bị lặp lại.
+- **Lượt chạy:** một lần duy nhất, 20:44:19–20:48:33 ngày 01/12/2026, do sinh viên tự chạy trên terminal, có phần mềm quay màn hình chạy suốt lượt.
+- **Kết quả không bị xóa hay sửa.** File `.jtl` là bản thô nguyên vẹn; chỉ tên file được đổi (mục 1).
+- **Video của lượt này đã bị xóa nhầm** sau khi các khung hình ở mục 9 được cắt ra. Tám ảnh đó là phần còn lại của video.
+- **Một lượt chạy lại khi cắm sạc**, với tên kết quả không có hậu tố, là việc còn phải làm ([báo cáo plan Spike, mục 3](07_plan_spike.md)).
+
+## 0. Kết luận nào còn dùng được
+
+### 0.1 Điều kiện của lượt này so với ba lượt chính thức
+
+| Lượt chạy | Giờ chạy (01/12) | `ac_online` | `epp` | Xung nhịp CPU trung bình dưới tải | Khoảng 10%–90% | Xung nhịp cao nhất | Nhiệt độ cao nhất | Hạ xung do nhiệt |
+|---|---|---|---|---|---|---|---|---|
+| Load, giữ 1000 VU | 16:16 | 1 | `balance_performance` | 1857 MHz | 986–3123 | 3801 | 87 °C | 709 lần |
+| Stress, bậc 2 (1400 VU) | 16:35 | 1 | `balance_performance` | 2540 MHz | 1285–3581 | 3800 | 93 °C | (cả lượt: 3462) |
+| Stress, bậc 3 (1800 VU) | 16:35 | 1 | `balance_performance` | 2840 MHz | 1848–3482 | 3731 | 95 °C | |
+| Stress, bậc 5 (2600 VU) | 16:35 | 1 | `balance_performance` | 2956 MHz | 1910–3521 | 3698 | 84 °C | |
+| Spike, đỉnh 1800 VU | 17:37 | 1 | `balance_performance` | 2751 MHz | 1275–3484 | 3800 | 96 °C | 701 lần |
+| **Spike vượt ngưỡng, đỉnh 2600 VU** | 20:44 | **0** | **`balance_power`** | **1869 MHz** | 1167–2684 | 2806 | 66 °C | 0 |
+| **Soak, giữ 1500 VU** | 20:58 | **0** | **`balance_power`** | **1434 MHz** | 1059–2178 | 2791 | 67 °C | 0 |
+
+- **`ac_online` và `epp`** lấy từ `meta.json` của từng lượt. **Xung nhịp** tính từ cột `cpu_mhz` của `monitor.csv` (trung bình của 8 CPU logic, mỗi giây một mẫu), chỉ lấy các giây trong giai đoạn giữ tải nêu ở cột đầu.
+- **So ở cùng mức tải:** ở 2600 VU, CPU chạy trung bình 1869 MHz khi dùng pin so với 2956 MHz khi cắm sạc (bằng 63%). Ở 1500 VU, 1434 MHz khi dùng pin so với 2540–2840 MHz ở hai bậc 1400 và 1800 VU của Stress (bằng 50–56%).
+- **Trần xung nhịp cũng thấp hơn:** khi dùng pin, CPU không vượt quá khoảng 2800 MHz; khi cắm sạc nó lên tới 3800 MHz.
+- **Xung nhịp trung bình phụ thuộc cả mức tải**, vì governor tăng xung theo tải; đó là lý do lượt Load (1000 VU, cắm sạc) chỉ ở 1857 MHz. Vì vậy phải so ở cùng mức tải như trên, không so hai con số của hai mức tải khác nhau.
+- Hai lượt dùng pin không ghi nhận lần hạ xung do nhiệt nào và máy mát hơn nhiều: CPU không bị giới hạn bởi nhiệt mà bởi chính sách tiết kiệm điện.
+
+### 0.2 Còn dùng được
+
+Các kết luận dưới đây không phụ thuộc vào việc CPU chạy nhanh hay chậm, hoặc chỉ so hai giai đoạn của cùng lượt chạy này:
+
+| Kết luận | Vì sao còn dùng được | Mục |
+|---|---|---|
+| Sau khi tải rút về 200 VU, hệ thống trở lại mức trước đột biến, và không để lại mẫu chậm nào sau khi nhóm đột biến rút xong | So giai đoạn trước và sau đột biến của cùng một lượt, cùng điều kiện nguồn. Đây là kết luận **định tính**: hệ thống đã sụp thì hồi phục khi tải rút đi | 4 |
+| JMeter khởi động được 2400 thread trong 9,6 giây | Là khả năng của máy sinh tải, đo trực tiếp từ log; và đây là điều kiện bất lợi hơn (CPU chậm hơn) mà vẫn đạt | 2 |
+| Số đơn hàng trong DB bằng số checkout thành công, kể cả khi có 789 lần login thất bại | Là kiểm tra tính đúng đắn, không phải số đo thời gian | 5 |
+| Lỗi hết thời gian chờ kết nối không làm khóa tài khoản | Là quan sát về hành vi chức năng | 8 |
+| Lỗi duy nhất xuất hiện là hết thời gian chờ kết nối ở login; backend không trả mã 5xx và không chết | Kiểu hỏng giống đợt dò và Stress; riêng **số lượng** lỗi thì không dùng được | 3.4 |
+
+### 0.3 Không dùng được
+
+| Con số hoặc nhận định | Vì sao không dùng được |
+|---|---|
+| p95, p99 và trung vị của mọi sampler ở giai đoạn đỉnh (ví dụ p95 login 8095 ms) | CPU chạy ở 63% xung nhịp so với lượt cắm sạc ở cùng mức tải; không biết phần nào của độ chậm là do tải |
+| Tỉ lệ lỗi 6,95% và con số 789 lỗi | Như trên |
+| "Hệ thống sụp ngay khi đột biến lên đủ" như một nhận định về ngưỡng gãy | Thời điểm sụp phụ thuộc sức xử lý của CPU. Không được dùng để nói 2600 VU sụp sớm hơn so với đợt dò hay Stress |
+| Throughput 885,1 request/giây ở đỉnh | Là sức phục vụ của máy khi dùng pin |
+| Việc dự đoán "login chậm ngay lúc đột biến ập vào vì số kết nối mới vượt trần" có vẻ được xác nhận | Hiện tượng khớp với dự đoán, nhưng CPU chậm hơn cũng đủ để gây ra nó. Lượt này **không xác nhận và không bác bỏ** dự đoán |
+| Mọi so sánh số liệu với đợt dò, Stress và Spike chính thức (mục 7) | Khác điều kiện nguồn; mục 7 được giữ lại để thấy mức chênh, không để rút kết luận |
+| Con số "5–10 giây" của thời gian hồi phục | Về định tính thì dùng được (mục 0.2); con số cụ thể là của máy khi dùng pin |
+
+Các mục từ 1 trở đi được giữ như đã viết lúc phân tích, để số liệu của lượt này vẫn được ghi lại đầy đủ. **Đọc chúng theo phân loại ở mục 0.2 và 0.3.**
 
 ## 1. Lượt chạy
 
@@ -17,18 +64,27 @@ REPORT_DIR=reports/23120031_Spike_20261201_vuot_nguong MIN_AVAIL=6000 \
   scripts/run_scenario.sh 23120031_Spike_20261201 results/23120031_Spike_20261201_vuot_nguong -JburstVu=2400
 ```
 
+Lệnh trên là lệnh đã được chạy, với tên kết quả ban đầu. **Sau khi phát hiện lượt này chạy bằng pin, toàn bộ file kết quả, thư mục HTML report và thư mục bằng chứng được đổi tên thêm hậu tố `_pin`**, để tên không hậu tố dành cho lượt chạy lại khi cắm sạc. Nội dung các file do lượt chạy sinh ra không đổi; các file `.hinh_dang.txt` và `.so_lieu.*` (do script phân tích sinh) được sinh lại sau khi đổi tên.
+
+| | Trước khi đổi tên | Sau khi đổi tên |
+|---|---|---|
+| File kết quả | `results/23120031_Spike_20261201_vuot_nguong.*` | `results/23120031_Spike_20261201_vuot_nguong_pin.*` |
+| HTML report | `reports/23120031_Spike_20261201_vuot_nguong/` | `reports/23120031_Spike_20261201_vuot_nguong_pin/` |
+| Bằng chứng | `evidence/spike_vuot_nguong/` | `evidence/spike_vuot_nguong_pin/` |
+| SHA-256 của `.jtl` | `017b844a629165f48bf0c786dfe8c94361e6c54389052aa8b4abf505aed88978` | `017b844a629165f48bf0c786dfe8c94361e6c54389052aa8b4abf505aed88978` |
+
 | File | Nội dung |
 |---|---|
-| [`results/23120031_Spike_20261201_vuot_nguong.jtl`](../results/23120031_Spike_20261201_vuot_nguong.jtl) | Log thô, 77 247 mẫu, 10 941 643 byte |
-| [`reports/23120031_Spike_20261201_vuot_nguong/`](../reports/23120031_Spike_20261201_vuot_nguong/index.html) | HTML report do JMeter sinh |
-| `results/23120031_Spike_20261201_vuot_nguong.console.log`, `.jmeter.log`, `.gc.log`, `.backend.log` | Log của JMeter và của backend |
-| `results/23120031_Spike_20261201_vuot_nguong.monitor.csv`, `.meta.json` | Tài nguyên mỗi giây, thông tin lượt chạy |
-| `results/23120031_Spike_20261201_vuot_nguong.hinh_dang.txt`, `.so_lieu.md`, `.so_lieu.json` | Kết quả của hai script phân tích (sinh sau khi chạy) |
+| [`results/23120031_Spike_20261201_vuot_nguong_pin.jtl`](../results/23120031_Spike_20261201_vuot_nguong_pin.jtl) | Log thô, 77 247 mẫu, 10 941 643 byte |
+| [`reports/23120031_Spike_20261201_vuot_nguong_pin/`](../reports/23120031_Spike_20261201_vuot_nguong_pin/index.html) | HTML report do JMeter sinh |
+| `results/23120031_Spike_20261201_vuot_nguong_pin.console.log`, `.jmeter.log`, `.gc.log`, `.backend.log` | Log của JMeter và của backend |
+| `results/23120031_Spike_20261201_vuot_nguong_pin.monitor.csv`, `.meta.json` | Tài nguyên mỗi giây, thông tin lượt chạy |
+| `results/23120031_Spike_20261201_vuot_nguong_pin.hinh_dang.txt`, `.so_lieu.md`, `.so_lieu.json` | Kết quả của hai script phân tích (sinh sau khi chạy) |
 
-Mã băm SHA-256 của `.jtl`, lấy trước và sau khi phân tích, giống nhau:
+Mã băm SHA-256 của `.jtl` giống nhau ở cả ba thời điểm: trước khi phân tích, sau khi phân tích, và sau khi đổi tên.
 
 ```
-017b844a629165f48bf0c786dfe8c94361e6c54389052aa8b4abf505aed88978  results/23120031_Spike_20261201_vuot_nguong.jtl
+017b844a629165f48bf0c786dfe8c94361e6c54389052aa8b4abf505aed88978  results/23120031_Spike_20261201_vuot_nguong_pin.jtl
 ```
 
 Nội dung `meta.json`:
@@ -69,8 +125,8 @@ Các trường còn lại của `meta.json`: backend còn sống sau khi chạy;
 ## 2. Hình dạng tải thực tế
 
 ```
-python3 scripts/load_shape.py results/23120031_Spike_20261201_vuot_nguong.jtl \
-  --jmeter-log results/23120031_Spike_20261201_vuot_nguong.jmeter.log \
+python3 scripts/load_shape.py results/23120031_Spike_20261201_vuot_nguong_pin.jtl \
+  --jmeter-log results/23120031_Spike_20261201_vuot_nguong_pin.jmeter.log \
   --group "Nền:0:20:250:200" --group "Đột biến:60:10:70:2400" --group "Đăng nhập sai:0:1:250:2"
 ```
 
@@ -133,7 +189,7 @@ Script báo hình dạng tải khớp thiết kế ở mọi khoảng 10 giây, 
 ## 3. Số liệu theo giai đoạn
 
 ```
-python3 scripts/analyze_run.py results/23120031_Spike_20261201_vuot_nguong --series 5 \
+python3 scripts/analyze_run.py results/23120031_Spike_20261201_vuot_nguong_pin --series 5 \
   --window "Trước đột biến:20:60" --window "Tăng đột biến:60:70" --window "Trong đột biến:70:130" \
   --window "Sau đột biến:130:250" --window "Sau khi tải rút hết:136:250"
 ```
@@ -287,7 +343,7 @@ So với trước đột biến: p95 login 10 ms (trước: 10 ms), p95 checkout
 
 Bộ nhớ của backend: RSS của `node` tăng từ 121 lên 181 MB trong giai đoạn đỉnh và về 120 MB khi lượt chạy kết thúc.
 
-Chuỗi thời gian quanh đột biến, mỗi dòng 5 giây (đầy đủ ở `results/23120031_Spike_20261201_vuot_nguong.so_lieu.md`):
+Chuỗi thời gian quanh đột biến, mỗi dòng 5 giây (đầy đủ ở `results/23120031_Spike_20261201_vuot_nguong_pin.so_lieu.md`):
 
 | Giây | allThreads max | Request/giây | Vòng/giây | Login: trung vị / p95 | Login sau kết nối: trung vị / p95 | Login có Connect ≥ 900 ms (%) | Search: trung vị / p95 / p99 | Cart: trung vị / p95 / p99 | Checkout: trung vị / p95 | Lỗi | CPU luồng chính node TB / max | Lời gọi ghi node (/giây) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -375,7 +431,7 @@ Và so với lượt Spike chính thức:
 | Login sẽ chậm ngay từ lúc đột biến ập vào, vì số kết nối mới vượt mức 240–250 mỗi giây | Đúng với quan sát: p95 login 324 ms trong 10 giây tăng tải, rồi sụp ở giây 70–75 |
 | Hệ thống có thể sụp trong 60 giây ở đỉnh, cũng có thể không | Sụp, và sớm hơn dự kiến |
 
-**Không được đọc quá những kết quả trên.** Dự đoán thứ hai khớp với quan sát, nhưng lượt này còn khác các lượt trước ở chỗ máy dùng pin và có phần mềm quay màn hình. Kết quả không phân biệt được ba cách giải thích: số kết nối mới vượt trần, mức tải 2600 VU tự nó là quá tải, hay CPU chạy chậm hơn. Muốn tách phải chạy lại cùng lượt này khi cắm sạc.
+**Các bảng ở mục này chỉ để thấy mức chênh; không rút kết luận từ chúng (mục 0.3).** Dự đoán thứ hai khớp với quan sát, nhưng lượt này còn khác các lượt trước ở chỗ máy dùng pin và có phần mềm quay màn hình. Kết quả không phân biệt được ba cách giải thích: số kết nối mới vượt trần, mức tải 2600 VU tự nó là quá tải, hay CPU chạy chậm hơn. Muốn tách phải chạy lại cùng lượt này khi cắm sạc.
 
 ## 8. Tình trạng lockout sau lượt chạy và cách reset
 
@@ -408,24 +464,24 @@ orders: 0
 hw05_lock01 đăng nhập đúng mật khẩu: HTTP 200
 ```
 
-Toàn bộ lệnh và output ở [`evidence/spike_vuot_nguong/reset_lockout.log`](../evidence/spike_vuot_nguong/reset_lockout.log). Sau khi kiểm chứng, backend đã được tắt lại.
+Toàn bộ lệnh và output ở [`evidence/spike_vuot_nguong_pin/reset_lockout.log`](../evidence/spike_vuot_nguong_pin/reset_lockout.log). Sau khi kiểm chứng, backend đã được tắt lại.
 
 ## 9. Ảnh cắt từ video
 
-Sinh viên quay video toàn bộ lượt chạy (1280×720, 317,9 giây, bắt đầu quay lúc 20:43:48,6). Video không nằm trong repo. Tám khung hình được cắt bằng `ffmpeg` và **từng ảnh đã được mở xem trước khi đặt tên**.
+Sinh viên quay video toàn bộ lượt chạy (1280×720, 317,9 giây, bắt đầu quay lúc 20:43:48,6). Tám khung hình được cắt bằng `ffmpeg` lúc 20:52, và **từng ảnh đã được mở xem trước khi đặt tên**. **Sau đó file video đã bị xóa nhầm;** tám ảnh này là phần còn lại của nó, và không cắt thêm được ảnh nào khác.
 
 Mốc 0 của test (20:44:19,334) ứng với giây 30,7 của video. Giây của test trong bảng được kiểm lại bằng dòng `Uptime` của `htop` trong từng khung hình; hai cách lệch nhau không quá 1 giây.
 
 | Ảnh | Giây của video | Giây của test | `Uptime` trong ảnh | Nội dung thấy được trong ảnh |
 |---|---|---|---|---|
-| [`01_giay040_truoc_dot_bien_200VU.png`](../evidence/spike_vuot_nguong/01_giay040_truoc_dot_bien_200VU.png) | 70,7 | 40 | 00:09:44 | Lệnh chạy có `-JburstVu=2400` và tên file `..._vuot_nguong`; `node server.js` (PID 8313) 21,5% CPU, RES 104M |
-| [`02_giay065_dang_tang_dot_bien.png`](../evidence/spike_vuot_nguong/02_giay065_dang_tang_dot_bien.png) | 96,7 | 65 | 00:10:09 | Đang tăng đột biến: `node` 78,9% CPU; các lõi CPU bận 30–49%; `Active: 202` ở dòng `summary` gần nhất |
-| [`03_giay076_vua_len_du_2600VU.png`](../evidence/spike_vuot_nguong/03_giay076_vua_len_du_2600VU.png) | 106,7 | 76 | 00:10:20 | `summary + 7217 ... Max: 540 ... Active: 2539`; `node` 53,7% CPU, RES 151M |
-| [`04_giay100_dinh_2600VU_node_98pct.png`](../evidence/spike_vuot_nguong/04_giay100_dinh_2600VU_node_98pct.png) | 130,7 | 100 | 00:10:44 | `node` **98,8% CPU**, RES 172M; tải trung bình của máy 2,76 |
-| [`05_giay126_cuoi_dinh_694_loi.png`](../evidence/spike_vuot_nguong/05_giay126_cuoi_dinh_694_loi.png) | 157,7 | 126 | 00:11:10 | `summary + 26062 in 00:00:30 = 868.7/s Avg: 960 ... Max: 15547 Err: 694 (2.66%) Active: 2602`; `node` 80,4% CPU, RES 181M |
-| [`06_giay137_vua_roi_ve_nen.png`](../evidence/spike_vuot_nguong/06_giay137_vua_roi_ve_nen.png) | 168,7 | 137 | 00:11:21 | Tổng lỗi `789 (1.26%)`; số thread trên máy giảm còn 860; `node` 23,0% CPU |
-| [`07_giay192_sau_dot_bien_200VU.png`](../evidence/spike_vuot_nguong/07_giay192_sau_dot_bien_200VU.png) | 222,7 | 192 | 00:12:16 | `summary + 3001 in 00:00:30 = 100.0/s Avg: 4 ... Max: 43 Err: 0 ... Active: 202 ... Finished: 2400`; `node` 21,6% CPU, RES 119M |
-| [`08_sau_khi_xong_meta_json.png`](../evidence/spike_vuot_nguong/08_sau_khi_xong_meta_json.png) | 300 | sau khi xong | 00:13:33 | Dòng tổng `summary = 77247 ... Err: 789 (1.02%)`, nội dung `meta.json` (có `"ac_online": "0"`), dòng `xong`; `htop` không còn tiến trình `server.js` |
+| [`01_giay040_truoc_dot_bien_200VU.png`](../evidence/spike_vuot_nguong_pin/01_giay040_truoc_dot_bien_200VU.png) | 70,7 | 40 | 00:09:44 | Lệnh chạy có `-JburstVu=2400` và tên file `..._vuot_nguong`; `node server.js` (PID 8313) 21,5% CPU, RES 104M |
+| [`02_giay065_dang_tang_dot_bien.png`](../evidence/spike_vuot_nguong_pin/02_giay065_dang_tang_dot_bien.png) | 96,7 | 65 | 00:10:09 | Đang tăng đột biến: `node` 78,9% CPU; các lõi CPU bận 30–49%; `Active: 202` ở dòng `summary` gần nhất |
+| [`03_giay076_vua_len_du_2600VU.png`](../evidence/spike_vuot_nguong_pin/03_giay076_vua_len_du_2600VU.png) | 106,7 | 76 | 00:10:20 | `summary + 7217 ... Max: 540 ... Active: 2539`; `node` 53,7% CPU, RES 151M |
+| [`04_giay100_dinh_2600VU_node_98pct.png`](../evidence/spike_vuot_nguong_pin/04_giay100_dinh_2600VU_node_98pct.png) | 130,7 | 100 | 00:10:44 | `node` **98,8% CPU**, RES 172M; tải trung bình của máy 2,76 |
+| [`05_giay126_cuoi_dinh_694_loi.png`](../evidence/spike_vuot_nguong_pin/05_giay126_cuoi_dinh_694_loi.png) | 157,7 | 126 | 00:11:10 | `summary + 26062 in 00:00:30 = 868.7/s Avg: 960 ... Max: 15547 Err: 694 (2.66%) Active: 2602`; `node` 80,4% CPU, RES 181M |
+| [`06_giay137_vua_roi_ve_nen.png`](../evidence/spike_vuot_nguong_pin/06_giay137_vua_roi_ve_nen.png) | 168,7 | 137 | 00:11:21 | Tổng lỗi `789 (1.26%)`; số thread trên máy giảm còn 860; `node` 23,0% CPU |
+| [`07_giay192_sau_dot_bien_200VU.png`](../evidence/spike_vuot_nguong_pin/07_giay192_sau_dot_bien_200VU.png) | 222,7 | 192 | 00:12:16 | `summary + 3001 in 00:00:30 = 100.0/s Avg: 4 ... Max: 43 Err: 0 ... Active: 202 ... Finished: 2400`; `node` 21,6% CPU, RES 119M |
+| [`08_sau_khi_xong_meta_json.png`](../evidence/spike_vuot_nguong_pin/08_sau_khi_xong_meta_json.png) | 300 | sau khi xong | 00:13:33 | Dòng tổng `summary = 77247 ... Err: 789 (1.02%)`, nội dung `meta.json` (có `"ac_online": "0"`), dòng `xong`; `htop` không còn tiến trình `server.js` |
 
 - **Mọi khung hình đều có terminal chạy JMeter và `htop` lọc theo `server.js` trong cùng khung.**
 - **Số trên ảnh khớp với file ghi tài nguyên và `.jtl`:** PID 8313 trùng `node_pid`; RES 104M → 172M → 181M → 119M trùng với đường RSS; ảnh 07 cho thấy sau đột biến thời gian trung bình là 4 ms và lớn nhất 43 ms trong 30 giây, không lỗi.
@@ -436,7 +492,8 @@ Mốc 0 của test (20:44:19,334) ứng với giây 30,7 của video. Giây củ
 
 | Nội dung | Tình trạng |
 |---|---|
-| **Máy dùng pin** | Điều kiện khác mọi lượt trước (mục 1.1). Mức độ sụp ở lượt này không so trực tiếp được với đợt dò và Stress; không tách được ảnh hưởng của mức tải khỏi ảnh hưởng của CPU chạy chậm hơn |
+| **Máy dùng pin** | Điều kiện khác mọi lượt trước (mục 0.1 và 1.1). Phân loại kết luận dùng được và không dùng được ở mục 0.2, 0.3 |
+| Video đã bị xóa | Chỉ còn tám khung hình ở mục 9 |
 | Có phần mềm quay màn hình | Chiếm trung bình 0,83–1,01 lõi |
 | Chỉ một lượt chạy | Không có lượt lặp lại, và không có lượt đối chứng khi cắm sạc |
 | Đỉnh chỉ giữ 60 giây | Kết luận về hồi phục áp dụng cho một lần sụp dài 60 giây |

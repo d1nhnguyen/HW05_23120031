@@ -1,4 +1,4 @@
-File: results/23120031_Spike_20261201_vuot_nguong.jtl — 77247 mẫu, 10941643 byte.
+File: results/23120031_Spike_20261201_vuot_nguong_pin.jtl — 77247 mẫu, 10941643 byte.
 Mốc 0 (JMeter bắt đầu test): 2026-12-01 20:44:19. Mẫu đầu tiên bắt đầu ở giây 2.3, mẫu cuối cùng kết thúc ở giây 253.8. Thời gian tính bằng ms.
 
 ### Cả lượt chạy (0 – 254 giây)

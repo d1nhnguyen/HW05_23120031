@@ -1,5 +1,5 @@
-File: results/23120031_Spike_20261201_vuot_nguong.jtl
-Tổng số mẫu: 77247; mẫu cuối kết thúc ở giây 253.8. Mốc 0 là lúc JMeter bắt đầu test (dòng 'Running the test!' của results/23120031_Spike_20261201_vuot_nguong.jmeter.log); mẫu đầu tiên của .jtl bắt đầu 2.3 giây sau mốc này.
+File: results/23120031_Spike_20261201_vuot_nguong_pin.jtl
+Tổng số mẫu: 77247; mẫu cuối kết thúc ở giây 253.8. Mốc 0 là lúc JMeter bắt đầu test (dòng 'Running the test!' của results/23120031_Spike_20261201_vuot_nguong_pin.jmeter.log); mẫu đầu tiên của .jtl bắt đầu 2.3 giây sau mốc này.
 
 Thời điểm khởi động thread theo log của JMeter (giây, tính từ mốc 0):
   nhóm             số thread  thread đầu khởi động  thread cuối khởi động  thread đầu kết thúc
