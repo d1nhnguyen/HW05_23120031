@@ -1,7 +1,7 @@
 # Task 2: bản phân tích của AI và bản rà soát
 
 - **Bản phân tích của AI (nguyên văn, không sửa):** [`task2/phan_tich_AI_goc.md`](../task2/phan_tich_AI_goc.md), 281 dòng, sha256 `ece17b1d7c43a38cccee071795e55e6fd1434c308205f7c1d5478e26667276ca`.
-- **Bản rà soát (nguyên văn):** [`task2/ra_soat/ra_soat.md`](../task2/ra_soat/ra_soat.md), sha256 `c725303872a0bfc4da2fdd7d4a9fa77f222e60c6352d7989c6de63efd35e0b10` (bản đã sửa ba lần ngày 02/12/2026, xem mục 10), kèm script và output ở [`task2/ra_soat/`](../task2/ra_soat/).
+- **Bản rà soát (nguyên văn):** [`task2/ra_soat/ra_soat.md`](../task2/ra_soat/ra_soat.md), sha256 `782023fa83a1d3e486b131272b4d5a7f759bfce89a561f518f4b779e7f294753` (bản đã sửa bốn lần ngày 02/12/2026, xem mục 10), kèm script và output ở [`task2/ra_soat/`](../task2/ra_soat/).
 - **Ai làm gì:** bản phân tích do một phiên AI viết (mục 1); bản rà soát do một phiên AI khác viết và chạy (mục 3); sinh viên chạy prompt, chuyển kết quả giữa các phiên, và tự viết ý kiến ở mục 11.
 - **Báo cáo này** tóm lại hai file trên. Mọi con số ở các mục 3 tới 6 và mục 9 lấy từ `ra_soat.md`, giữ nguyên; mục 7 đặt chúng cạnh số của các báo cáo 09, 14 và 17 ở những chỗ khác nhau.
 
@@ -71,8 +71,8 @@ AI ghi rõ ở mục 3.3, 3.5 và 5 rằng nó không có mã nguồn backend v�
 | Vai | Ai | Việc đã làm trong Task 2 |
 |---|---|---|
 | Phiên AI phân tích | Claude Code, `claude-fable-5-2`, session `011c9f54-5aec-4013-984f-51baef93521a` | Viết `phan_tich_AI.md` từ một prompt, chỉ có `.jtl`, `statistics.json` và test plan (mục 1) |
-| Phiên AI rà soát | Claude Code, `claude-fable-5-2`, session `9678d568-ad82-4f09-86df-41b7e2be214e` | Viết `ra_soat.md`; viết và chạy các script kiểm; đo SQLite; sửa `ra_soat.md` ba lần |
-| Phiên executor | Claude Code, `claude-fable-5-2`, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf` (phiên viết các báo cáo 00–17) | Chép hai bản vào repo, chạy lại script, đối chiếu với dữ liệu repo, phát hiện tám chỗ cần sửa trong bản rà soát (mục 10), viết báo cáo này |
+| Phiên AI rà soát | Claude Code, `claude-fable-5-2`, session `9678d568-ad82-4f09-86df-41b7e2be214e` | Viết `ra_soat.md`; viết và chạy các script kiểm; đo SQLite; sửa `ra_soat.md` bốn lần |
+| Phiên executor | Claude Code, `claude-fable-5-2`, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf` (phiên viết các báo cáo 00–17) | Chép hai bản vào repo, chạy lại script, đối chiếu với dữ liệu repo, phát hiện chín chỗ cần sửa trong bản rà soát (mục 10), viết báo cáo này |
 | Sinh viên | 23120031 | Viết và chạy prompt Task 2; chuyển kết quả giữa các phiên; quyết định cách xử lý các chỗ không khớp; tự viết ý kiến đồng ý hay phản bác S1–S4 (mục 11) |
 
 Ba phiên AI dùng cùng một model. Phiên phân tích không thấy repo; phiên rà soát và phiên executor thấy repo và mã nguồn.
@@ -85,14 +85,14 @@ Cách rà soát (theo `ra_soat.md`):
 - So các khoảng nhiễu của bài Load với số liệu tài nguyên bằng [`kiem_nhieu_load.py`](../task2/ra_soat/kiem_nhieu_load.py).
 - Kiểm cấu hình nhân Linux: `net.ipv4.tcp_syn_linear_timeouts = 4`, `net.core.somaxconn = 4096`.
 
-**Kiểm lại khi đưa vào repo (02/12/2026):** ba script Python được chạy lại từ repo (`lib.py` sửa một dòng đường dẫn); output giống hệt `kiem_load_spike.out.txt`, `kiem_stress.out.txt` và `kiem_nhieu_load.out.txt`, không khác dòng nào. `do_sqlite.js` được phiên executor chạy lại một lần từ repo (02/12/2026, 08:15, máy cắm sạc, backend tắt); output ở [`do_sqlite.out3.txt`](../task2/ra_soat/do_sqlite.out3.txt). **Kết quả lần này lệch ra ngoài hai khoảng của bản rà soát:**
+**Kiểm lại khi đưa vào repo (02/12/2026):** ba script Python được chạy lại từ repo (`lib.py` sửa một dòng đường dẫn); output giống hệt `kiem_load_spike.out.txt`, `kiem_stress.out.txt` và `kiem_nhieu_load.out.txt`, không khác dòng nào. `do_sqlite.js` được phiên executor chạy lại một lần từ repo (02/12/2026, 08:15, máy cắm sạc, backend tắt); output ở [`do_sqlite.out3.txt`](../task2/ra_soat/do_sqlite.out3.txt). Kết quả lần đo này nằm ngoài hai khoảng mà bản rà soát ghi lúc đó, và bản rà soát đã được cập nhật theo (mục 10, dòng 9):
 
-| Cấu hình | Bản rà soát (`out.txt`, `out2.txt`) | Lần đo lại từ repo (`out3.txt`) | Trong khoảng? |
+| Cấu hình | Bản rà soát trước lần đo lại (`out.txt`, `out2.txt`) | Lần đo lại từ repo (`out3.txt`) | Bản rà soát hiện tại (cả ba file) |
 |---|---|---|---|
-| Mặc định | 438–495 lệnh ghi/giây, tám lần đo | 454 và 497 | 454: có. 497: cao hơn mép trên 2 đơn vị |
-| WAL + NORMAL | 14.500–22.100 lệnh ghi/giây, bốn lần đo | 12 382 | Không: thấp hơn mép dưới |
+| Mặc định | 438–495 lệnh ghi/giây, tám lần đo | 454 và 497 | **438–497 lệnh ghi/giây, mười lần đo** |
+| WAL + NORMAL | 14.500–22.100 lệnh ghi/giây, bốn lần đo | 12 382 | **12.400–22.100 lệnh ghi/giây, năm lần đo, dao động mạnh giữa các lần** |
 
-Gộp cả ba file output: mặc định 438–497 qua mười lần đo, WAL 12.400–22.100 qua năm lần đo. Hai điều rút ra từ bản rà soát không đổi: tốc độ ghi mặc định vẫn dưới 500 lệnh/giây, và WAL nhanh hơn hàng chục lần. Nhưng số đo WAL dao động mạnh giữa các lần (từ 12 nghìn tới 22 nghìn), nên không nên đọc nó chính xác hơn mức "trên mười nghìn". Các mục dưới đây vẫn ghi số của `ra_soat.md`.
+Hai điều rút ra không đổi: tốc độ ghi mặc định dưới 500 lệnh/giây, và WAL nhanh hơn hàng chục lần. Vì số đo WAL dao động từ 12 nghìn tới 22 nghìn giữa các lần, không nên đọc nó chính xác hơn mức "trên mười nghìn".
 
 Toàn bộ số liệu tính lại đều khớp, trừ một chỗ lệch 1 đơn vị.
 
@@ -151,7 +151,7 @@ Phần chắc chắn: tiền đề của AI sai.
 
 Phần còn là giả thuyết: hệ thống sụp vì chạm trần ghi của SQLite.
 
-- Điều ủng hộ: backend không đặt `PRAGMA` nào, nên mỗi lệnh ghi là một transaction có fsync. Đo riêng trên ổ đĩa này, tám lần đo: 438–495 lệnh ghi mỗi giây. Nhu cầu ở 2200 VU (chạy sạch) chạm mép dưới của khoảng đo đó, còn nhu cầu ở 2600 VU (sụp sau 80 giây) vượt mép trên.
+- Điều ủng hộ: backend không đặt `PRAGMA` nào, nên mỗi lệnh ghi là một transaction có fsync. Đo riêng trên ổ đĩa này, mười lần đo: 438–497 lệnh ghi mỗi giây. Nhu cầu ở 2200 VU (chạy sạch) chạm mép dưới của khoảng đo đó, còn nhu cầu ở 2600 VU (sụp sau 80 giây) vượt mép trên.
 - Điều giả thuyết chưa giải thích trọn: ở bậc 2600 backend vẫn trả khoảng 509 login và checkout mỗi giây trong 80 giây của cửa sổ `[512, 592)` với p95 checkout còn thấp.
 - Chưa được chứng minh trên backend thật (mục 9).
 
@@ -171,7 +171,7 @@ Với T3, báo cáo 17 ghi thêm một điều cần đọc cùng: RSS về kho�
 
 | Đề xuất | Phân loại | Đối chiếu với mã nguồn |
 |---|---|---|
-| 1a. Bật `journal_mode = WAL`, `synchronous = NORMAL` | Khả thi, đúng chỗ, lợi ích lớn nhất | `database.js` không có lệnh `PRAGMA` nào. Đo riêng: 438–495 lệnh ghi/giây với mặc định (tám lần đo), 14.500–22.100 lệnh ghi/giây với WAL + NORMAL (bốn lần đo); số liệu trong `do_sqlite.out.txt` và `do_sqlite.out2.txt` |
+| 1a. Bật `journal_mode = WAL`, `synchronous = NORMAL` | Khả thi, đúng chỗ, lợi ích lớn nhất | `database.js` không có lệnh `PRAGMA` nào. Đo riêng: 438–497 lệnh ghi/giây với mặc định (mười lần đo), 12.400–22.100 lệnh ghi/giây với WAL + NORMAL (năm lần đo, dao động mạnh giữa các lần); số liệu trong `do_sqlite.out.txt`, `do_sqlite.out2.txt` và `do_sqlite.out3.txt` |
 | 1b. Prepared statement tạo sẵn | Khả thi, lợi ích nhỏ | Các route đang truyền chuỗi SQL vào `db.run` mỗi lần gọi |
 | 1c. Gói các câu lệnh của một đơn hàng trong một transaction | Không áp dụng được | Checkout chỉ có một lệnh `INSERT` (`server.js` dòng 297–309). Nó không đọc giỏ hàng và không ghi dòng chi tiết đơn nào. AI giả định một cấu trúc không tồn tại |
 | 1d. Chuyển thao tác ghi sang worker thread nếu driver đồng bộ | Không áp dụng được | Driver là `sqlite3` (node-sqlite3), vốn chạy truy vấn ngoài event loop. AI có ghi điều kiện "nếu" |
@@ -253,15 +253,15 @@ Một số lỗi đến từ chỗ hành vi của endpoint che mất thông tin,
 
 Chép từ `ra_soat.md`:
 
-- Phép đo 438–495 lệnh ghi/giây làm trên một file SQLite riêng, lúc máy rảnh, không phải trên backend đang chịu tải. Nó cho thấy giả thuyết "trần ghi của SQLite" khớp với điểm gãy, chưa phải chứng minh trên hệ thống thật. Cách chứng minh: bật WAL trên một bản sao backend rồi chạy lại bài Stress.
+- Phép đo 438–497 lệnh ghi/giây làm trên một file SQLite riêng, lúc máy rảnh, không phải trên backend đang chịu tải. Nó cho thấy giả thuyết "trần ghi của SQLite" khớp với điểm gãy, chưa phải chứng minh trên hệ thống thật. Cách chứng minh: bật WAL trên một bản sao backend rồi chạy lại bài Stress.
 - Nguyên nhân login hỏng trước checkout (S3) vẫn chưa xác định.
 - Nguồn gốc đợt nhiễu 50 giây chưa xác định.
 
 ## 10. Bản rà soát đã được sửa những gì
 
-`ra_soat.md` trong repo là bản thứ tư. Ba lần sửa đều xảy ra ngày 02/12/2026. **Cả tám chỗ dưới đây do phiên executor phát hiện** khi đối chiếu bản rà soát với dữ liệu trong repo lúc đưa nó vào. Phiên executor chỉ nêu chỗ không khớp; sinh viên quyết định cách xử lý và chuyển lại cho phiên AI rà soát, phiên đó sửa `ra_soat.md`, rồi file được chép lại nguyên văn vào repo sau mỗi lần sửa.
+`ra_soat.md` trong repo là bản thứ năm. Bốn lần sửa đều xảy ra ngày 02/12/2026. **Cả chín chỗ dưới đây do phiên executor phát hiện** khi đối chiếu bản rà soát với dữ liệu trong repo lúc đưa nó vào. Phiên executor chỉ nêu chỗ không khớp; sinh viên quyết định cách xử lý và chuyển lại cho phiên AI rà soát, phiên đó sửa `ra_soat.md`, rồi file được chép lại nguyên văn vào repo sau mỗi lần sửa.
 
-| Lần | Chỗ sửa | Bản trước ghi | Bản hiện tại ghi | Phát hiện bằng cách nào |
+| Lần | Chỗ sửa | Trước lần sửa đó ghi | Sau lần sửa đó ghi | Phát hiện bằng cách nào |
 |---|---|---|---|---|
 | 1 | T1: hồi phục sau Spike 2600 VU | "về mức nền trong 5 giây" | Hết quá tải trong 5 giây, nhưng chưa trùng hẳn mức nền (p95 login 12 so với 7 ms, checkout 29 so với 13 ms) | So với báo cáo 14, mục 4 |
 | 1 | S1: mức chắc chắn | Kết luận của AI "là ngược", viết như đã chắc | Tách hai mức: tiền đề của AI sai là chắc chắn; "sụp vì chạm trần ghi" là giả thuyết | Bản trước mâu thuẫn với chính mục giới hạn của nó; và báo cáo 09 cho thấy ở bậc 2600 backend vẫn trả hơn 500 login và checkout mỗi giây với p95 checkout thấp |
@@ -271,10 +271,11 @@ Chép từ `ra_soat.md`:
 | 2 | Nhiễu bài Load, đối chiếu `monitor.csv` | `iowait` 4–6% so với 3%; lệnh ghi 2410–2560 so với 2640–2800 | `iowait` 3,3–5,7% so với 2,4–3,0%; lệnh ghi 2411–2742 so với 2642–2801, có chồng lên nhau | Tính lại từ `monitor.csv` theo 11 khoảng AI liệt kê không ra số cũ. Bản rà soát thêm `kiem_nhieu_load.py` |
 | 2 | S1: số login và checkout mỗi giây ở bậc 2600 | 512 "trong 80 giây" | Khoảng 509 trong cửa sổ `[512, 592)` | 512 là số của cửa sổ 90 giây ở báo cáo 09; tính lại trong cửa sổ của chính bản rà soát ra khoảng 509 |
 | 3 | S1: vị trí của trần ghi so với nhu cầu | Ngưỡng 438–495 "nằm đúng giữa" 2200 VU và 2600 VU | Nhu cầu ở 2200 VU chạm mép dưới của khoảng đo, nhu cầu ở 2600 VU vượt mép trên | Nhu cầu ở 2200 VU là khoảng 440 lệnh/giây, trong khi ba trong tám lần đo cho 438, 441 và 447: nhu cầu không nằm hẳn dưới khoảng đo |
+| 4 | Khoảng đo tốc độ ghi SQLite | Mặc định 438–495 (tám lần đo); WAL 14.500–22.100 (bốn lần đo) | Mặc định 438–497 (mười lần đo); WAL 12.400–22.100 (năm lần đo, dao động mạnh); dẫn thêm `do_sqlite.out3.txt` | Phiên executor chạy `do_sqlite.js` một lần từ repo: 454 và 497 với mặc định, 12 382 với WAL, đều ngoài hoặc sát mép hai khoảng cũ |
 
 Cùng đợt đối chiếu này, chiều ngược lại cũng xảy ra: bản rà soát chỉ ra câu sai về chu kỳ gửi lại SYN trong báo cáo 14 và báo cáo 04 của phiên executor (mục 8.2); hai báo cáo đó đã được sửa.
 
-Điều rút ra cho AI Audit: bản rà soát do AI viết cũng có lỗi số liệu và lỗi diễn đạt quá mức, cùng loại với lỗi nó chỉ ra ở bản phân tích; chúng chỉ lộ ra khi mỗi con số phải đi kèm một file tính lại được. Lần đo lại SQLite từ repo (mục 3) là ví dụ thứ chín, chưa được đưa vào `ra_soat.md`: khoảng 14.500–22.100 của WAL không chứa kết quả 12 382 của lần đo đó.
+Điều rút ra cho AI Audit: bản rà soát do AI viết cũng có lỗi số liệu và lỗi diễn đạt quá mức, cùng loại với lỗi nó chỉ ra ở bản phân tích; chúng chỉ lộ ra khi mỗi con số phải đi kèm một file tính lại được. Dòng 9 còn cho thấy một khoảng "đo được" rộng ra mỗi khi đo thêm: một khoảng báo từ vài lần đo không phải là giới hạn của đại lượng.
 
 ## 11. Ý kiến của người làm
 
@@ -297,7 +298,7 @@ Phần này do sinh viên tự viết: đồng ý hay phản bác từng nhận 
 | `task2/ra_soat/kiem_nhieu_load.py` | So khoảng nhiễu của bài Load với `monitor.csv` | Nguyên văn; nhận thư mục `results` qua tham số nên không cần sửa đường dẫn |
 | `task2/ra_soat/kiem_load_spike.out.txt`, `kiem_stress.out.txt`, `kiem_nhieu_load.out.txt` | Output của lần chạy gốc | Nguyên văn |
 | `task2/ra_soat/do_sqlite.out.txt`, `do_sqlite.out2.txt` | Output của bốn lần đo tốc độ ghi của phiên rà soát (một lần và ba lần) | Nguyên văn |
-| `task2/ra_soat/do_sqlite.out3.txt` | Output của một lần đo lại từ repo | Do phiên executor chạy `node task2/ra_soat/do_sqlite.js` ngày 02/12/2026; không thuộc bản rà soát gốc |
+| `task2/ra_soat/do_sqlite.out3.txt` | Output của một lần đo lại từ repo | Do phiên executor chạy `node task2/ra_soat/do_sqlite.js` ngày 02/12/2026; bản rà soát hiện tại đã dẫn file này |
 | `task2/ra_soat/lib.py` | Hàm đọc `.jtl` và tính percentile | Sửa đúng một dòng: biến `D` trỏ về `results/` của repo thay cho `/home/npdinh/hw05_task2_input/`; dòng gốc giữ trong chú thích |
 | `task2/ra_soat/do_sqlite.js` | Đo tốc độ ghi SQLite | Sửa đúng một dòng: đường dẫn tới `sqlite3` lấy theo biến `SUT_DIR`, mặc định `../../eshop-sut-main` tính từ gốc repo; dòng gốc giữ trong chú thích |
 
