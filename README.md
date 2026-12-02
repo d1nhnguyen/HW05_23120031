@@ -68,6 +68,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Thí nghiệm WAL kiểm giả thuyết S1 của Task 2: kế hoạch, tiêu chí bác bỏ, dự đoán (commit trước khi chạy) | [report/19_thi_nghiem_wal_ke_hoach.md](report/19_thi_nghiem_wal_ke_hoach.md) |
 | Thí nghiệm WAL: kết quả (giả thuyết được ủng hộ: bản WAL không sụp tới 3000 VU) | [report/20_thi_nghiem_wal_ket_qua.md](report/20_thi_nghiem_wal_ket_qua.md) |
 | Task 3: đề xuất mô hình kiểm thử hiệu năng liên tục, ngưỡng rút từ dữ liệu các lượt đã chạy | [report/21_task3_kiem_thu_hieu_nang_lien_tuc.md](report/21_task3_kiem_thu_hieu_nang_lien_tuc.md) |
+| Agent Skill kiểm thử hiệu năng cho một nhóm endpoint (chưa chạy thử, chưa có video demo) | [report/22_agent_skill.md](report/22_agent_skill.md) |
 | Lỗi và vấn đề hiệu năng: 4 issue mới (#116 tới #119), 5 lỗi đã có issue, 13 quan sát | [bugs/00_danh_sach.md](bugs/00_danh_sach.md) |
 
 ## Test summary
