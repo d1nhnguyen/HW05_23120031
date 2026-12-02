@@ -1,0 +1,325 @@
+{
+ "prefix": "results/23120031_Load_Video2_20261202",
+ "samples": 179717,
+ "t0_ms": 1796185147039,
+ "span_s": 421.35,
+ "windows": {
+  "Ramp-up": {
+   "01 POST /api/login": {
+    "n": 6287,
+    "rps": 52.391666666666666,
+    "avg": 4.3763321138857965,
+    "min": 0,
+    "median": 2,
+    "p90": 9,
+    "p95": 15,
+    "p99": 34,
+    "max": 85,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 6287
+    },
+    "error_types": []
+   },
+   "02 GET /api/products?search=": {
+    "n": 6093,
+    "rps": 50.775,
+    "avg": 3.3677991137370755,
+    "min": 0,
+    "median": 2,
+    "p90": 7,
+    "p95": 13,
+    "p99": 30,
+    "max": 75,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 6093
+    },
+    "error_types": []
+   },
+   "03 GET /api/products/{id}": {
+    "n": 5873,
+    "rps": 48.94166666666667,
+    "avg": 3.4987229695215394,
+    "min": 0,
+    "median": 2,
+    "p90": 8,
+    "p95": 14,
+    "p99": 32,
+    "max": 68,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 5873
+    },
+    "error_types": []
+   },
+   "04 POST /api/cart": {
+    "n": 5669,
+    "rps": 47.24166666666667,
+    "avg": 1.3674369377315223,
+    "min": 0,
+    "median": 1,
+    "p90": 2,
+    "p95": 3,
+    "p99": 7,
+    "max": 33,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 5669
+    },
+    "error_types": []
+   },
+   "05 POST /api/checkout": {
+    "n": 5494,
+    "rps": 45.78333333333333,
+    "avg": 7.630141973061522,
+    "min": 2,
+    "median": 5,
+    "p90": 13,
+    "p95": 24,
+    "p99": 35,
+    "max": 63,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 5494
+    },
+    "error_types": []
+   },
+   "01x POST /api/login (sai mật khẩu)": {
+    "n": 119,
+    "rps": 0.9916666666666667,
+    "avg": 3.546218487394958,
+    "min": 1,
+    "median": 3,
+    "p90": 7,
+    "p95": 11,
+    "p99": 13,
+    "max": 15,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "401": 40,
+     "403": 79
+    },
+    "error_types": []
+   }
+  },
+  "Giữ tải": {
+   "01 POST /api/login": {
+    "n": 29867,
+    "rps": 99.55666666666667,
+    "avg": 5.814778852914588,
+    "min": 0,
+    "median": 2,
+    "p90": 15,
+    "p95": 26,
+    "p99": 42,
+    "max": 201,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 29867
+    },
+    "error_types": []
+   },
+   "02 GET /api/products?search=": {
+    "n": 29868,
+    "rps": 99.56,
+    "avg": 4.762053033346725,
+    "min": 0,
+    "median": 2,
+    "p90": 13,
+    "p95": 24,
+    "p99": 39,
+    "max": 173,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 29868
+    },
+    "error_types": []
+   },
+   "03 GET /api/products/{id}": {
+    "n": 29897,
+    "rps": 99.65666666666667,
+    "avg": 4.981871090744891,
+    "min": 0,
+    "median": 2,
+    "p90": 14,
+    "p95": 25,
+    "p99": 40,
+    "max": 185,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 29897
+    },
+    "error_types": []
+   },
+   "04 POST /api/cart": {
+    "n": 29891,
+    "rps": 99.63666666666667,
+    "avg": 1.5295239369709945,
+    "min": 0,
+    "median": 1,
+    "p90": 3,
+    "p95": 5,
+    "p99": 14,
+    "max": 125,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 29891
+    },
+    "error_types": []
+   },
+   "05 POST /api/checkout": {
+    "n": 29868,
+    "rps": 99.56,
+    "avg": 8.379302263291818,
+    "min": 2,
+    "median": 5,
+    "p90": 20,
+    "p95": 30,
+    "p99": 41,
+    "max": 193,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "200": 29868
+    },
+    "error_types": []
+   },
+   "01x POST /api/login (sai mật khẩu)": {
+    "n": 294,
+    "rps": 0.98,
+    "avg": 5.574829931972789,
+    "min": 0,
+    "median": 2,
+    "p90": 16,
+    "p95": 25,
+    "p99": 44,
+    "max": 88,
+    "errors": 0,
+    "err_pct": 0.0,
+    "codes": {
+     "401": 40,
+     "403": 254
+    },
+    "error_types": []
+   }
+  }
+ },
+ "whole": {
+  "01 POST /api/login": {
+   "n": 36262,
+   "rps": 86.06146908745698,
+   "avg": 5.557443053334069,
+   "min": 0,
+   "median": 2,
+   "p90": 14,
+   "p95": 24,
+   "p99": 41,
+   "max": 201,
+   "errors": 0,
+   "err_pct": 0.0,
+   "codes": {
+    "200": 36262
+   },
+   "error_types": []
+  },
+  "02 GET /api/products?search=": {
+   "n": 36044,
+   "rps": 85.5440844903287,
+   "avg": 4.5193097325491065,
+   "min": 0,
+   "median": 2,
+   "p90": 12,
+   "p95": 22,
+   "p99": 38,
+   "max": 173,
+   "errors": 0,
+   "err_pct": 0.0,
+   "codes": {
+    "200": 36044
+   },
+   "error_types": []
+  },
+  "03 GET /api/products/{id}": {
+   "n": 35872,
+   "rps": 85.13587278984217,
+   "avg": 4.730709188224799,
+   "min": 0,
+   "median": 2,
+   "p90": 13,
+   "p95": 23,
+   "p99": 39,
+   "max": 185,
+   "errors": 0,
+   "err_pct": 0.0,
+   "codes": {
+    "200": 35872
+   },
+   "error_types": []
+  },
+  "04 POST /api/cart": {
+   "n": 35651,
+   "rps": 84.61136822119377,
+   "avg": 1.5027909455555244,
+   "min": 0,
+   "median": 1,
+   "p90": 3,
+   "p95": 4,
+   "p99": 14,
+   "max": 125,
+   "errors": 0,
+   "err_pct": 0.0,
+   "codes": {
+    "200": 35651
+   },
+   "error_types": []
+  },
+  "05 POST /api/checkout": {
+   "n": 35473,
+   "rps": 84.18891657766702,
+   "avg": 8.253939616046006,
+   "min": 2,
+   "median": 5,
+   "p90": 19,
+   "p95": 29,
+   "p99": 40,
+   "max": 193,
+   "errors": 0,
+   "err_pct": 0.0,
+   "codes": {
+    "200": 35473
+   },
+   "error_types": []
+  },
+  "01x POST /api/login (sai mật khẩu)": {
+   "n": 415,
+   "rps": 0.9849293936157588,
+   "avg": 4.971084337349398,
+   "min": 0,
+   "median": 2,
+   "p90": 11,
+   "p95": 20,
+   "p99": 37,
+   "max": 88,
+   "errors": 0,
+   "err_pct": 0.0,
+   "codes": {
+    "401": 80,
+    "403": 335
+   },
+   "error_types": []
+  }
+ },
+ "ok_checkout": 35473,
+ "orders_in_db_after": 35473
+}

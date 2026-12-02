@@ -1,0 +1,12 @@
+{"plan": "23120031_Load_20261201", "jmeter_args": "", "accounts": 3500, "heap": "2g",
+ "started": "2026-12-02T11:19:06+07:00", "ended": "2026-12-02T11:26:14+07:00", "wall_s": 428,
+ "node_pid": 52449, "node_alive_after": true, "orders_in_db_after": 35473,
+ "jmeter_log_errors": 0, "jmeter_oom": 0,
+ "mem_avail_before_mb": 10859, "listen_overflows": 0, "syn_retrans": 0,
+ "thermal_throttle_events": "790",
+ "power_profile": "balanced", "ac_online": "1",
+ "governor": "powersave",
+ "epp": "balance_performance",
+ "no_turbo": "0", "hostname": "home",
+ "ac_online_at_start": "1", "epp_at_start": "balance_performance", "allow_battery": "0",
+ "sut_dir": "/home/npdinh/study/Homeworks/eshop-sut-main", "sqlite": {"journal_mode":"delete","journal_mode_backend_log":null,"synchronous_backend_log":null,"synchronous_lib_default":2,"wal_file":false}}
