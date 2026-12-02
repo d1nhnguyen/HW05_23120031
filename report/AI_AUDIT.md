@@ -1,7 +1,7 @@
 # AI Audit Report – HW05 Performance Testing (23120031)
 
 - **Phạm vi:** mọi việc AI đã làm trong bài, ai làm bước nào, các lỗi của AI đã được ghi lại trong repo, và các hành động AI thực hiện ra ngoài repo.
-- **Ai viết file này:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) soạn theo prompt do phiên AI rà soát soạn và sinh viên duyệt. Phiên executor chỉ biết chắc việc của chính nó; việc của hai phiên kia được ghi theo log phiên (với phiên Task 2) và theo lời sinh viên chuyển tới (với phiên rà soát). Chỗ nào không kiểm được thì ghi **chưa kiểm**. Ngày 02/12/2026, ba mục "chưa kiểm" đã được điền theo nội dung do phiên AI rà soát soạn và sinh viên duyệt (các prompt, việc chạy bằng pin, lỗi khác của phiên rà soát); hai mục còn lại vẫn chờ sinh viên trả lời (mục 1 và dòng 17 của bảng 3.1).
+- **Ai viết file này:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) soạn theo prompt do phiên AI rà soát soạn và sinh viên duyệt. Phiên executor chỉ biết chắc việc của chính nó; việc của hai phiên kia được ghi theo log phiên (với phiên Task 2) và theo lời sinh viên chuyển tới (với phiên rà soát). Chỗ nào không kiểm được thì ghi **chưa kiểm**. Ngày 02/12/2026 các mục "chưa kiểm" đã được điền: ba mục theo nội dung do phiên AI rà soát soạn và sinh viên duyệt (các prompt, việc chạy bằng pin, lỗi khác của phiên rà soát), hai mục theo câu trả lời trực tiếp của sinh viên (không dùng công cụ AI khác; giữ 7 ảnh).
 - **Quy ước về tác giả** (sinh viên đặt ngày 02/12/2026): nội dung sinh viên dán sang một phiên AI mặc định là "AI soạn, sinh viên rà soát và duyệt"; chỉ ghi "sinh viên viết" hoặc "sinh viên sửa" khi sinh viên nói rõ.
 
 ## 1. Các phiên AI
@@ -14,7 +14,7 @@ Cả ba phiên là Claude Code, model `claude-fable-5-2`. Thời gian lấy từ
 | **Rà soát** | `9678d568-ad82-4f09-86df-41b7e2be214e` | 30/11/2026 11:33 → 02/12/2026 (còn tiếp diễn) | 103 tính tới 10:35 ngày 02/12 | `~/study/Homeworks` | Repo bài làm, mã nguồn SUT (theo lời sinh viên và theo nội dung nó soạn; phiên executor không đọc log của phiên này) |
 | **Phân tích Task 2** | `011c9f54-5aec-4013-984f-51baef93521a` | 02/12/2026 01:35 → 01:43 | 1 | `~/hw05_task2_input` | Chỉ 3 `.jtl`, 3 `statistics.json`, 3 plan, 2 fragment. Không thấy repo, mã nguồn backend, số liệu tài nguyên |
 
-Công cụ AI khác (ChatGPT, Gemini, Copilot…): **chưa có câu trả lời của sinh viên** (ô này trong lần điền ngày 02/12 còn để nguyên mẫu "[không có / tên công cụ]"). Phiên executor không thấy dấu vết nào trong repo.
+Công cụ AI khác (ChatGPT, Gemini, Copilot…): **không có.** Sinh viên trả lời trực tiếp cho phiên executor ngày 02/12/2026: "không có công cụ AI khác". Phiên executor cũng không thấy dấu vết nào trong repo.
 
 ## 2. Ai làm gì theo từng bước
 
@@ -72,7 +72,7 @@ Ký hiệu: **E** = phiên executor; **R** = phiên rà soát; **T2** = phiên p
 | 14 | Chuỗi lệnh sửa báo cáo dừng giữa chừng nhưng lệnh commit phía sau vẫn chạy và push, tạo một commit thiếu phần báo cáo | E | Commit `e0de8a8` rồi `4fc3011`; từ đó chạy riêng từng bước và kiểm trước khi commit |
 | 15 | Chọn thêm phương án ngưỡng Q2 và thêm nhóm thử A4 sau khi đã nhìn kết quả | E tự ghi | `report/21` mục 4.3, 4.4 |
 | 16 | Chỉ số "trung vị của p95 theo 10 giây" được đề xuất để giảm nhiễu; thử ra thì lệch nhiều hơn | E, khi thử | `report/21` mục 4.1 (loại) |
-| 17 | Commit 7 ảnh chụp của SV vào repo public mà SV chưa yêu cầu; hai ảnh có thanh bookmark trình duyệt | E tự báo | Đã báo cho SV; ảnh vẫn trong repo và trong issue #119. **Chưa có quyết định của SV** giữ hay gỡ (ô này trong lần điền ngày 02/12 còn để nguyên mẫu "[giữ / gỡ]") |
+| 17 | Commit 7 ảnh chụp của SV vào repo public mà SV chưa yêu cầu; hai ảnh có thanh bookmark trình duyệt | E tự báo | Đã báo cho SV. **SV quyết định giữ 7 ảnh** (trả lời trực tiếp cho phiên executor ngày 02/12/2026); ảnh vẫn trong repo và trong các issue #116–#119 |
 | 18 | Ba lần ghi nhầm tác giả (mục 5) | SV | Mục 5 |
 
 Một lệnh bị sinh viên từ chối: E định đọc trạng thái lời gọi hệ thống của tiến trình `node` qua `/proc` để chẩn đoán; SV không cho phép, E bỏ hướng đó.
