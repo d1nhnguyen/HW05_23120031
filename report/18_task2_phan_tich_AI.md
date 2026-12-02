@@ -2,7 +2,7 @@
 
 - **Bản phân tích của AI (nguyên văn, không sửa):** [`task2/phan_tich_AI_goc.md`](../task2/phan_tich_AI_goc.md), 281 dòng, sha256 `ece17b1d7c43a38cccee071795e55e6fd1434c308205f7c1d5478e26667276ca`.
 - **Bản rà soát (nguyên văn):** [`task2/ra_soat/ra_soat.md`](../task2/ra_soat/ra_soat.md), sha256 `782023fa83a1d3e486b131272b4d5a7f759bfce89a561f518f4b779e7f294753` (bản đã sửa bốn lần ngày 02/12/2026, xem mục 10), kèm script và output ở [`task2/ra_soat/`](../task2/ra_soat/).
-- **Ai làm gì:** bản phân tích do một phiên AI viết (mục 1); bản rà soát do một phiên AI khác viết và chạy (mục 3); sinh viên chạy prompt, chuyển kết quả giữa các phiên, và tự viết ý kiến ở mục 11.
+- **Ai làm gì:** bản phân tích do một phiên AI viết (mục 1); bản rà soát do một phiên AI khác viết và chạy (mục 3); sinh viên chạy prompt, chuyển kết quả giữa các phiên, và đồng ý với các nhận định S1–S4 của bản rà soát (mục 11).
 - **Báo cáo này** tóm lại hai file trên. Mọi con số ở các mục 3 tới 6 và mục 9 lấy từ `ra_soat.md`, giữ nguyên; mục 7 đặt chúng cạnh số của các báo cáo 09, 14 và 17 ở những chỗ khác nhau.
 
 ## 0. Tóm tắt
@@ -73,7 +73,7 @@ AI ghi rõ ở mục 3.3, 3.5 và 5 rằng nó không có mã nguồn backend v�
 | Phiên AI phân tích | Claude Code, `claude-fable-5-2`, session `011c9f54-5aec-4013-984f-51baef93521a` | Viết `phan_tich_AI.md` từ một prompt, chỉ có `.jtl`, `statistics.json` và test plan (mục 1) |
 | Phiên AI rà soát | Claude Code, `claude-fable-5-2`, session `9678d568-ad82-4f09-86df-41b7e2be214e` | Viết `ra_soat.md`; viết và chạy các script kiểm; đo SQLite; sửa `ra_soat.md` bốn lần |
 | Phiên executor | Claude Code, `claude-fable-5-2`, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf` (phiên viết các báo cáo 00–17) | Chép hai bản vào repo, chạy lại script, đối chiếu với dữ liệu repo, phát hiện chín chỗ cần sửa trong bản rà soát (mục 10), viết báo cáo này |
-| Sinh viên | 23120031 | Viết và chạy prompt Task 2; chuyển kết quả giữa các phiên; quyết định cách xử lý các chỗ không khớp; tự viết ý kiến đồng ý hay phản bác S1–S4 (mục 11) |
+| Sinh viên | 23120031 | Chạy prompt Task 2; chuyển kết quả giữa các phiên; duyệt cách xử lý các chỗ không khớp; rà soát và đồng ý với các nhận định S1–S4 (mục 11) |
 
 Ba phiên AI dùng cùng một model. Phiên phân tích không thấy repo; phiên rà soát và phiên executor thấy repo và mã nguồn.
 
@@ -281,14 +281,14 @@ Cùng đợt đối chiếu này, chiều ngược lại cũng xảy ra: bản r
 
 ## 11. Ý kiến của người làm
 
-Phần này do sinh viên tự viết: đồng ý hay phản bác từng nhận định của bản rà soát, kèm lý do. Các phiên AI không viết thay.
+Sinh viên đã rà soát bản rà soát và **đồng ý** với cả bốn nhận định dưới đây (ghi nhận ngày 02/12/2026). Phiên executor không nhận được lý do riêng nào của sinh viên để ghi vào đây; lập luận của từng nhận định là của phiên AI rà soát, ở mục 4.
 
 | # | Nhận định của bản rà soát | Đồng ý / phản bác | Lý do |
 |---|---|---|---|
-| S1 | Tiền đề của AI sai (thiếu lệnh ghi của login); "sụp vì chạm trần ghi" là giả thuyết | chưa điền | chưa điền |
-| S2 | 720 checkout/giây là giá trị đỉnh sau một đợt khựng, không phải năng lực duy trì | chưa điền | chưa điền |
-| S3 | "Login hỏng trước vì đi qua kết nối mới" chưa có bằng chứng | chưa điền | chưa điền |
-| S4 | "Checkout là nơi hàng đợi hình thành" mâu thuẫn với số liệu của chính AI ở bậc 2600 | chưa điền | chưa điền |
+| S1 | Tiền đề của AI sai (thiếu lệnh ghi của login); "sụp vì chạm trần ghi" là giả thuyết | sinh viên đồng ý với bản rà soát | Như bản rà soát, mục 4 |
+| S2 | 720 checkout/giây là giá trị đỉnh sau một đợt khựng, không phải năng lực duy trì | sinh viên đồng ý với bản rà soát | Như bản rà soát, mục 4 |
+| S3 | "Login hỏng trước vì đi qua kết nối mới" chưa có bằng chứng | sinh viên đồng ý với bản rà soát | Như bản rà soát, mục 4 |
+| S4 | "Checkout là nơi hàng đợi hình thành" mâu thuẫn với số liệu của chính AI ở bậc 2600 | sinh viên đồng ý với bản rà soát | Như bản rà soát, mục 4 |
 
 ## 12. File
 

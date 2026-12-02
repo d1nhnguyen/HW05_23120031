@@ -8,7 +8,7 @@ Dùng:  python3 task3/so_baseline.py <tiền tố baseline> <tiền tố ứng v
 Mốc t = 0 là mẫu đầu tiên của .jtl; một mẫu thuộc cửa sổ nếu nó bắt đầu trong cửa sổ.
 Percentile: vị trí p*(n+1)/100, nội suy tuyến tính (công thức của JMeter).
 
-Quy tắc (sinh viên chọn ở report/21, mục 9):
+Quy tắc (report/21, mục 9: phiên AI rà soát khuyến nghị, sinh viên đồng ý):
   Q0   một endpoint "đổi" nếu p95 lệch từ 1,5 lần trở lên VÀ chênh từ 10 ms trở lên.
        Ứng viên chậm hơn  -> CẢNH BÁO HỒI QUY (chỉ cảnh báo, không chặn merge).
        Ứng viên nhanh hơn -> THÔNG BÁO CẢI THIỆN (và là lúc cập nhật số tham chiếu của nhánh chính).

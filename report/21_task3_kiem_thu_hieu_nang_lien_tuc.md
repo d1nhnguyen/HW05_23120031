@@ -3,12 +3,12 @@
 - **Đây là đề xuất.** Không có gì được triển khai, không có workflow nào từng chạy, và không có file nào được thêm vào repo `d1nhnguyen/eshop-sut`.
 - **Mọi ngưỡng đều rút từ dữ liệu của repo này** bằng [`task3/do_lech_va_thu_quy_tac.py`](../task3/do_lech_va_thu_quy_tac.py); output ở [`task3/do_lech_va_thu_quy_tac.out.txt`](../task3/do_lech_va_thu_quy_tac.out.txt). Chỗ nào là phán đoán thì ghi là phán đoán.
 - **Cỡ mẫu rất nhỏ:** chỉ có ba lượt chạy trên cùng một code (backend gốc) ở 1000 VU, và một cặp lượt khác code. Các ngưỡng dưới đây là điểm xuất phát, phải được đo lại khi có thêm lượt chạy.
-- **Ai viết:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) soạn. Yêu cầu của bản đầu và của lần bổ sung ngày 02/12/2026 (tách hai chiều hồi quy và cải thiện, viết `so_baseline.py`) do phiên AI rà soát soạn, sinh viên rà soát và duyệt. **Chín lựa chọn ở mục 9 do sinh viên viết.**
-- **Bản này đã cập nhật theo lựa chọn của sinh viên:** các mục 0, 2, 3, 5 và 7 mô tả mô hình sau khi chọn. Mục 4 (dữ liệu và cách rút ngưỡng) giữ như bản đầu.
+- **Ai viết:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) soạn. Yêu cầu của bản đầu và của lần bổ sung ngày 02/12/2026 (tách hai chiều hồi quy và cải thiện, viết `so_baseline.py`) do phiên AI rà soát soạn, sinh viên rà soát và duyệt. **Chín lựa chọn ở mục 9 là khuyến nghị của phiên AI rà soát (Claude Code, session `9678d568-ad82-4f09-86df-41b7e2be214e`), sinh viên đồng ý;** không phải sinh viên viết. (Bản trước của báo cáo này ghi nhầm là "sinh viên viết"; sửa ngày 02/12/2026.)
+- **Bản này đã cập nhật theo các khuyến nghị đó:** các mục 0, 2, 3, 5 và 7 mô tả mô hình sau khi chọn. Mục 4 (dữ liệu và cách rút ngưỡng) giữ như bản đầu.
 
 ## 0. Tóm tắt mô hình
 
-Mô hình dưới đây là bản sau khi sinh viên chọn ở mục 9.
+Mô hình dưới đây là bản sau khi áp các khuyến nghị ở mục 9 (phiên AI rà soát khuyến nghị, sinh viên đồng ý).
 
 | Câu hỏi của đề | Đề xuất |
 |---|---|
@@ -27,7 +27,7 @@ Mô hình dưới đây là bản sau khi sinh viên chọn ở mục 9.
 |---|---|---|
 | `pull_request` vào nhánh chính | Tầng 1, trước khi merge | Kết quả hiện trên PR dưới dạng cảnh báo hoặc thông báo; không chặn merge |
 | `push` vào nhánh chính | Tầng 1; cập nhật số tham chiếu của nhánh chính; nếu commit đổi `database.js` thì chạy luôn tầng 2 | Bắt cả commit đẩy thẳng không qua PR |
-| `schedule`, hằng đêm | Tầng 2 trên commit mới nhất của nhánh chính | Sinh viên chọn chạy mỗi đêm |
+| `schedule`, hằng đêm | Tầng 2 trên commit mới nhất của nhánh chính | Chạy mỗi đêm (mục 9, câu 5) |
 | `workflow_dispatch`, hoặc nhãn `perf-full` trên PR | Tầng 2 theo yêu cầu | Cho thay đổi lớn về đường ghi DB, như bản vá WAL |
 
 Hiện trạng: repo `d1nhnguyen/eshop-sut` chỉ có hai commit (`2f9bf2b` và `85af3ba`, cùng ngày 15/05/2026), nên chưa có lịch sử commit nào để thử mô hình trên đó. "Commit khác code" duy nhất có dữ liệu là bản vá WAL ở [báo cáo 19](19_thi_nghiem_wal_ke_hoach.md).
@@ -41,7 +41,7 @@ File minh họa [`task3/perf.yml.example`](../task3/perf.yml.example) viết cá
 | File thay đổi | Chạy? | Lý do |
 |---|---|---|
 | `backend/server.js` | Tầng 1 | Chứa mọi route của workflow. Lệnh `UPDATE` ẩn trong login, thứ quyết định một nửa số lệnh ghi, nằm ở đây ([báo cáo 18](18_task2_phan_tich_AI.md), S1) |
-| `backend/database.js` | Tầng 1, và **chạy ngay tầng 2** (lựa chọn của sinh viên) | Một thay đổi 12 dòng ở file này (bật WAL) đổi p95 login ở 2600 VU từ 3687 xuống 5 ms ([báo cáo 20](20_thi_nghiem_wal_ket_qua.md)) |
+| `backend/database.js` | Tầng 1, và **chạy ngay tầng 2** (mục 9, câu 5) | Một thay đổi 12 dòng ở file này (bật WAL) đổi p95 login ở 2600 VU từ 3687 xuống 5 ms ([báo cáo 20](20_thi_nghiem_wal_ket_qua.md)) |
 | `backend/package.json`, `package-lock.json` | Tầng 1 | Đổi phiên bản `sqlite3` hay `express` có thể đổi hành vi dưới tải; chưa có dữ liệu nào trong repo về trường hợp này (phán đoán) |
 | `README.md`, `api_specification.md`, `PROJECT_GUIDE.md`, `setup_guide.md` | Không | Không ảnh hưởng tới backend đang chạy |
 | `frontend-web/`, `frontend-admin/`, `frontend-mobile/` | Không | Test hiệu năng của bài này gọi thẳng API, không qua frontend |
@@ -82,14 +82,14 @@ Thời lượng lấy từ trường `wall_s` của `meta.json` (từ lúc JMete
 |---|---|---|
 | **Số đo** | p95 của `elapsed`, riêng từng endpoint (login, search, chi tiết, cart, checkout), tính từ `.jtl` thô | HTML report của JMeter chỉ tính percentile trên 20 000 mẫu cuối của mỗi sampler ([báo cáo 09](09_ket_qua_stress.md), mục 3.5) |
 | **Cửa sổ** | Giây 32 tới 118 của mỗi lượt, mốc là mẫu đầu tiên của `.jtl`; mẫu thuộc cửa sổ nếu **bắt đầu** trong đó | Bỏ ramp-up 30 giây và 2 giây cuối; cùng cửa sổ với bậc 1 của Stress nên so được với dữ liệu đã có |
-| **Baseline** | **Lượt A của chính cặp A/B đó:** commit baseline chạy ngay trước commit ứng viên, cùng máy, cùng phiên (lựa chọn 2 của sinh viên) | Hai lượt cùng code chạy khác ngày lệch nhau 1,12–1,33 lần (mục 4.1); cặp cùng phiên là cách duy nhất đã cho kết quả rõ trong bài ([báo cáo 20](20_thi_nghiem_wal_ket_qua.md)) |
-| **Ngưỡng** | **Q0:** một endpoint "lệch" nếu p95 khác nhau từ 1,5 lần trở lên **và** từ 10 ms trở lên (lựa chọn 1) | Mục 4 |
+| **Baseline** | **Lượt A của chính cặp A/B đó:** commit baseline chạy ngay trước commit ứng viên, cùng máy, cùng phiên (mục 9, câu 2) | Hai lượt cùng code chạy khác ngày lệch nhau 1,12–1,33 lần (mục 4.1); cặp cùng phiên là cách duy nhất đã cho kết quả rõ trong bài ([báo cáo 20](20_thi_nghiem_wal_ket_qua.md)) |
+| **Ngưỡng** | **Q0:** một endpoint "lệch" nếu p95 khác nhau từ 1,5 lần trở lên **và** từ 10 ms trở lên (mục 9, câu 1) | Mục 4 |
 | **Hai chiều, hai kết quả** | B **chậm đi** ở ít nhất một endpoint: **cảnh báo hồi quy**. B **nhanh lên** (và không endpoint nào chậm đi): **thông báo cải thiện**. Không endpoint nào lệch: đạt | Quy tắc ở mục 4 vốn được thử theo cả hai chiều của mỗi cặp; bản đầu của báo cáo chưa tách hai chiều thành hai kết quả |
 | **Khi cải thiện** | Thông báo trên PR. Sau khi merge, **cập nhật số tham chiếu của nhánh chính** (bảng p95 dùng cho xu hướng và cho tầng 2) | Nếu không cập nhật, mọi commit sau một cải thiện lớn sẽ trông như "không đổi" so với cha của nó trong khi số tham chiếu cũ đã lỗi thời; và một hồi quy làm mất đúng phần cải thiện đó sẽ không được đối chiếu với mức tốt nhất đã đạt |
-| **Khi chậm đi** | **Chỉ cảnh báo trên PR, không chặn merge** (lựa chọn 3) | |
+| **Khi chậm đi** | **Chỉ cảnh báo trên PR, không chặn merge** (mục 9, câu 3) | |
 | **Điều kiện đi trước p95** | Cả hai lượt: 0 lỗi; số đơn trong DB bằng số checkout thành công; throughput từ 99% mức lý tưởng trở lên | Bảy cửa sổ 1000 VU đã đo cho 497,8–499,5 request/giây so với lý tưởng 500, tức thấp nhất 99,56% |
-| **Lượt không hợp lệ** | Không cắm sạc; `epp` khác `balance_performance`; CPU của tiến trình khác trong cửa sổ trên 0,7 lõi; số thread trong cửa sổ khác thiết kế. Chạy lại cặp, không tính là hồi quy | Mục 6. **Ngưỡng 0,7 lõi là phán đoán** (lựa chọn 7: giữ, nhưng ghi rõ là phán đoán) |
-| **Số lượt để kết luận** | Không lệch hoặc cải thiện: một cặp A/B. Hồi quy: cặp đầu, rồi **một cặp A/B thứ hai** vẫn cho thấy chậm đi. **Bỏ qua bước xác nhận khi có endpoint chậm đi từ 10 lần trở lên** (lựa chọn 9) | Con số "một cặp xác nhận" và "10 lần" là lựa chọn của sinh viên; chưa có dữ liệu về tỉ lệ báo sai của cặp A/B |
+| **Lượt không hợp lệ** | Không cắm sạc; `epp` khác `balance_performance`; CPU của tiến trình khác trong cửa sổ trên 0,7 lõi; số thread trong cửa sổ khác thiết kế. Chạy lại cặp, không tính là hồi quy | Mục 6. **Ngưỡng 0,7 lõi là phán đoán** (mục 9, câu 7: giữ, nhưng ghi rõ là phán đoán) |
+| **Số lượt để kết luận** | Không lệch hoặc cải thiện: một cặp A/B. Hồi quy: cặp đầu, rồi **một cặp A/B thứ hai** vẫn cho thấy chậm đi. **Bỏ qua bước xác nhận khi có endpoint chậm đi từ 10 lần trở lên** (mục 9, câu 9) | Con số "một cặp xác nhận" và "10 lần" là khuyến nghị của phiên AI rà soát, sinh viên đồng ý; chưa có dữ liệu về tỉ lệ báo sai của cặp A/B |
 
 Tỉ lệ lỗi **không** được dùng làm tiêu chí duy nhất: ở bậc 3000 VU của lượt Stress chính thức, tỉ lệ lỗi cả lượt là 0,005% trong khi trung vị login là 1347 ms ([báo cáo 18](18_task2_phan_tich_AI.md), mục 3). Nó là điều kiện cần, đứng trước p95.
 
@@ -111,7 +111,7 @@ Giới hạn của phần chạy thử:
 - **Chỉ thử 1 và thử 2 là cặp cùng phiên thật**, và chúng là cùng một cặp lượt đọc theo hai chiều.
 - **Bước "cặp A/B thứ hai" chưa thử được:** repo chỉ có một cặp đối chứng và WAL.
 - **Bốn lượt này là lượt Stress và Soak,** không phải lượt ngắn 120 giây; cửa sổ `[32, 118)` trùng với bậc 1 của Stress nên phép so vẫn đúng hình dạng tải.
-- **Nhánh "bỏ qua xác nhận từ 10 lần" áp cho cả chiều cải thiện** trong script (mã thoát 11). Sinh viên chỉ nêu nó cho chiều hồi quy; với chiều cải thiện thì vốn không có bước xác nhận, nên mã 11 chỉ để ghi nhận mức độ.
+- **Nhánh "bỏ qua xác nhận từ 10 lần" áp cho cả chiều cải thiện** trong script (mã thoát 11). Khuyến nghị ở mục 9 chỉ nêu nó cho chiều hồi quy; với chiều cải thiện thì vốn không có bước xác nhận, nên mã 11 chỉ để ghi nhận mức độ.
 
 ## 4. Ngưỡng, rút từ dữ liệu của repo
 
@@ -238,11 +238,11 @@ Nhận xét của tôi, là phán đoán:
 - **Q2 được chọn sau khi nhìn kết quả**, nên việc nó "đúng hết" trên chính dữ liệu đó không phải là bằng chứng độc lập.
 - **So với dải baseline thay vì một lượt đơn** giúp cả hai phương án: nếu lấy p95 lớn nhất của các lượt baseline làm mốc, thì trong ba lượt cùng code, lượt bị để ra ngoài cao hơn mốc của hai lượt còn lại nhiều nhất 1,14 lần (chi tiết: 24 so với 21 ms). Con số này tính tay từ bảng 4.1, trên đúng ba lượt.
 
-Phiên executor không chọn giữa Q0 và Q2. **Sinh viên đã chọn Q0** (mục 9, câu 1); điểm yếu "cách báo sai 1 ms" của Q0 vì vậy vẫn còn, và được giảm bớt bởi việc luôn so trong một cặp A/B cùng phiên thay vì giữa hai ngày.
+Phiên executor không chọn giữa Q0 và Q2. **Q0 là phương án được chọn** (mục 9, câu 1: phiên AI rà soát khuyến nghị, sinh viên đồng ý); điểm yếu "cách báo sai 1 ms" của Q0 vì vậy vẫn còn, và được giảm bớt bởi việc luôn so trong một cặp A/B cùng phiên thay vì giữa hai ngày.
 
 ## 5. Flow chart
 
-Bản này đã tách hai chiều (chậm đi và nhanh lên) thành hai nhánh, và theo các lựa chọn của sinh viên: tầng 1 là cặp A/B cùng phiên, chỉ cảnh báo chứ không chặn, bỏ qua xác nhận khi chậm đi từ 10 lần.
+Bản này đã tách hai chiều (chậm đi và nhanh lên) thành hai nhánh, và theo các khuyến nghị ở mục 9: tầng 1 là cặp A/B cùng phiên, chỉ cảnh báo chứ không chặn, bỏ qua xác nhận khi chậm đi từ 10 lần.
 
 ```mermaid
 flowchart TD
@@ -283,7 +283,7 @@ Mỗi dòng là một việc đã thật sự làm sai lệch kết quả hoặc
 | Trường hợp | Đã xảy ra thế nào | Mô hình xử lý |
 |---|---|---|
 | **Chạy bằng pin** | Hai lượt ngày 01/12 chạy khi máy không cắm sạc. Cùng 1500 VU: p95 login 2693 ms khi dùng pin, 21 ms khi cắm sạc ([báo cáo 13](13_ket_qua_soak_pin.md), [báo cáo 15](15_ket_qua_soak.md) mục 6). Cùng 2600 VU: 789 lỗi so với 0 ([báo cáo 12](12_ket_qua_spike_vuot_nguong.md), [báo cáo 14](14_ket_qua_spike_vuot_nguong_cam_sac.md)) | **Chặn trước khi chạy:** `run_scenario.sh` đã dừng nếu `ac_online` khác 1. `meta.json` ghi `ac_online` và `epp` lúc bắt đầu và lúc kết thúc; lượt có giá trị khác `1` / `balance_performance` bị đánh dấu không hợp lệ. Với máy đo để bàn thì mục này tự hết |
-| **Phần mềm quay màn hình và tiến trình khác** | Lượt đối chứng 02/12 có quay màn hình: cùng code với lượt Stress 01/12 nhưng p95 login ở 2200 VU là 115,7 ms thay vì 42,7 ms, và sụp ở giây 517 thay vì 594 ([báo cáo 20](20_thi_nghiem_wal_ket_qua.md) mục 5). Hai lượt chạy bằng pin có 0,83–1,01 lõi bị tiến trình khác chiếm | **Đo rồi loại:** tính CPU của tiến trình khác từ `monitor.csv` trong cửa sổ đo. Bảy cửa sổ 1000 VU hợp lệ cho 0,11–0,54 lõi; hai lượt hỏng vì pin cho 0,83–1,01. Ngưỡng không hợp lệ: trên 0,7 lõi. **Đây là phán đoán**, nằm giữa hai nhóm; sinh viên chọn giữ nó với ghi chú đó (mục 9, câu 7). **Giới hạn:** ở 1000 VU, lượt có quay màn hình (0,45 lõi) vẫn nằm trong độ lệch thường; chính vì thế phép so của tầng 1 đặt ở 1000 VU chứ không ở 2200 VU |
+| **Phần mềm quay màn hình và tiến trình khác** | Lượt đối chứng 02/12 có quay màn hình: cùng code với lượt Stress 01/12 nhưng p95 login ở 2200 VU là 115,7 ms thay vì 42,7 ms, và sụp ở giây 517 thay vì 594 ([báo cáo 20](20_thi_nghiem_wal_ket_qua.md) mục 5). Hai lượt chạy bằng pin có 0,83–1,01 lõi bị tiến trình khác chiếm | **Đo rồi loại:** tính CPU của tiến trình khác từ `monitor.csv` trong cửa sổ đo. Bảy cửa sổ 1000 VU hợp lệ cho 0,11–0,54 lõi; hai lượt hỏng vì pin cho 0,83–1,01. Ngưỡng không hợp lệ: trên 0,7 lõi. **Đây là phán đoán**, nằm giữa hai nhóm; nó được giữ với ghi chú đó (mục 9, câu 7). **Giới hạn:** ở 1000 VU, lượt có quay màn hình (0,45 lõi) vẫn nằm trong độ lệch thường; chính vì thế phép so của tầng 1 đặt ở 1000 VU chứ không ở 2200 VU |
 | **Hạ xung vì nhiệt** | CPU lên 95–96 °C và bị hạ xung hàng trăm lần ở các bậc cao (ví dụ 496 lần trong 60 giây đỉnh của Spike 2600 VU, báo cáo 14 mục 6; 649 lần ở hai bậc cuối của lượt đối chứng, báo cáo 20 mục 3.3) | **Ghi, và nghỉ giữa các lượt:** nhiệt độ lúc bắt đầu và số lần hạ xung được ghi cho mỗi lượt; các lượt trong một phiên cách nhau 10 phút. **Chưa có ngưỡng loại:** ở 1000 VU số lần hạ xung của bảy cửa sổ là 0–120 và không đi cùng p95 cao hơn (đoạn c của Load: 0 lần hạ xung, p95 cao nhất). Dữ liệu không đủ để đặt ngưỡng |
 | **Đợt nhiễu chu kỳ** | Ở bài Load, 11 trong 29 khoảng 10 giây có p95 lên 20–36 ms, 18 khoảng còn lại 8–11 ms ([báo cáo 18](18_task2_phan_tich_AI.md) mục 3). p95 của một cửa sổ ngắn vì vậy phụ thuộc việc nó trúng bao nhiêu đợt nhiễu: đoạn c của lượt Load cho login 29 ms, đoạn b cho 22 ms | **Cửa sổ đủ dài và ngưỡng rộng hơn độ lệch đã đo:** cửa sổ 86 giây chứa ít nhất một chu kỳ nhiễu (khoảng 50 giây); ngưỡng đặt trên mức lệch 1,5 lần đã thấy giữa các cửa sổ cùng code. Chỉ số "trung vị của p95 theo 10 giây" đã được thử và loại vì lệch nhiều hơn (mục 4.1) |
 | **Percentile của HTML report** | `statistics.json` ghi trung vị login của Stress là 1343 ms, trong khi trung vị thật của cả lượt là 6 ms: report chỉ tính trên 20 000 mẫu cuối của mỗi sampler ([báo cáo 09](09_ket_qua_stress.md) mục 3.5, báo cáo 18 mục 3) | **Không dùng số của HTML report để quyết định.** p95 luôn tính lại từ `.jtl` thô theo cửa sổ khai báo. HTML report chỉ để người xem biểu đồ |
@@ -294,7 +294,7 @@ Mỗi dòng là một việc đã thật sự làm sai lệch kết quả hoặc
 Mô hình **không** xử lý được hai việc:
 
 - **Hồi quy chỉ lộ ra ở tải cao.** Bản vá WAL làm p95 login ở 1000 VU đổi từ 25 xuống 5 ms, nên phép so ở 1000 VU thấy được. Nhưng một thay đổi chỉ hạ điểm gãy từ 2600 xuống 2200 VU mà không đổi gì ở 1000 VU sẽ qua tầng 1 và chỉ có thể lộ ra ở tầng 2, nơi kết quả nhiễu tới mức không dùng để cảnh báo được. Chưa có dữ liệu nào trong repo về một thay đổi như vậy.
-- **Baseline trôi dần.** Nếu mỗi commit làm chậm 10%, không commit nào vượt ngưỡng nhưng sau mười commit hệ thống chậm gấp hơn hai lần. Với lựa chọn "luôn chạy cặp A/B" (mỗi commit chỉ so với cha của nó), điểm mù này **còn nguyên**. Thứ bù lại là bảng p95 tóm tắt được giữ lâu dài (lựa chọn 8) và số tham chiếu của nhánh chính: so chúng theo thời gian mới thấy được trôi dần. Mô hình chưa quy định ai xem và khi nào.
+- **Baseline trôi dần.** Nếu mỗi commit làm chậm 10%, không commit nào vượt ngưỡng nhưng sau mười commit hệ thống chậm gấp hơn hai lần. Với phương án "luôn chạy cặp A/B" (mỗi commit chỉ so với cha của nó), điểm mù này **còn nguyên**. Thứ bù lại là bảng p95 tóm tắt được giữ lâu dài (mục 9, câu 8) và số tham chiếu của nhánh chính: so chúng theo thời gian mới thấy được trôi dần. Mô hình chưa quy định ai xem và khi nào.
 
 ## 7. Đánh đổi
 
@@ -308,13 +308,13 @@ Mô hình **không** xử lý được hai việc:
 | Bảng p95 tóm tắt, giữ lâu dài | Vài trăm byte mỗi lượt | Như cột trước | Như cột trước | Như cột trước |
 | HTML report | Không cần | Không cần | Khoảng 3,5 MB mỗi kịch bản | 3,5 MB |
 
-**Lựa chọn "luôn chạy cặp A/B" làm chi phí tầng 1 tăng gấp đôi** so với phương án so với một baseline lưu sẵn, đổi lại mọi phép so đều cùng máy, cùng phiên. Với lựa chọn giữ `.jtl` nén 30 ngày: nếu mỗi ngày có 5 commit backend (con số giả định, repo SUT hiện chưa có lịch sử commit nào để ước lượng), tầng 1 chiếm khoảng 5 × 1,2 × 30 = 180 MB và tầng 2 khoảng 10 × 30 = 300 MB.
+**Phương án "luôn chạy cặp A/B" làm chi phí tầng 1 tăng gấp đôi** so với phương án so với một baseline lưu sẵn, đổi lại mọi phép so đều cùng máy, cùng phiên. Với phương án giữ `.jtl` nén 30 ngày: nếu mỗi ngày có 5 commit backend (con số giả định, repo SUT hiện chưa có lịch sử commit nào để ước lượng), tầng 1 chiếm khoảng 5 × 1,2 × 30 = 180 MB và tầng 2 khoảng 10 × 30 = 300 MB.
 
 Tỉ lệ nén dùng để ước lượng là của ba file đã nén trong bài: 7,6% (Soak 1500 VU), 7,9% (Soak 2000 VU) và 8,6% (Load, nén thử khi viết báo cáo này).
 
 - **Giới hạn 100 MB mỗi file của GitHub** đã chạm hai lần trong bài (hai lượt Soak). `.jtl` thô không nên vào git; lưu bản nén làm artifact có thời hạn, và chỉ giữ lâu dài bảng p95 của từng lượt.
-- **Máy chạy là chi phí lớn nhất, và là nguồn báo động giả lớn nhất.** Toàn bộ dữ liệu của bài đến từ một laptop chạy cả JMeter lẫn backend, nơi nguồn điện, nhiệt và phần mềm khác đều đã làm lệch kết quả. Runner dùng chung của GitHub không được thử trong bài; tôi phán đoán nó còn nhiễu hơn vì là máy ảo dùng chung. Sinh viên chọn **một máy riêng, cố định** (self-hosted runner), luôn cắm điện, không chạy gì khác, mỗi lần một lượt.
-- **Một máy đo riêng, mỗi lần một lượt** (lựa chọn 4) nghĩa là các PR phải xếp hàng. Mỗi PR chiếm máy ít nhất 5 phút cho một cặp, và gấp đôi nếu cần cặp xác nhận; tầng 2 chạy khi `database.js` đổi chiếm thêm 44 phút.
+- **Máy chạy là chi phí lớn nhất, và là nguồn báo động giả lớn nhất.** Toàn bộ dữ liệu của bài đến từ một laptop chạy cả JMeter lẫn backend, nơi nguồn điện, nhiệt và phần mềm khác đều đã làm lệch kết quả. Runner dùng chung của GitHub không được thử trong bài; tôi phán đoán nó còn nhiễu hơn vì là máy ảo dùng chung. Phương án được chọn là **một máy riêng, cố định** (self-hosted runner), luôn cắm điện, không chạy gì khác, mỗi lần một lượt.
+- **Một máy đo riêng, mỗi lần một lượt** (mục 9, câu 4) nghĩa là các PR phải xếp hàng. Mỗi PR chiếm máy ít nhất 5 phút cho một cặp, và gấp đôi nếu cần cặp xác nhận; tầng 2 chạy khi `database.js` đổi chiếm thêm 44 phút.
 
 ### 7.2 Báo động giả so với bỏ sót
 
@@ -330,7 +330,7 @@ Tỉ lệ nén dùng để ước lượng là của ba file đã nén trong bà
 | Cảnh báo cả ở 2200 VU trở lên (không chọn) | Thấy được thay đổi về điểm gãy | Trên dữ liệu hiện có: 6 trên 10 cặp cùng code bị báo sai |
 | Chạy tầng 2 mỗi commit thay vì mỗi đêm | Biết ngay commit nào đổi điểm gãy | 44 phút mỗi commit, 122 MB mỗi lượt |
 
-Một hệ thống báo sai thường xuyên sẽ bị bỏ qua, và khi đó nó không còn bắt được hồi quy thật. Đây là phán đoán của phiên executor, không rút từ dữ liệu của bài. Với lựa chọn "chỉ cảnh báo", rủi ro này nặng hơn: cảnh báo sai không làm kẹt ai nên dễ được chấp nhận, nhưng cũng dễ bị quen mắt.
+Một hệ thống báo sai thường xuyên sẽ bị bỏ qua, và khi đó nó không còn bắt được hồi quy thật. Đây là phán đoán của phiên executor, không rút từ dữ liệu của bài. Với phương án "chỉ cảnh báo", rủi ro này nặng hơn: cảnh báo sai không làm kẹt ai nên dễ được chấp nhận, nhưng cũng dễ bị quen mắt.
 
 ## 8. Giới hạn của đề xuất này
 
@@ -347,9 +347,11 @@ Một hệ thống báo sai thường xuyên sẽ bị bỏ qua, và khi đó n�
 
 ## 9. Lựa chọn của người làm
 
-**Cột "Lựa chọn của sinh viên" do sinh viên viết,** chép nguyên văn từ câu trả lời ngày 02/12/2026. Câu hỏi và cột phương án do phiên executor soạn. Cột cuối ghi mô hình đã đổi ở đâu theo lựa chọn đó.
+**Cột "Khuyến nghị của phiên AI rà soát (sinh viên đồng ý)" do phiên AI rà soát soạn** (Claude Code, session `9678d568-ad82-4f09-86df-41b7e2be214e`); sinh viên rà soát, đồng ý và chuyển sang ngày 02/12/2026. Nội dung được chép nguyên văn. Câu hỏi và cột phương án do phiên executor soạn. Cột cuối ghi mô hình đã đổi ở đâu.
 
-| # | Câu hỏi | Các phương án và điều đã biết | Lựa chọn của sinh viên (nguyên văn) | Mô hình cập nhật ở |
+Bản trước của mục này ghi cột đó là "Lựa chọn của sinh viên (nguyên văn)" và "do sinh viên viết". Điều đó sai: phiên executor đã suy ra tác giả từ việc sinh viên là người dán nội dung sang. Sửa ngày 02/12/2026.
+
+| # | Câu hỏi | Các phương án và điều đã biết | Khuyến nghị của phiên AI rà soát (sinh viên đồng ý) | Mô hình cập nhật ở |
 |---|---|---|---|---|
 | 1 | Ngưỡng báo hồi quy ở tầng 1 | **Q0** (1,5 lần và 10 ms): ghi trước khi thử, nhạy hơn, cách báo sai 1 ms. **Q2** (2,0 lần và 5 ms): chắc hơn, mù với hồi quy dưới 2 lần, chọn sau khi nhìn dữ liệu. Hoặc một ngưỡng khác (mục 4.3, 4.4) | Q0 (1,5 lần và 10 ms) | Mục 0, 3; `so_baseline.py` |
 | 2 | Baseline là gì | (a) Một lượt cố định của commit phát hành gần nhất. (b) Dải của K lượt hợp lệ gần nhất trên nhánh chính. (c) Luôn chạy cặp A/B cùng phiên cho mọi commit, gấp đôi chi phí | Luôn chạy cặp A/B cùng phiên | Mục 0, 2.2, 3, 5, 7 |
@@ -361,10 +363,10 @@ Một hệ thống báo sai thường xuyên sẽ bị bỏ qua, và khi đó n�
 | 8 | Giữ `.jtl` bao lâu | Bản nén khoảng 0,6 MB mỗi lượt tầng 1, khoảng 10 MB mỗi đêm tầng 2. Giữ 30 ngày, 90 ngày, hay chỉ giữ bảng p95 | Giữ số liệu tóm tắt lâu dài, `.jtl` nén trong 30 ngày | Mục 5, 7.1 |
 | 9 | Số lượt cần để kết luận hồi quy | Lượt nghi ngờ cộng một cặp A/B; hai cặp A/B; hoặc không cần xác nhận khi vượt ngưỡng rất xa | Một cặp A/B xác nhận; bỏ qua xác nhận khi vượt từ 10 lần trở lên | Mục 0, 2.2, 3, 5; `so_baseline.py` |
 
-Hai chỗ phiên executor phải diễn giải khi đưa các lựa chọn vào mô hình; sinh viên cần xác nhận hoặc sửa:
+Hai chỗ phiên executor phải diễn giải khi đưa các khuyến nghị vào mô hình; cần được xác nhận hoặc sửa:
 
-- **Lựa chọn 2 và 9 ghép lại:** vì tầng 1 đã luôn là một cặp A/B, "một cặp A/B xác nhận" được hiểu là **cặp thứ hai**, chạy khi cặp đầu cho thấy chậm đi dưới 10 lần.
-- **Lựa chọn 3** được hiểu là áp cho việc p95 vượt ngưỡng. Lượt **hỏng** (có lỗi, số đơn lệch, throughput thấp) có chặn merge hay không thì chưa được hỏi và chưa được quyết.
+- **Câu 2 và câu 9 ghép lại:** vì tầng 1 đã luôn là một cặp A/B, "một cặp A/B xác nhận" được hiểu là **cặp thứ hai**, chạy khi cặp đầu cho thấy chậm đi dưới 10 lần.
+- **Câu 3** được hiểu là áp cho việc p95 vượt ngưỡng. Lượt **hỏng** (có lỗi, số đơn lệch, throughput thấp) có chặn merge hay không thì chưa được hỏi và chưa được quyết.
 
 ## 10. File
 

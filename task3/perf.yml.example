@@ -1,6 +1,6 @@
 # MINH HỌA cho report/21. CHƯA TỪNG CHẠY. Không nằm trong .github/workflows nên GitHub không kích hoạt nó,
 # và không có file nào được thêm vào repo d1nhnguyen/eshop-sut.
-# Theo các lựa chọn của sinh viên ở report/21, mục 9: máy đo riêng, tầng 1 là cặp A/B cùng phiên,
+# Theo các khuyến nghị ở report/21, mục 9 (phiên AI rà soát khuyến nghị, sinh viên đồng ý): máy đo riêng, tầng 1 là cặp A/B cùng phiên,
 # vượt ngưỡng chỉ cảnh báo (không chặn merge), tầng 2 chạy mỗi đêm và ngay khi database.js đổi.
 # Giả định: một máy riêng đăng ký làm self-hosted runner (nhãn "perf"), đã cài JMeter 5.6.3, Node, Python 3.
 # task3/so_baseline.py ĐÃ được viết và chạy thử trên dữ liệu của repo (task3/so_baseline.out.txt);
