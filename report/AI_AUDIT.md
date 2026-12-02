@@ -44,7 +44,8 @@ Ký hiệu: **E** = phiên executor; **R** = phiên rà soát; **T2** = phiên p
 | Bình luận issue #119 | `bugs/binh_luan/` | **R soạn** phần chính | E thêm hai phần, đăng bằng `gh` (mục 4) | Quyết định đăng, chọn cho thêm hai phần |
 | Task 3 | `report/21`, `task3/` | **R soạn**, SV duyệt | E viết script, thử quy tắc, viết báo cáo, vẽ flow chart | Đồng ý với chín khuyến nghị của R ở mục 9 |
 | Agent Skill | `.claude/skills/eshop-perf-test/`, `report/22` | **R soạn**, SV duyệt | E viết; **chưa chạy thử** | Duyệt |
-| Báo cáo chính, file này, README | `report/BAO_CAO_CHINH.md`, `report/AI_AUDIT.md` | **R soạn**, SV duyệt | E ghép từ các báo cáo từng bước | Viết AI Critique (mục 7); điền link video và điểm tự chấm |
+| Báo cáo chính, file này, README | `report/BAO_CAO_CHINH.md`, `report/AI_AUDIT.md` | **R soạn**, SV duyệt | E ghép từ các báo cáo từng bước | Rà soát và duyệt AI Critique do phiên R soạn (mục 7); điền link video và điểm tự chấm |
+| AI Critique | `ai/AI_Critique.md` | | **R** soạn | Rà soát và duyệt, không sửa chữ |
 
 **Các lượt chạy đủ tải do sinh viên tự bấm:** Load, Stress, Spike chính thức; Spike vượt ngưỡng (hai lần: pin và cắm sạc); Soak 1500 VU (hai lần); Soak 2000 VU; Stress đối chứng và Stress WAL. Tổng cộng 10 lượt. **Phiên executor tự chạy:** 19 lượt dò ngắn ngày 30/11, các lượt thu nhỏ 1/20, baseline, hai lượt thử 75 VU, và các lệnh `curl` tái hiện bug.
 
@@ -124,6 +125,10 @@ Nguyên nhân chung: phiên executor suy ra "sinh viên viết" từ việc sinh
 - Không quay video, không chụp ảnh màn hình lúc chạy, không viết lời thuyết minh.
 - Không chọn workflow, công cụ, hay tham số cuối cùng của các kịch bản; E đề xuất, SV duyệt.
 
-## 7. AI Critique (sinh viên viết, 200–300 từ)
+## 7. AI Critique (phiên AI rà soát soạn, sinh viên duyệt)
 
-`<AI_CRITIQUE>`
+File: [`ai/AI_Critique.md`](../ai/AI_Critique.md).
+
+- **Ai soạn:** phiên AI rà soát (Claude Code, session `9678d568-ad82-4f09-86df-41b7e2be214e`). **Sinh viên rà soát và duyệt, không sửa chữ.** Đây không phải bản do sinh viên tự viết.
+- Văn bản dùng ngôi thứ nhất ("tôi dùng Claude Code", "do tôi chạy") theo giọng của sinh viên; người soạn câu chữ là phiên AI rà soát.
+- Phiên executor chỉ đưa file vào repo, không sửa nội dung; SHA-256 lúc đưa vào: `2488b45a25de4ed971c8570a1bf1337e2d4b07d4f244b582a60c8000665256f3`.

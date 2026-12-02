@@ -24,11 +24,11 @@ Backend chạy tại `http://localhost:3000`.
 | `reports/` | Thư mục HTML report của từng kịch bản |
 | `evidence/screenshots/` | Ảnh chụp JMeter + resource monitor của từng lần chạy |
 | `evidence/hardware/` | Ảnh screenfetch và bảng cấu hình máy |
-| `report/` | Báo cáo từng bước `00`–`22`, báo cáo chính `BAO_CAO_CHINH.md`, AI Audit và AI Critique `AI_AUDIT.md` (bản PDF chưa xuất) |
+| `report/` | Báo cáo từng bước `00`–`22`, báo cáo chính `BAO_CAO_CHINH.md`, AI Audit `AI_AUDIT.md` (bản PDF chưa xuất) |
 | `task2/` | Bản phân tích của AI (nguyên văn), bản rà soát và script kiểm, thí nghiệm WAL |
 | `task3/` | Script đo độ lệch và thử quy tắc, script so cặp A/B, flow chart, workflow minh họa |
 | `.claude/skills/eshop-perf-test/` | Agent Skill (chưa chạy thử) |
-| `ai/` | Chưa có nội dung; AI Audit nằm ở `report/AI_AUDIT.md` |
+| `ai/` | `AI_Critique.md` (phiên AI rà soát soạn, sinh viên duyệt). AI Audit nằm ở `report/AI_AUDIT.md` |
 | `bugs/` | Bug report và ảnh chụp GitHub Issues |
 | `scripts/` | Script bật/reset SUT, reset lockout, chạy JMeter |
 | `git_commit_log.txt` | Git commit log (chưa xuất; xuất trước khi nộp) |
