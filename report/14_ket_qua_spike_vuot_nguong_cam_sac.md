@@ -199,7 +199,9 @@ Thời gian mở kết nối TCP của login trong giai đoạn đỉnh:
 |---|---|---|---|---|---|
 | 11 091 | 2 | 1341 | 943 | 371 | 0 |
 
-**2655 trên 13 748 lần login (19,3%) mất từ 900 ms trở lên chỉ để mở kết nối:** dấu hiệu gói SYN bị bỏ rồi gửi lại sau khoảng 1 giây và 3 giây. Không lần nào chờ tới giới hạn 5 giây, nên không có lỗi hết thời gian chờ kết nối. Ở lượt chạy bằng pin, 46% số lần login rơi vào nhóm này và 789 lần vượt 5 giây.
+**2655 trên 13 748 lần login (19,3%) mất từ 900 ms trở lên chỉ để mở kết nối:** dấu hiệu gói SYN bị bỏ rồi gửi lại. Nhân Linux của máy này gửi lại SYN **mỗi giây một lần** (`net.ipv4.tcp_syn_linear_timeouts = 4`), và bảng trên có đúng ba cụm tương ứng: 1341 lần ở khoảng 1 giây (900–1199 ms), 943 lần ở khoảng 2 giây (nằm trong cột 1200–2899 ms; kiểm lại từ `.jtl`, cả 943 lần đều trong 2000–2249 ms) và 371 lần ở khoảng 3 giây (2900–3299 ms). Không lần nào chờ tới giới hạn 5 giây, nên không có lỗi hết thời gian chờ kết nối. Ở lượt chạy bằng pin, 46% số lần login rơi vào nhóm này và 789 lần vượt 5 giây.
+
+> **Sửa ngày 02/12/2026:** bản trước của đoạn này ghi SYN được gửi lại "sau khoảng 1 giây và 3 giây". Câu đó sai: nó được viết theo kiến thức chung về lịch gửi lại tăng dần của TCP mà không kiểm cấu hình của máy. Sau khi đối chiếu `sysctl net.ipv4.tcp_syn_linear_timeouts` (bằng 4) và cụm 2 giây trong chính bảng trên, đoạn này được sửa như hiện tại. Các con số trong bảng không đổi.
 
 ### 3.4 Lỗi
 
