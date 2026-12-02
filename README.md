@@ -18,17 +18,20 @@ Backend chạy tại `http://localhost:3000`.
 
 | Thư mục | Nội dung |
 |---|---|
-| `test-plans/` | Test plan: `23120031_{Baseline,Load,Stress,Spike}_YYYYMMDD.jmx`, và hai file dùng chung `fragment_workflow.jmx`, `fragment_lockout.jmx` |
+| `test-plans/` | Test plan: `23120031_{Baseline,Probe,Load,Stress,Spike,Soak}_YYYYMMDD.jmx`, và hai file dùng chung `fragment_workflow.jmx`, `fragment_lockout.jmx` |
 | `data/` | File CSV đầu vào (tài khoản, từ khóa tìm kiếm, sản phẩm, thông tin đặt hàng) |
 | `results/` | Log thô `.jtl` của từng lần chạy |
 | `reports/` | Thư mục HTML report của từng kịch bản |
 | `evidence/screenshots/` | Ảnh chụp JMeter + resource monitor của từng lần chạy |
 | `evidence/hardware/` | Ảnh screenfetch và bảng cấu hình máy |
-| `report/` | Báo cáo chính, AI Critique (Markdown + PDF) |
-| `ai/` | AI Audit Report và log tương tác AI |
+| `report/` | Báo cáo từng bước `00`–`22`, báo cáo chính `BAO_CAO_CHINH.md`, AI Audit và AI Critique `AI_AUDIT.md` (bản PDF chưa xuất) |
+| `task2/` | Bản phân tích của AI (nguyên văn), bản rà soát và script kiểm, thí nghiệm WAL |
+| `task3/` | Script đo độ lệch và thử quy tắc, script so cặp A/B, flow chart, workflow minh họa |
+| `.claude/skills/eshop-perf-test/` | Agent Skill (chưa chạy thử) |
+| `ai/` | Chưa có nội dung; AI Audit nằm ở `report/AI_AUDIT.md` |
 | `bugs/` | Bug report và ảnh chụp GitHub Issues |
 | `scripts/` | Script bật/reset SUT, reset lockout, chạy JMeter |
-| `git_commit_log.txt` | Git commit log (xuất trước khi nộp) |
+| `git_commit_log.txt` | Git commit log (chưa xuất; xuất trước khi nộp) |
 
 ## Cách chạy
 
@@ -73,24 +76,24 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 
 ## Test summary
 
-Đang cập nhật theo từng lượt chạy chính thức.
+Báo cáo chính: [report/BAO_CAO_CHINH.md](report/BAO_CAO_CHINH.md). AI Audit: [report/AI_AUDIT.md](report/AI_AUDIT.md).
 
 | Mục | Kết quả |
 |---|---|
-| Kịch bản đã chạy | Load (01/12/2026): 1000 VU, 498,9 request/giây khi giữ tải, 0 lỗi, p95 checkout 28 ms. Stress (01/12/2026): bậc thang 1000 → 3000 VU, ổn tới 2200 VU, gãy ở 2600 VU (p95 login 1033 ms), throughput cao nhất 1269,5 request/giây, 30 lỗi hết thời gian chờ kết nối. Spike (01/12/2026): 200 → 1800 VU trong 10 giây, 894,4 request/giây ở đỉnh, 0 lỗi, p95 login 43 ms, hồi phục trong vòng 5 giây. Lượt bổ sung Spike vượt ngưỡng (01/12/2026, cắm sạc): 200 → 2600 VU trong 10 giây, 1098,2 request/giây ở đỉnh, 0 lỗi, p95 login 3808 ms (quá tải), hết quá tải trong vòng 5 giây sau khi tải rút |
-| Nhóm endpoint đã phủ | – |
+| Kịch bản đã chạy | Load (01/12/2026): 1000 VU, 498,9 request/giây khi giữ tải, 0 lỗi, p95 checkout 28 ms. Stress (01/12/2026): bậc thang 1000 → 3000 VU, ổn tới 2200 VU, gãy ở 2600 VU (p95 login 1033 ms), throughput cao nhất 1269,5 request/giây, 30 lỗi hết thời gian chờ kết nối. Spike (01/12/2026): 200 → 1800 VU trong 10 giây, 894,4 request/giây ở đỉnh, 0 lỗi, p95 login 43 ms, hồi phục trong vòng 5 giây. Lượt bổ sung Spike vượt ngưỡng (01/12/2026, cắm sạc): 200 → 2600 VU trong 10 giây, 1098,2 request/giây ở đỉnh, 0 lỗi, p95 login 3808 ms (quá tải), hết quá tải trong vòng 5 giây sau khi tải rút **Bổ sung:** Spike vượt ngưỡng (01/12, cắm sạc) đã ghi ở trên; Soak 1500 VU và 2000 VU ở dòng "Ngưỡng endurance"; **thí nghiệm WAL** (02/12/2026): cùng plan Stress trên backend gốc và bản bật WAL, backend gốc sụp ở 2600 VU (p95 login 3687 ms), bản WAL không sụp tới 3000 VU (p95 login 5–7 ms, 1498,7 request/giây, 0 lỗi) ([báo cáo 20](report/20_thi_nghiem_wal_ket_qua.md)). **Task 2:** [báo cáo 18](report/18_task2_phan_tich_AI.md). **Task 3:** [báo cáo 21](report/21_task3_kiem_thu_hieu_nang_lien_tuc.md). **Agent Skill** (chưa chạy thử): [báo cáo 22](report/22_agent_skill.md) |
+| Nhóm endpoint đã phủ | Cả ba nhóm của workflow 1, trong mọi kịch bản: Auth-heavy (`POST /api/login`, kèm nhánh đăng nhập sai để phủ khóa tài khoản), Read-heavy (`GET /api/products?search=`, `GET /api/products/:id`), Transactional (`POST /api/cart`, `POST /api/checkout`) |
 | Ngưỡng endurance (RPS ổn định tối đa, trần bộ nhớ) | **Đầu dưới, đã chứng minh:** 2000 VU, 996,4 request/giây, giữ 15 phút, 0 lỗi trên 958 000 mẫu, không phút nào chạm tiêu chí gãy (Soak bổ sung 01/12/2026, cắm sạc, [báo cáo 17](report/17_ket_qua_soak_2000VU.md)); ở mức này p95 login là 45 ms, đã vượt ngưỡng "suy giảm" 25 ms, và có hai đợt login chậm ngắn (max 1029 ms). Trước đó: 1500 VU, 748,6 request/giây, 15 phút, 0 lỗi, p95 mọi bước ≤ 22 ms ([báo cáo 15](report/15_ket_qua_soak.md)). **Đầu trên, đã thấy gãy:** 2600 VU, p95 login ≥ 1 giây ở Stress bậc 5 (1033 ms, [báo cáo 09](report/09_ket_qua_stress.md)) và ở Spike vượt ngưỡng (3808 ms, [báo cáo 14](report/14_ket_qua_spike_vuot_nguong_cam_sac.md)). Khoảng 2200–2400 VU chưa có bài soak. **Bộ nhớ:** RSS của backend lên 283 MB ở cuối lượt 2000 VU và vẫn tăng khoảng 8 MB/phút; chưa thấy trần. Sau khi hết tải RSS về khoảng 100 MB. Mỗi mức tải chỉ có một lượt soak |
 | Số bug / performance issue | **4 issue mới** trên `d1nhnguyen/eshop-sut`, nhãn `HW05`: [#116](https://github.com/d1nhnguyen/eshop-sut/issues/116) BUG-70 (SEC-01, mật khẩu dạng rõ), [#117](https://github.com/d1nhnguyen/eshop-sut/issues/117) BUG-71 (SEC-05, SQL injection ở tìm kiếm), [#118](https://github.com/d1nhnguyen/eshop-sut/issues/118) BUG-72 (FR-12, API sản phẩm không cần token), [#119](https://github.com/d1nhnguyen/eshop-sut/issues/119) BUG-73 (PERF, quá tải từ 2600 VU). 5 lỗi khác đã tái hiện nhưng đã có issue từ bài trước (#33/#34, #5, #4, #54, #20) nên không tạo lại. 13 quan sát không xếp là lỗi. Chi tiết và ảnh chụp trang issue: [bugs/00_danh_sach.md](bugs/00_danh_sach.md) |
-| Video demo (YouTube unlisted) | – |
+| Video demo (YouTube unlisted) | `<LINK_VIDEO>` |
 
 ## Bảng tự đánh giá
 
 | No. | Criteria | Grade | Self-Assessed Grade |
 |---|---|---|---|
-| 1 | Task 1 — Load testing | 30 | |
-| 2 | Task 1 — Stress testing | 20 | |
-| 3 | Task 1 — Spike testing | 20 | |
-| 4 | Task 2 — AI analysis + misinterpretation hunt | 10 | |
-| 5 | Task 3 — Continuous Performance Testing proposal (G9.6) | 10 | |
-| 6 | Agent Skills | 10 | |
-| | **Total** | **100** | |
+| 1 | Task 1 — Load testing | 30 | `<ĐIỂM>` |
+| 2 | Task 1 — Stress testing | 20 | `<ĐIỂM>` |
+| 3 | Task 1 — Spike testing | 20 | `<ĐIỂM>` |
+| 4 | Task 2 — AI analysis + misinterpretation hunt | 10 | `<ĐIỂM>` |
+| 5 | Task 3 — Continuous Performance Testing proposal (G9.6) | 10 | `<ĐIỂM>` |
+| 6 | Agent Skills | 10 | `<ĐIỂM>` |
+| | **Total** | **100** | `<ĐIỂM>` |
