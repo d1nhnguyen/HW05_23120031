@@ -1,0 +1,3 @@
+default inserts/s 454 ms/insert 2.20 | email lookup ms 0.083
+wal inserts/s 12382 ms/insert 0.08 | email lookup ms 0.084
+default2 inserts/s 497 ms/insert 2.01 | email lookup ms 0.085
