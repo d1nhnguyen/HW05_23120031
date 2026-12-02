@@ -4,6 +4,30 @@
 - **Ai viết file này:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) soạn theo prompt do phiên AI rà soát soạn và sinh viên duyệt. Phiên executor chỉ biết chắc việc của chính nó; việc của hai phiên kia được ghi theo log phiên (với phiên Task 2) và theo lời sinh viên chuyển tới (với phiên rà soát). Chỗ nào không kiểm được thì ghi **chưa kiểm**. Ngày 02/12/2026 các mục "chưa kiểm" đã được điền: ba mục theo nội dung do phiên AI rà soát soạn và sinh viên duyệt (các prompt, việc chạy bằng pin, lỗi khác của phiên rà soát), hai mục theo câu trả lời trực tiếp của sinh viên (không dùng công cụ AI khác; giữ 7 ảnh).
 - **Quy ước về tác giả** (sinh viên đặt ngày 02/12/2026): nội dung sinh viên dán sang một phiên AI mặc định là "AI soạn, sinh viên rà soát và duyệt"; chỉ ghi "sinh viên viết" hoặc "sinh viên sửa" khi sinh viên nói rõ.
 
+## 0. Khai báo sử dụng AI
+
+**I use AI tools for the following tasks:**
+
+- Khảo sát endpoint và mã nguồn backend, sinh dữ liệu test, viết script chạy và giám sát (phiên executor).
+- Soạn ba test plan JMeter Load / Stress / Spike và các plan bổ sung từ fragment dùng chung (phiên executor).
+- Phân tích file `.jtl` thô, viết các báo cáo từng bước và báo cáo chính (phiên executor).
+- Soạn prompt cho phiên executor, kiểm lại kết quả, soạn bản rà soát Task 2, kịch bản thuyết minh video và AI Critique (phiên rà soát).
+- Phân tích kết quả Load / Stress / Spike cho Task 2 từ dữ liệu đã tổng hợp (phiên phân tích Task 2).
+- Soạn nháp bug report, đề xuất kiểm thử hiệu năng liên tục (Task 3) và Agent Skill (phiên executor, theo prompt của phiên rà soát).
+
+Sinh viên tự chạy mọi lượt tải đủ tải, quay video và đọc lời thuyết minh, chụp ảnh tài nguyên, duyệt từng prompt và từng kết quả; chi tiết ở mục 2.
+
+**Thông tin cho từng tương tác** (tên công cụ AI, ngày giờ, prompt, đầu ra của AI) nằm trong [ai/prompt_log.md](../ai/prompt_log.md), xuất tự động từ log ba phiên bằng [scripts/xuat_prompt_log.py](../scripts/xuat_prompt_log.py). Số lượt tính tới lúc xuất (02/12/2026 12:10):
+
+| Phiên | Session ID | Số lượt trong nhật ký |
+|---|---|---|
+| Executor (thực thi) | `bfeefbea-0d4e-4976-b89f-e5037f552cdf` | 63 |
+| Rà soát | `9678d568-ad82-4f09-86df-41b7e2be214e` | 111 |
+| Phân tích Task 2 | `011c9f54-5aec-4013-984f-51baef93521a` | 1 |
+| **Tổng** | | **175** |
+
+Một lượt = một lần sinh viên gõ hoặc dán nội dung vào phiên, kèm câu trả lời văn bản cuối cùng của AI cho lần đó (cắt ở 1500 ký tự). Không tính thông báo do công cụ tự chèn (tóm tắt hội thoại, thông báo tác vụ nền, lần bấm ngắt). Vì vậy số ở đây thấp hơn hoặc khác con số "đếm từ log" trong bảng mục 1, vốn đếm thô vào sáng 02/12 bằng một cách đếm khác. Nhật ký bỏ mọi dòng chứa địa chỉ email, ảnh, kết quả công cụ và phần suy luận ẩn của model.
+
 ## 1. Các phiên AI
 
 Cả ba phiên là Claude Code, model `claude-fable-5-2`. Thời gian lấy từ log phiên trên máy sinh viên (`~/.claude/projects/`), đổi sang giờ Việt Nam.
