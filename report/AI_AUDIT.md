@@ -1,7 +1,7 @@
 # AI Audit Report – HW05 Performance Testing (23120031)
 
 - **Phạm vi:** mọi việc AI đã làm trong bài, ai làm bước nào, các lỗi của AI đã được ghi lại trong repo, và các hành động AI thực hiện ra ngoài repo.
-- **Ai viết file này:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) soạn theo prompt do phiên AI rà soát soạn và sinh viên duyệt. Phiên executor chỉ biết chắc việc của chính nó; việc của hai phiên kia được ghi theo log phiên (với phiên Task 2) và theo lời sinh viên chuyển tới (với phiên rà soát). Chỗ nào không kiểm được thì ghi **chưa kiểm**.
+- **Ai viết file này:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) soạn theo prompt do phiên AI rà soát soạn và sinh viên duyệt. Phiên executor chỉ biết chắc việc của chính nó; việc của hai phiên kia được ghi theo log phiên (với phiên Task 2) và theo lời sinh viên chuyển tới (với phiên rà soát). Chỗ nào không kiểm được thì ghi **chưa kiểm**. Ngày 02/12/2026, ba mục "chưa kiểm" đã được điền theo nội dung do phiên AI rà soát soạn và sinh viên duyệt (các prompt, việc chạy bằng pin, lỗi khác của phiên rà soát); hai mục còn lại vẫn chờ sinh viên trả lời (mục 1 và dòng 17 của bảng 3.1).
 - **Quy ước về tác giả** (sinh viên đặt ngày 02/12/2026): nội dung sinh viên dán sang một phiên AI mặc định là "AI soạn, sinh viên rà soát và duyệt"; chỉ ghi "sinh viên viết" hoặc "sinh viên sửa" khi sinh viên nói rõ.
 
 ## 1. Các phiên AI
@@ -14,30 +14,30 @@ Cả ba phiên là Claude Code, model `claude-fable-5-2`. Thời gian lấy từ
 | **Rà soát** | `9678d568-ad82-4f09-86df-41b7e2be214e` | 30/11/2026 11:33 → 02/12/2026 (còn tiếp diễn) | 103 tính tới 10:35 ngày 02/12 | `~/study/Homeworks` | Repo bài làm, mã nguồn SUT (theo lời sinh viên và theo nội dung nó soạn; phiên executor không đọc log của phiên này) |
 | **Phân tích Task 2** | `011c9f54-5aec-4013-984f-51baef93521a` | 02/12/2026 01:35 → 01:43 | 1 | `~/hw05_task2_input` | Chỉ 3 `.jtl`, 3 `statistics.json`, 3 plan, 2 fragment. Không thấy repo, mã nguồn backend, số liệu tài nguyên |
 
-Công cụ AI khác (ChatGPT, Gemini, Copilot…): phiên executor **chưa kiểm**; không có dấu vết nào trong repo.
+Công cụ AI khác (ChatGPT, Gemini, Copilot…): **chưa có câu trả lời của sinh viên** (ô này trong lần điền ngày 02/12 còn để nguyên mẫu "[không có / tên công cụ]"). Phiên executor không thấy dấu vết nào trong repo.
 
 ## 2. Ai làm gì theo từng bước
 
 Ký hiệu: **E** = phiên executor; **R** = phiên rà soát; **T2** = phiên phân tích Task 2; **SV** = sinh viên.
 
-"Prompt" ở cột thứ ba là yêu cầu SV dán sang phiên E. Theo quy ước, chúng là "AI soạn, SV rà soát và duyệt". Với các bước từ 18 trở đi SV đã nói rõ là phiên R soạn. Với các bước trước đó, việc phiên nào soạn từng prompt là **chưa kiểm**.
+"Prompt" ở cột thứ ba là yêu cầu SV dán sang phiên E. **Mọi prompt đó, kể cả các prompt trước bước 18 và prompt của Task 2, do phiên R (session `9678d568-…`) soạn khi SV yêu cầu; SV dán nguyên văn sang phiên E hoặc phiên T2.** Ngoại lệ là các câu ngắn SV nhắn trực tiếp cho phiên E (hỏi tiến độ, báo đã chạy xong, trả lời câu hỏi của E). Thông tin này do phiên R soạn và SV duyệt; phiên E không đọc log của phiên R để đối chiếu.
 
 | Bước | Sản phẩm | Prompt | Thực hiện | SV làm gì |
 |---|---|---|---|---|
 | Tạo repo, cài JMeter, chọn không dùng plugin | `README.md`, cấu trúc thư mục | SV nhắn trực tiếp, câu ngắn | E | Chọn workflow 1, chọn JMeter, quyết định không dùng plugin |
-| Cấu hình máy | `report/00` | AI soạn, SV duyệt | E chạy lệnh thu thập, viết bảng | Chụp ảnh screenfetch |
-| Khảo sát endpoint | `report/01`, `scripts/khao_sat/` | AI soạn, SV duyệt | E gọi `curl`, đọc mã nguồn, viết | Duyệt |
-| Dữ liệu test | `report/02`, `scripts/seed.py`, `data/*.csv` | AI soạn, SV duyệt | E đề xuất trước, SV duyệt, E làm | Duyệt đề xuất, chốt tham số (N, cách kiểm) |
-| Workflow và baseline | `report/03`, hai fragment, plan Baseline | AI soạn, SV duyệt | E | Duyệt đề xuất |
-| Dò điểm gãy | `report/04`, plan Probe, 19 lượt ngắn | AI soạn, SV duyệt | E đề xuất, **E tự chạy 19 lượt dò** (mỗi lượt ngắn), phân tích | Duyệt đề xuất; yêu cầu sửa phần nguyên nhân login chậm |
-| Plan Load, Stress, Spike | `report/05–07`, ba plan | AI soạn, SV duyệt | E viết plan và chạy thử thu nhỏ 1/20 | Duyệt tham số |
-| **Lượt chính thức Load, Stress, Spike** | `results/`, `reports/`, `report/08–10` | AI soạn, SV duyệt | **SV tự chạy lệnh trên terminal của mình**, chụp ảnh và quay video. E phân tích, viết báo cáo, cắt khung hình từ video | Chạy, chụp, quay; chụp ba ảnh report view trong GUI JMeter |
-| Plan Soak và Spike vượt ngưỡng | `report/11`, mục 3 của `report/07` | AI soạn, SV duyệt | E viết plan, chạy thử thu nhỏ | Duyệt |
-| Hai lượt chạy bằng pin | `report/12`, `report/13` | AI soạn, SV duyệt | **SV tự chạy.** E phân tích; sau khi biết máy dùng pin, E đổi tên `_pin`, viết lại báo cáo, thêm kiểm tra nguồn điện vào script | Chạy; quyết định giữ kết quả và chạy lại |
-| Spike vượt ngưỡng, Soak 1500 VU (cắm sạc) | `report/14`, `report/15` | AI soạn, SV duyệt | **SV tự chạy.** E phân tích, viết | Chạy, quay video |
-| Soak 2000 VU | `report/16` (ghi trước), `report/17` | AI soạn, SV duyệt | E viết kế hoạch và dự đoán; **SV tự chạy**; E phân tích | Chạy, quay video |
-| Bản nháp bug và issue | `bugs/`, `evidence/bugs/`, issue #116–#119 | AI soạn, SV duyệt | E tái hiện bằng `curl`, soạn nháp, đối chiếu 115 issue có sẵn, **tạo issue bằng `gh`** (mục 4) | Chụp 7 ảnh terminal và biểu đồ; yêu cầu E tạo issue |
-| Task 2: bản phân tích | `task2/phan_tich_AI_goc.md` | Prompt Task 2: chưa rõ ai soạn (phiên E không được cho biết) | **T2** | Chạy prompt, chuyển file |
+| Cấu hình máy | `report/00` | R soạn, SV duyệt | E chạy lệnh thu thập, viết bảng | Chụp ảnh screenfetch |
+| Khảo sát endpoint | `report/01`, `scripts/khao_sat/` | R soạn, SV duyệt | E gọi `curl`, đọc mã nguồn, viết | Duyệt |
+| Dữ liệu test | `report/02`, `scripts/seed.py`, `data/*.csv` | R soạn, SV duyệt | E đề xuất trước, SV duyệt, E làm | Duyệt đề xuất, chốt tham số (N, cách kiểm) |
+| Workflow và baseline | `report/03`, hai fragment, plan Baseline | R soạn, SV duyệt | E | Duyệt đề xuất |
+| Dò điểm gãy | `report/04`, plan Probe, 19 lượt ngắn | R soạn, SV duyệt | E đề xuất, **E tự chạy 19 lượt dò** (mỗi lượt ngắn), phân tích | Duyệt đề xuất; yêu cầu sửa phần nguyên nhân login chậm |
+| Plan Load, Stress, Spike | `report/05–07`, ba plan | R soạn, SV duyệt | E viết plan và chạy thử thu nhỏ 1/20 | Duyệt tham số |
+| **Lượt chính thức Load, Stress, Spike** | `results/`, `reports/`, `report/08–10` | R soạn, SV duyệt | **SV tự chạy lệnh trên terminal của mình**, chụp ảnh và quay video. E phân tích, viết báo cáo, cắt khung hình từ video | Chạy, chụp, quay; chụp ba ảnh report view trong GUI JMeter |
+| Plan Soak và Spike vượt ngưỡng | `report/11`, mục 3 của `report/07` | R soạn, SV duyệt | E viết plan, chạy thử thu nhỏ | Duyệt |
+| Hai lượt chạy bằng pin | `report/12`, `report/13` | R soạn, SV duyệt | **SV tự chạy.** E phân tích; sau khi biết máy dùng pin, E đổi tên `_pin`, viết lại báo cáo, thêm kiểm tra nguồn điện vào script | Chạy; quyết định giữ kết quả và chạy lại |
+| Spike vượt ngưỡng, Soak 1500 VU (cắm sạc) | `report/14`, `report/15` | R soạn, SV duyệt | **SV tự chạy.** E phân tích, viết | Chạy, quay video |
+| Soak 2000 VU | `report/16` (ghi trước), `report/17` | R soạn, SV duyệt | E viết kế hoạch và dự đoán; **SV tự chạy**; E phân tích | Chạy, quay video |
+| Bản nháp bug và issue | `bugs/`, `evidence/bugs/`, issue #116–#119 | R soạn, SV duyệt | E tái hiện bằng `curl`, soạn nháp, đối chiếu 115 issue có sẵn, **tạo issue bằng `gh`** (mục 4) | Chụp 7 ảnh terminal và biểu đồ; yêu cầu E tạo issue |
+| Task 2: bản phân tích | `task2/phan_tich_AI_goc.md` | R soạn; SV dán nguyên văn sang phiên T2 | **T2** | Chạy prompt, chuyển file |
 | Task 2: bản rà soát | `task2/ra_soat/` | | **R** viết `ra_soat.md`, các script kiểm, đo SQLite; sửa bốn lần | Rà soát; chuyển kết quả giữa các phiên; đồng ý với S1–S4 |
 | Task 2: đưa vào repo | `report/18` | **R soạn**, SV duyệt | E chép, chạy lại script, đối chiếu, phát hiện 9 chỗ không khớp, viết báo cáo | Duyệt cách xử lý từng chỗ không khớp |
 | Thí nghiệm WAL | `report/19` (ghi trước), `report/20`, `task2/thi_nghiem_wal/` | **R soạn**, SV duyệt | E viết bản vá, sửa script, chạy thử 75 VU, viết tiêu chí và dự đoán; **SV tự chạy hai lượt đủ tải**; E phân tích | Chạy, quay video |
@@ -61,7 +61,7 @@ Ký hiệu: **E** = phiên executor; **R** = phiên rà soát; **T2** = phiên p
 | 3 | Script kiểm hình dạng tải báo lệch do chính nó đo sai (lấy mốc từ mẫu đầu, xếp mẫu theo lúc kết thúc) | E | `scripts/load_shape.py` (phần mô tả mốc thời gian và dung sai ở đầu file) |
 | 4 | Quy login chậm cho việc gửi lại SYN; tách thời gian mở kết nối ra thì phần lớn độ trễ nằm sau khi đã kết nối | SV yêu cầu kiểm lại | `report/04` mục 6.2, 6.3 (bản sửa 30/11) |
 | 5 | Đếm sai số lượt chạy trong báo cáo dò (14 và 11 thay vì 13) | E | Commit `2d99f05` |
-| 6 | Không kiểm nguồn điện trước hai lượt bổ sung; cả hai chạy bằng pin. Khi phân tích lượt đầu, E có ghi máy dùng pin vào báo cáo nhưng vẫn phân tích như một lượt thường và không dừng lại cảnh báo; lượt thứ hai cũng chạy bằng pin | SV yêu cầu tách riêng hai lượt này (qua prompt); thứ tự chính xác ai nêu trước: **chưa kiểm** | `report/12`, `report/13`; `run_scenario.sh` nay dừng nếu không cắm sạc |
+| 6 | Không kiểm nguồn điện trước hai lượt bổ sung; cả hai chạy bằng pin. Khi phân tích lượt đầu, E có ghi máy dùng pin vào báo cáo nhưng vẫn phân tích như một lượt thường và không dừng lại cảnh báo; lượt thứ hai cũng chạy bằng pin | **SV nêu trước**, hỏi phiên R: "quên cắm sạc khi chạy soak có cần chạy lại?". Phiên R xác nhận từ `meta.json` rằng cả hai lượt bổ sung chạy bằng pin, rồi soạn prompt tách riêng hai lượt | `report/12`, `report/13`; `run_scenario.sh` nay dừng nếu không cắm sạc |
 | 7 | Ghi nhãn thời gian của log GC là giây của test, trong khi đó là thời gian chạy của JVM | E | `report/10` |
 | 8 | **Dự đoán sai:** "Soak 2000 VU sẽ có ít nhất một phút gãy" (tin khoảng 60%); kết quả không phút nào gãy | Dữ liệu | `report/17` mục 6.1 |
 | 9 | **Dự đoán thiếu tự tin và sai độ lớn** ở thí nghiệm WAL: cho "p95 dưới 100 ms" 50%, kết quả là 5 ms; coi 42,7 ms ở bậc 2200 là mức nền trong khi nó cũng bị fsync kéo chậm | Dữ liệu | `report/20` mục 4 |
@@ -72,7 +72,7 @@ Ký hiệu: **E** = phiên executor; **R** = phiên rà soát; **T2** = phiên p
 | 14 | Chuỗi lệnh sửa báo cáo dừng giữa chừng nhưng lệnh commit phía sau vẫn chạy và push, tạo một commit thiếu phần báo cáo | E | Commit `e0de8a8` rồi `4fc3011`; từ đó chạy riêng từng bước và kiểm trước khi commit |
 | 15 | Chọn thêm phương án ngưỡng Q2 và thêm nhóm thử A4 sau khi đã nhìn kết quả | E tự ghi | `report/21` mục 4.3, 4.4 |
 | 16 | Chỉ số "trung vị của p95 theo 10 giây" được đề xuất để giảm nhiễu; thử ra thì lệch nhiều hơn | E, khi thử | `report/21` mục 4.1 (loại) |
-| 17 | Commit 7 ảnh chụp của SV vào repo public mà SV chưa yêu cầu; hai ảnh có thanh bookmark trình duyệt | E tự báo | Đã báo cho SV; ảnh vẫn trong repo, **chưa kiểm** SV có muốn gỡ không |
+| 17 | Commit 7 ảnh chụp của SV vào repo public mà SV chưa yêu cầu; hai ảnh có thanh bookmark trình duyệt | E tự báo | Đã báo cho SV; ảnh vẫn trong repo và trong issue #119. **Chưa có quyết định của SV** giữ hay gỡ (ô này trong lần điền ngày 02/12 còn để nguyên mẫu "[giữ / gỡ]") |
 | 18 | Ba lần ghi nhầm tác giả (mục 5) | SV | Mục 5 |
 
 Một lệnh bị sinh viên từ chối: E định đọc trạng thái lời gọi hệ thống của tiến trình `node` qua `/proc` để chẩn đoán; SV không cho phép, E bỏ hướng đó.
@@ -85,7 +85,9 @@ Sáu nhận định sai hoặc quá tự tin (S1–S6) và năm điểm thiếu 
 
 Chín chỗ trong bản rà soát không khớp với dữ liệu của repo, do E phát hiện khi đưa vào repo; bản rà soát được sửa bốn lần (`report/18` mục 10). Ví dụ: ghi "về mức nền trong 5 giây" mạnh hơn báo cáo 14; viết giả thuyết ở S1 như đã chắc; ghi khoảng đo 12.900–22.100 trong khi file output không có số 12.900; số liệu `monitor.csv` không tái lập được; khoảng đo bị một lần đo lại vượt ra ngoài.
 
-Các lỗi khác của phiên rà soát, nếu có: **chưa kiểm** (phiên executor không đọc log của phiên đó).
+**Lỗi khác của phiên rà soát:** ngoài chín chỗ sửa trong `ra_soat.md`, phiên này soạn bình luận cho issue #119 và chín khuyến nghị của Task 3 mà **không ghi rõ tác giả** khi đưa cho sinh viên. Sinh viên dán sang phiên executor, và phiên executor ghi nhầm cả hai là "sinh viên viết" (mục 5, dòng 2 và 3). Hai lần ghi nhầm đó vì vậy có hai nguyên nhân: phiên R không ghi tác giả, và phiên E tự suy ra tác giả.
+
+Nội dung của đoạn này do chính phiên R soạn và SV duyệt; phiên executor không đọc log của phiên R nên không tự kiểm được danh sách này có đủ không.
 
 ### 3.4 Điều rút ra
 
@@ -113,7 +115,7 @@ Chưa làm: bình luận vào các issue cũ #34, #5, #4, #54 (nội dung gợi 
 | 3 | `report/21` mục 9: cột "Lựa chọn của sinh viên (nguyên văn)", "do sinh viên viết" | Khuyến nghị của phiên R, SV đồng ý | Commit `316a04c` |
 | 4 | `report/18` mục 3: SV "viết và chạy prompt Task 2", "tự viết ý kiến" | SV chạy prompt và đồng ý với bản rà soát | Commit `316a04c` |
 
-Nguyên nhân chung: phiên executor suy ra "sinh viên viết" từ việc sinh viên là người dán nội dung sang. Từ lần thứ hai, SV đặt quy ước mặc định ở đầu file này.
+Nguyên nhân chung: phiên executor suy ra "sinh viên viết" từ việc sinh viên là người dán nội dung sang; với dòng 2 và 3, phiên rà soát cũng đã không ghi tác giả khi đưa nội dung cho sinh viên (mục 3.3). Từ lần thứ hai, SV đặt quy ước mặc định ở đầu file này.
 
 ## 6. Những gì AI không làm
 
