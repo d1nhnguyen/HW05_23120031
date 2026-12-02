@@ -1,0 +1,19 @@
+flowchart TD
+    A["Commit hoặc pull request<br/>vào repo SUT"] --> B{"Có đổi file trong<br/>backend/server.js, backend/database.js,<br/>backend/package.json, package-lock.json?"}
+    B -- "Không: chỉ tài liệu,<br/>frontend, ảnh" --> Z0["Không chạy test hiệu năng<br/>Ghi 'bỏ qua' vào PR"]
+    B -- "Có" --> C["Tầng 1: lượt ngắn<br/>1000 VU, ramp 30 s, giữ 90 s"]
+    S["Lịch hằng đêm trên nhánh chính<br/>hoặc gắn nhãn 'perf-full'"] --> T2["Tầng 2: Load + Stress + Spike<br/>hằng tuần thêm Soak 15 phút"]
+    C --> D{"Lượt chạy hợp lệ?<br/>cắm sạc, epp đúng, CPU tiến trình khác<br/>dưới ngưỡng, hình dạng tải khớp"}
+    D -- "Không" --> D1["Đánh dấu KHÔNG HỢP LỆ<br/>chạy lại, tối đa 2 lần<br/>không tính là hồi quy"]
+    D1 --> C
+    D -- "Có" --> E{"Có lỗi, hoặc số đơn trong DB<br/>khác số checkout thành công,<br/>hoặc throughput dưới 99% lý tưởng?"}
+    E -- "Có" --> F["BÁO HỎNG<br/>chặn merge"]
+    E -- "Không" --> G["Tính p95 từng endpoint từ .jtl thô<br/>cửa sổ giữ tải, bỏ ramp-up<br/>KHÔNG dùng số của HTML report"]
+    G --> H{"Có endpoint nào<br/>p95 vượt ngưỡng<br/>so với baseline?"}
+    H -- "Không" --> OK["ĐẠT<br/>lưu p95 và .jtl.gz<br/>cập nhật dải baseline nếu ở nhánh chính"]
+    H -- "Có" --> I["Nghi hồi quy: chạy cặp A/B cùng phiên<br/>commit baseline rồi commit ứng viên,<br/>cùng máy, cách nhau đủ để máy nguội"]
+    I --> J{"Ở cặp A/B, ứng viên<br/>vẫn vượt ngưỡng?"}
+    J -- "Không" --> FA["Ghi nhận BÁO ĐỘNG GIẢ<br/>kèm điều kiện máy của hai lượt<br/>ĐẠT"]
+    J -- "Có" --> R["BÁO HỒI QUY p95<br/>bình luận vào PR: endpoint, p95 trước và sau,<br/>đường dẫn .jtl và điều kiện máy"]
+    T2 --> T3["So từng kịch bản với lượt đầy đủ gần nhất<br/>bậc từ 2200 VU trở lên: chỉ ghi xu hướng,<br/>không dùng để chặn"]
+    T3 --> OK

@@ -1,0 +1,68 @@
+# MINH HỌA cho report/21. CHƯA TỪNG CHẠY. Không nằm trong .github/workflows nên GitHub không kích hoạt nó,
+# và không có file nào được thêm vào repo d1nhnguyen/eshop-sut.
+# Giả định: một máy riêng đăng ký làm self-hosted runner (nhãn "perf"), đã cài JMeter 5.6.3, Node, Python 3,
+# và đã checkout repo test (scripts/, test-plans/, data/) cạnh mã nguồn SUT.
+name: perf
+
+on:
+  pull_request:
+    paths:                      # chỉ các file ảnh hưởng tới hiệu năng backend
+      - 'backend/server.js'
+      - 'backend/database.js'
+      - 'backend/package.json'
+      - 'backend/package-lock.json'
+  push:
+    branches: [main]
+    paths: ['backend/**']
+  schedule:
+    - cron: '0 19 * * *'        # 02:00 giờ Việt Nam: tầng 2 trên nhánh chính
+  workflow_dispatch:
+
+concurrency:                    # một máy đo chỉ chạy một lượt tại một thời điểm
+  group: perf-runner
+  cancel-in-progress: false
+
+jobs:
+  tier1:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: [self-hosted, perf]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: sut }
+      - uses: actions/checkout@v4
+        with: { repository: d1nhnguyen/HW05_23120031, path: perf }
+      - name: Lượt ngắn 1000 VU (ramp 30 s, giữ 90 s)
+        working-directory: perf
+        run: |
+          SUT_DIR="$GITHUB_WORKSPACE/sut" scripts/run_scenario.sh 23120031_Soak_20261201 \
+            "out/tier1_${GITHUB_SHA}" -Jvu=1000 -Jramp=30 -Jduration=120
+      - name: Kiểm hợp lệ, so p95 với baseline, quyết định
+        working-directory: perf
+        run: |
+          # so_baseline.py là script CHƯA VIẾT: đọc out/tier1_*.jtl, tính p95 cửa sổ [32, 118),
+          # so với dải baseline lưu trên runner, thoát 0 = đạt, 1 = hồi quy, 78 = lượt không hợp lệ.
+          python3 task3/so_baseline.py "out/tier1_${GITHUB_SHA}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tier1-${{ github.sha }}
+          path: perf/out/
+          retention-days: 30
+
+  tier2:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, perf]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: sut }
+      - uses: actions/checkout@v4
+        with: { repository: d1nhnguyen/HW05_23120031, path: perf }
+      - name: Load, Stress, Spike (nghỉ 10 phút giữa các lượt để máy nguội)
+        working-directory: perf
+        run: |
+          for s in Load Stress Spike; do
+            SUT_DIR="$GITHUB_WORKSPACE/sut" scripts/run_scenario.sh "23120031_${s}_20261201" "out/${s}_$(date +%Y%m%d)"
+            sleep 600
+          done

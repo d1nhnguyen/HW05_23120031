@@ -1,0 +1,102 @@
+PHẦN 1. p95 (ms) từng endpoint ở cửa sổ giữ tải 1000 VU. Mốc: mẫu đầu tiên của .jtl.
+  cửa sổ                            backend     mẫu   req/s  lỗi       login    search  chi tiết      cart  checkout   | trung vị của p95 theo 10 giây: login search chi tiết cart checkout
+  Load_0112 cả 296 giây giữ         gốc      147949   498.8    0          23        21        21         4        28   | 10 8 8 3 11
+  Load_0112 đoạn a (86 giây)        gốc       42984   498.8    0          23      21.7        22         4        27   | 9.38 7.92 8 3 10.5
+  Load_0112 đoạn b (86 giây)        gốc       42897   497.8    0          22        20        20         4        27   | 10 8 8.5 3 10.5
+  Load_0112 đoạn c (86 giây)        gốc       43011   499.1    0          29        25        27         6        31   | 25.88 20.5 23.62 5 29.5
+  Stress_0112 bậc 1 (86 giây)       gốc       43038   499.5    0          20        17        18         3        26   | 9.75 8 8 2.9 12.95
+  DoiChung_0212 bậc 1 (86 giây)     gốc       43018   499.3    0          25        22        24         4        29   | 20.62 16 19 4.5 22.85
+  WAL_0212 bậc 1 (86 giây)          WAL       43030   499.4    0           5         3         3         2         4   | 5 3 3 2 4
+
+  Độ lệch giữa BA LƯỢT cùng code (backend gốc), cửa sổ 1000 VU:
+  endpoint    p95 nhỏ nhất  p95 lớn nhất   lớn/nhỏ  chênh (ms)   | trung vị của p95 theo 10 giây: nhỏ nhất, lớn nhất, lớn/nhỏ
+  login                 20            25      1.25           5   | 9.75, 20.62, 2.11
+  search                17            22      1.29           5   | 8, 16, 2.00
+  chi tiết              18            24      1.33           6   | 8, 19, 2.38
+  cart                   3             4      1.33           1   | 2.9, 4.5, 1.55
+  checkout              26            29      1.12           3   | 11, 22.85, 2.08
+
+  Thêm ba đoạn 86 giây của chính lượt Load (cùng code, cùng lượt): 5 cửa sổ 86 giây + cả lượt Load
+  login      p95 của 5 cửa sổ 86 giây: [20.0, 22.0, 23.0, 25.0, 29.0]  lớn/nhỏ = 1.45
+  search     p95 của 5 cửa sổ 86 giây: [17.0, 20.0, 21.7, 22.0, 25.0]  lớn/nhỏ = 1.47
+  chi tiết   p95 của 5 cửa sổ 86 giây: [18.0, 20.0, 22.0, 24.0, 27.0]  lớn/nhỏ = 1.50
+  cart       p95 của 5 cửa sổ 86 giây: [3.0, 4.0, 4.0, 4.0, 6.0]  lớn/nhỏ = 2.00
+  checkout   p95 của 5 cửa sổ 86 giây: [26.0, 27.0, 27.0, 29.0, 31.0]  lớn/nhỏ = 1.19
+
+PHẦN 2. Điều kiện máy trong từng cửa sổ 1000 VU
+  cửa sổ                             ac  CPU tiến trình khác (lõi)  nhiệt độ max  hạ xung  MHz TB  iowait %
+  Load_0112 cả 296 giây giữ           1                       0.28            87      120    1868       3.3
+  Load_0112 đoạn a (86 giây)          1                       0.40            87       55    1935       3.4
+  Load_0112 đoạn b (86 giây)          1                       0.22            80        0    1754       3.3
+  Load_0112 đoạn c (86 giây)          1                       0.11            70        0    1665       3.7
+  Stress_0112 bậc 1 (86 giây)         1                       0.23            89       79    2137       3.2
+  DoiChung_0212 bậc 1 (86 giây)       1                       0.45            89       88    2289       3.6
+  WAL_0212 bậc 1 (86 giây)            1                       0.54            91       50    1989       0.0
+
+PHẦN 3. Quy tắc Q0: báo HỒI QUY ở một endpoint nếu p95 ứng viên >= 1,5 lần p95 baseline VÀ chênh >= 10 ms; báo cho lượt nếu có ít nhất một endpoint báo.
+  [ĐÚNG] A1 cùng code, 1000 VU, ba lượt | Load_0112 cả 296 giây giữ  ⇒  Stress_0112 bậc 1 (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A1 cùng code, 1000 VU, ba lượt | Load_0112 cả 296 giây giữ  ⇒  DoiChung_0212 bậc 1 (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A1 cùng code, 1000 VU, ba lượt | Stress_0112 bậc 1 (86 giây)  ⇒  Load_0112 cả 296 giây giữ | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A1 cùng code, 1000 VU, ba lượt | Stress_0112 bậc 1 (86 giây)  ⇒  DoiChung_0212 bậc 1 (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A1 cùng code, 1000 VU, ba lượt | DoiChung_0212 bậc 1 (86 giây)  ⇒  Load_0112 cả 296 giây giữ | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A1 cùng code, 1000 VU, ba lượt | DoiChung_0212 bậc 1 (86 giây)  ⇒  Stress_0112 bậc 1 (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A2 cùng code, cùng lượt Load, ba đoạn 86 giây | Load_0112 đoạn a (86 giây)  ⇒  Load_0112 đoạn b (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A2 cùng code, cùng lượt Load, ba đoạn 86 giây | Load_0112 đoạn a (86 giây)  ⇒  Load_0112 đoạn c (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A2 cùng code, cùng lượt Load, ba đoạn 86 giây | Load_0112 đoạn b (86 giây)  ⇒  Load_0112 đoạn a (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A2 cùng code, cùng lượt Load, ba đoạn 86 giây | Load_0112 đoạn b (86 giây)  ⇒  Load_0112 đoạn c (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A2 cùng code, cùng lượt Load, ba đoạn 86 giây | Load_0112 đoạn c (86 giây)  ⇒  Load_0112 đoạn a (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A2 cùng code, cùng lượt Load, ba đoạn 86 giây | Load_0112 đoạn c (86 giây)  ⇒  Load_0112 đoạn b (86 giây) | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 1400 VU: Stress_0112 ⇒ DoiChung_0212 | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 1400 VU: DoiChung_0212 ⇒ Stress_0112 | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 1800 VU: Stress_0112 ⇒ DoiChung_0212 | kỳ vọng: không | quy tắc báo: không
+  [ĐÚNG] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 1800 VU: DoiChung_0212 ⇒ Stress_0112 | kỳ vọng: không | quy tắc báo: không
+  [SAI ] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 2200 VU: Stress_0112 ⇒ DoiChung_0212 | kỳ vọng: không | quy tắc báo: hồi quy  (login 42.7→115.7; search 21→33; chi tiết 22→33; checkout 23→35)
+  [SAI ] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 2200 VU: DoiChung_0212 ⇒ Stress_0112 | kỳ vọng: không | quy tắc báo: cải thiện  (login 115.7→42.7; search 33→21; chi tiết 33→22; checkout 35→23)
+  [SAI ] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 2600 VU: Stress_0112 ⇒ DoiChung_0212 | kỳ vọng: không | quy tắc báo: hồi quy  (login 511→3687; search 39→146; chi tiết 41.1→300.9; cart 17→334.3; checkout 43→1720.3)
+  [SAI ] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 2600 VU: DoiChung_0212 ⇒ Stress_0112 | kỳ vọng: không | quy tắc báo: cải thiện  (login 3687→511; search 146→39; chi tiết 300.9→41.1; cart 334.3→17; checkout 1720.3→43)
+  [SAI ] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 3000 VU: Stress_0112 ⇒ DoiChung_0212 | kỳ vọng: không | quy tắc báo: hồi quy  (chi tiết 122.25→254.8)
+  [SAI ] A3 cùng code, Stress 01/12 ⇄ đối chứng 02/12, bậc cao hơn | 3000 VU: DoiChung_0212 ⇒ Stress_0112 | kỳ vọng: không | quy tắc báo: cải thiện  (chi tiết 254.8→122.25)
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 1000 VU: WAL ⇒ gốc (hồi quy giả lập) | kỳ vọng: hồi quy | quy tắc báo: hồi quy  (login 5→25; search 3→22; chi tiết 3→24; checkout 4→29)
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 1000 VU: gốc ⇒ WAL (cải thiện) | kỳ vọng: cải thiện | quy tắc báo: cải thiện  (login 25→5; search 22→3; chi tiết 24→3; checkout 29→4)
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 1400 VU: WAL ⇒ gốc (hồi quy giả lập) | kỳ vọng: hồi quy | quy tắc báo: hồi quy  (login 5→27; search 3→23; chi tiết 4→24; checkout 4→29)
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 1400 VU: gốc ⇒ WAL (cải thiện) | kỳ vọng: cải thiện | quy tắc báo: cải thiện  (login 27→5; search 23→3; chi tiết 24→4; checkout 29→4)
+  [SAI ] B khác code, đối chứng ⇄ WAL 02/12 | 1800 VU: WAL ⇒ gốc (hồi quy giả lập) | kỳ vọng: hồi quy | quy tắc báo: không
+  [SAI ] B khác code, đối chứng ⇄ WAL 02/12 | 1800 VU: gốc ⇒ WAL (cải thiện) | kỳ vọng: cải thiện | quy tắc báo: không
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 2200 VU: WAL ⇒ gốc (hồi quy giả lập) | kỳ vọng: hồi quy | quy tắc báo: hồi quy  (login 4→115.7; search 3→33; chi tiết 3→33; cart 2→13; checkout 3→35)
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 2200 VU: gốc ⇒ WAL (cải thiện) | kỳ vọng: cải thiện | quy tắc báo: cải thiện  (login 115.7→4; search 33→3; chi tiết 33→3; cart 13→2; checkout 35→3)
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 2600 VU: WAL ⇒ gốc (hồi quy giả lập) | kỳ vọng: hồi quy | quy tắc báo: hồi quy  (login 5→3687; search 3→146; chi tiết 4→300.9; cart 2→334.3; checkout 4→1720.3)
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 2600 VU: gốc ⇒ WAL (cải thiện) | kỳ vọng: cải thiện | quy tắc báo: cải thiện  (login 3687→5; search 146→3; chi tiết 300.9→4; cart 334.3→2; checkout 1720.3→4)
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 3000 VU: WAL ⇒ gốc (hồi quy giả lập) | kỳ vọng: hồi quy | quy tắc báo: hồi quy  (login 7→5382.35; search 5→60; chi tiết 5→254.8; cart 3→694.85; checkout 5→3316)
+  [ĐÚNG] B khác code, đối chứng ⇄ WAL 02/12 | 3000 VU: gốc ⇒ WAL (cải thiện) | kỳ vọng: cải thiện | quy tắc báo: cải thiện  (login 5382.35→7; search 60→5; chi tiết 254.8→5; cart 694.85→3; checkout 3316→5)
+  Tổng kết Q0: A1: đúng 6/6; A2: đúng 6/6; A3: đúng 4/10; B: đúng 10/12
+
+PHẦN 4. Lưới ngưỡng (số trường hợp quy tắc cho kết quả ĐÚNG với kỳ vọng / tổng số trường hợp của nhóm)
+   hệ số  sàn (ms)           A1           A2           A3            B
+     1.2         0      2/6          2/6          0/10        12/12   
+     1.2         5      4/6          2/6          4/10        12/12   
+     1.2        10      6/6          6/6          4/10        10/12   
+     1.2        20      6/6          6/6          4/10        10/12   
+     1.3         0      2/6          2/6          4/10        12/12   
+     1.3         5      4/6          4/6          4/10        12/12   
+     1.3        10      6/6          6/6          4/10        10/12   
+     1.3        20      6/6          6/6          4/10        10/12   
+     1.5         0      6/6          2/6          4/10        12/12   
+     1.5         5      6/6          6/6          4/10        12/12   
+     1.5        10      6/6          6/6          4/10        10/12   
+     1.5        20      6/6          6/6          4/10        10/12   
+     2.0         0      6/6          6/6          4/10        12/12   
+     2.0         5      6/6          6/6          4/10        12/12   
+     2.0        10      6/6          6/6          4/10        10/12   
+     2.0        20      6/6          6/6          4/10        10/12   
+     3.0         0      6/6          6/6          8/10        12/12   
+     3.0         5      6/6          6/6          8/10        12/12   
+     3.0        10      6/6          6/6          8/10        10/12   
+     3.0        20      6/6          6/6          8/10        10/12   
+
+PHẦN 5. Riêng nhóm A3 và B ở bậc 1000 VU: p95 login và checkout của từng lượt, để đọc cùng Phần 3
+  1000 VU | Stress_0112: login 20 / checkout 26 / req/s 499.5 / lỗi 0 / CPU khác 0.23 lõi / max 89°C / hạ xung 79 | DoiChung_0212: login 25 / checkout 29 / req/s 499.3 / lỗi 0 / CPU khác 0.45 lõi / max 89°C / hạ xung 88 | WAL_0212: login 5 / checkout 4 / req/s 499.4 / lỗi 0 / CPU khác 0.54 lõi / max 91°C / hạ xung 50
+  1400 VU | Stress_0112: login 23 / checkout 25 / req/s 699.6 / lỗi 0 / CPU khác 0.38 lõi / max 93°C / hạ xung 264 | DoiChung_0212: login 27 / checkout 29 / req/s 698.2 / lỗi 0 / CPU khác 0.40 lõi / max 82°C / hạ xung 4 | WAL_0212: login 5 / checkout 4 / req/s 698.9 / lỗi 0 / CPU khác 0.48 lõi / max 75°C / hạ xung 2
+  1800 VU | Stress_0112: login 18 / checkout 15 / req/s 899.0 / lỗi 0 / CPU khác 0.39 lõi / max 95°C / hạ xung 492 | DoiChung_0212: login 14 / checkout 13 / req/s 898.2 / lỗi 0 / CPU khác 0.43 lõi / max 84°C / hạ xung 8 | WAL_0212: login 5 / checkout 4 / req/s 901.5 / lỗi 0 / CPU khác 0.42 lõi / max 77°C / hạ xung 0
+  2200 VU | Stress_0112: login 42.7 / checkout 23 / req/s 1095.8 / lỗi 0 / CPU khác 0.25 lõi / max 90°C / hạ xung 126 | DoiChung_0212: login 115.7 / checkout 35 / req/s 1092.0 / lỗi 0 / CPU khác 0.42 lõi / max 82°C / hạ xung 4 | WAL_0212: login 4 / checkout 3 / req/s 1099.7 / lỗi 0 / CPU khác 0.40 lõi / max 87°C / hạ xung 14
+  2600 VU | Stress_0112: login 511 / checkout 43 / req/s 1278.4 / lỗi 0 / CPU khác 0.16 lõi / max 84°C / hạ xung 17 | DoiChung_0212: login 3687 / checkout 1720.3 / req/s 1102.1 / lỗi 0 / CPU khác 0.43 lõi / max 95°C / hạ xung 79 | WAL_0212: login 5 / checkout 4 / req/s 1298.3 / lỗi 0 / CPU khác 0.39 lõi / max 86°C / hạ xung 9
+  3000 VU | Stress_0112: login 4942 / checkout 2761 / req/s 1124.5 / lỗi 28 / CPU khác 0.12 lõi / max 91°C / hạ xung 154 | DoiChung_0212: login 5382.35 / checkout 3316 / req/s 1074.0 / lỗi 46 / CPU khác 0.43 lõi / max 96°C / hạ xung 511 | WAL_0212: login 7 / checkout 5 / req/s 1498.7 / lỗi 0 / CPU khác 0.40 lõi / max 85°C / hạ xung 0
