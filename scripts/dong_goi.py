@@ -165,7 +165,7 @@ def copy_item(rel):
     dst.parent.mkdir(parents=True, exist_ok=True)
     if src.is_dir():
         shutil.copytree(src, dst, dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".*.pdf_tmp.md"))
+                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".*.pdf_tmp.md", "bench_*.sqlite*"))
     else:
         shutil.copy2(src, dst)
 

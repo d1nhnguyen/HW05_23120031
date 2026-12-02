@@ -1,3 +1,25 @@
+GHI CHÚ: file này xuất bằng lệnh `git log --graph --all --stat > git_log.txt` ngay sau commit 5abd884 (128 commit). Commit cập nhật chính file git_log.txt này trong repo được tạo sau đó nên KHÔNG có trong log bên dưới; log đầy đủ: https://github.com/d1nhnguyen/HW05_23120031/commits/main
+Hai dòng ghi chú này là phần duy nhất thêm vào; từ dòng "* commit" đầu tiên trở xuống là nguyên văn đầu ra của lệnh.
+
+* commit 5abd8845c0478cc839dfe807a939f0cd2e4be3c1
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Wed Dec 2 12:35:52 2026 +0700
+| 
+|     [report] Link repo public trong README, AI Audit và danh sách bug; hoàn thiện script đóng gói; xuất lại PDF
+| 
+|  README.md                |    2 +
+|  README.pdf               |  Bin 161725 -> 162613 bytes
+|  ai/AI_Critique.pdf       |  Bin 29068 -> 29068 bytes
+|  ai/prompt_log.pdf        |  Bin 1996976 -> 1996976 bytes
+|  bugs/00_danh_sach.md     |    2 +
+|  bugs/00_danh_sach.pdf    |  Bin 2757435 -> 895111 bytes
+|  git_log.txt              | 5884 ++++++++++++++++++++++++++++++++++++++++++++
+|  report/AI_AUDIT.md       |    1 +
+|  report/AI_AUDIT.pdf      |  Bin 261012 -> 262755 bytes
+|  report/BAO_CAO_CHINH.pdf |  Bin 313274 -> 313316 bytes
+|  scripts/dong_goi.py      |  148 +-
+|  11 files changed, 6019 insertions(+), 18 deletions(-)
+| 
 * commit a4b069f3ed4209a2595d0190bba87492b531c619
 | Author: d1nhnguyen <dinhnguyen7205@gmail.com>
 | Date:   Wed Dec 2 12:10:29 2026 +0700
