@@ -1,6 +1,6 @@
 # Thí nghiệm WAL: kế hoạch, tiêu chí bác bỏ và dự đoán
 
-- **Trạng thái: hai lượt đủ tải CHƯA CHẠY.** File này được viết và commit trước khi chạy, để tiêu chí và dự đoán không bị sửa theo kết quả. Kết quả sẽ nằm ở một báo cáo riêng.
+- **Trạng thái: hai lượt đủ tải đã chạy ngày 02/12/2026 (08:48 và 09:16); kết quả ở [báo cáo 20](20_thi_nghiem_wal_ket_qua.md).** File này được viết và commit trước khi chạy (commit `5f6c19a`), để tiêu chí và dự đoán không bị sửa theo kết quả. Từ dòng dưới trở đi nội dung được giữ nguyên như lúc đó.
 - **Mục đích:** kiểm giả thuyết ở mục S1 của [báo cáo 18](18_task2_phan_tich_AI.md): hệ thống sụp ở 2600 VU vì chạm trần ghi của SQLite.
 - **Ai làm gì:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) chuẩn bị bản vá, sửa script, chạy thử quy mô nhỏ, viết kế hoạch này và sẽ phân tích kết quả. **Hai lượt đủ tải do sinh viên tự chạy.**
 

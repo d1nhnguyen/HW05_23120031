@@ -1,0 +1,35 @@
+====================================================================================================
+results/23120031_Stress_DoiChung_20261202
+  SUT: /home/npdinh/study/Homeworks/eshop-sut-main | SQLite: {"journal_mode": "delete", "journal_mode_backend_log": null, "synchronous_backend_log": null, "synchronous_lib_default": 2, "wal_file": false}
+  nguồn điện lúc bắt đầu: 1 balance_performance | bắt đầu: 2026-12-02T08:48:05+07:00 | hạ xung do nhiệt: 2753 | tràn hàng chờ: 34115 | SYN gửi lại: 31629
+  mẫu: 628575 | lỗi: 46 | đơn trong DB: 125141 | checkout thành công trong .jtl: 125141
+  bậc   cửa sổ      req/s   login trung vị/p95/p99   checkout trung vị/p95/p99   lỗi   login có Connect>=900ms
+   1000 [32,118)    499.3   2 / 25 / 38                       4 / 29 / 37                 0     0
+   1400 [152,238)    698.2   2 / 27 / 50.89                   4 / 29 / 47                 0     0
+   1800 [272,358)    898.2   3 / 14 / 26                      4 / 13 / 20                 0     0
+   2200 [392,478)   1092.0   11 / 115.7 / 349.34              10 / 35 / 127               0     0
+   2600 [512,592)   1102.1   692 / 3687 / 4418.84             165 / 1720.3 / 2072.26      0     3859
+   3000 [632,718)   1074.0   1323 / 5382.35 / 6175            1893 / 3316 / 3674          46    7984
+  sụp ở bậc 2600, t trong [512, 600): CÓ, từ t = 517 (giây xấu nhất: t = 566, trung vị login 4526 ms)
+  sụp ở bậc 3000, t trong [600, 720): CÓ, từ t = 604 (giây xấu nhất: t = 684, trung vị login 6393 ms)
+  lần Connect >= 900 ms đầu tiên: t = 519.62 (tổng 15485 lần)
+====================================================================================================
+results/23120031_Stress_WAL_20261202
+  SUT: /home/npdinh/study/Homeworks/eshop-sut-wal | SQLite: {"journal_mode": "wal", "journal_mode_backend_log": "wal", "synchronous_backend_log": 1, "synchronous_lib_default": 2, "wal_file": true}
+  nguồn điện lúc bắt đầu: 1 balance_performance | bắt đầu: 2026-12-02T09:16:11+07:00 | hạ xung do nhiệt: 2024 | tràn hàng chờ: 0 | SYN gửi lại: 0
+  mẫu: 696925 | lỗi: 0 | đơn trong DB: 138027 | checkout thành công trong .jtl: 138027
+  bậc   cửa sổ      req/s   login trung vị/p95/p99   checkout trung vị/p95/p99   lỗi   login có Connect>=900ms
+   1000 [32,118)    499.4   2 / 5 / 8                         1 / 4 / 6                   0     0
+   1400 [152,238)    698.9   1 / 5 / 8                        1 / 4 / 7                   0     0
+   1800 [272,358)    901.5   1 / 5 / 8                        1 / 4 / 7                   0     0
+   2200 [392,478)   1099.7   1 / 4 / 9                        1 / 3 / 7                   0     0
+   2600 [512,592)   1298.3   1 / 5 / 14                       1 / 4 / 11                  0     0
+   3000 [632,718)   1498.7   1 / 7 / 28                       1 / 5 / 14.44               0     0
+  sụp ở bậc 2600, t trong [512, 600): không (giây xấu nhất: t = 585, trung vị login 2 ms)
+  sụp ở bậc 3000, t trong [600, 720): không (giây xấu nhất: t = 719, trung vị login 2 ms)
+  lần Connect >= 900 ms đầu tiên: không có (tổng 0 lần)
+====================================================================================================
+ÁP TIÊU CHÍ CỦA report/19, mục 3
+  Đối chứng: sụp ở bậc 2600 = True; sụp ở bậc 3000 = True; p95 login [512,592) = 3687 ms
+  WAL:       sụp ở bậc 2600 = False; sụp ở bậc 3000 = False; p95 login [512,592) = 5 ms
+  KẾT QUẢ: ỦNG HỘ: đối chứng sụp ở bậc 2600; WAL không sụp trước t = 600 và p95 login [512,592) dưới 100 ms.

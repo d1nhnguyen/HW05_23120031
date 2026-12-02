@@ -141,6 +141,8 @@ Một điều AI tìm ra mà các phiên trước bỏ sót: đợt nhiễu lặ
 | S5 | Mục 0: hồi phục "ngay trong giây đầu"; bảng mục 4: "dưới 2 giây" | Hai chỗ không thống nhất. Tính lại: p95 là 25 ms ở t = 128, 9 ms ở t = 129, 7 ms ở t = 130 | Nhỏ | Sơ suất khi tóm tắt |
 | S6 | Số lần `Connect` trên 900 ms trước t = 598: 440 | 441 | Không đáng kể | Khác cách lấy biên |
 
+**Cập nhật ngày 02/12/2026:** phần giả thuyết của S1 đã được kiểm bằng một thí nghiệm can thiệp, và theo tiêu chí ghi trước thì nó được ủng hộ: với WAL và `synchronous = NORMAL`, cùng bài Stress không sụp tới 3000 VU ([báo cáo 19](19_thi_nghiem_wal_ke_hoach.md) là kế hoạch, [báo cáo 20](20_thi_nghiem_wal_ket_qua.md) là kết quả và các giới hạn). Đoạn dưới đây được giữ như lúc viết, trước thí nghiệm.
+
 **S1 có hai mức chắc chắn khác nhau, và không được gộp làm một.**
 
 Phần chắc chắn: tiền đề của AI sai.
