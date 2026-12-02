@@ -9,8 +9,11 @@ PDF: pandoc (gfm -> html, nhúng ảnh) rồi Chrome headless in ra PDF. Trướ
 
 Zip: giữ nguyên cấu trúc thư mục của repo. Trong bản Markdown nằm trong zip, liên kết tương đối tới file có
 trong zip được giữ nguyên; liên kết tới file không có trong zip được đổi thành link đầy đủ tới repo GitHub.
-Ba file .jtl chính thức được nén gzip (mức 9, không ghi tên và giờ), không sửa nội dung.
+Ba file .jtl chính thức được nén gzip bằng `pigz -11 -n` (định dạng gzip chuẩn, giải nén bằng gunzip);
+script giải nén lại và so SHA-256 với bản thô. Ảnh PNG trong zip là bản giảm còn 128 màu, giữ nguyên tên và
+kích thước; ảnh gốc nằm ở repo. Cả hai việc này chỉ để zip nhỏ hơn 20 MB.
 """
+import hashlib
 import gzip
 import os
 import re
@@ -26,7 +29,8 @@ REPO_URL = "https://github.com/d1nhnguyen/HW05_23120031"
 MSSV, DIEM = "23120031", "089"
 ZIP_NAME = f"{MSSV}_HW05_AI_Performance_{DIEM}.zip"
 NOP = ROOT / "nop"
-LIMIT = 20 * 1024 * 1024
+LIMIT = 20_000_000   # 20 MB tính theo hệ thập phân, chặt hơn 20 MiB
+PNG_COLORS = 128
 
 MAIN_MD = ["README.md", "report/BAO_CAO_CHINH.md", "report/AI_AUDIT.md", "ai/AI_Critique.md",
            "ai/prompt_log.md", "bugs/00_danh_sach.md"]
@@ -36,11 +40,11 @@ OFFICIAL = [f"{MSSV}_{k}_20261201" for k in ("Load", "Stress", "Spike")]
 BAT_BUOC = (
     ["README.md", "README.pdf", "git_log.txt", "report", "ai", "bugs", "data", ".claude/skills/eshop-perf-test",
      "test-plans/fragment_workflow.jmx", "test-plans/fragment_lockout.jmx",
-     "evidence/hardware", "evidence/load", "evidence/stress", "evidence/spike", "evidence/bugs"]
+     "evidence/hardware", "evidence/load", "evidence/stress", "evidence/spike"]
     + [f"test-plans/{n}.jmx" for n in OFFICIAL]
     + [f"reports/{n}" for n in OFFICIAL]
 )
-PHU = ["scripts", "task3", "evidence/task3", "task2", "evidence/thi_nghiem_wal"]
+PHU = ["scripts", "task3", "task2", "evidence/task3", "evidence/bugs", "evidence/thi_nghiem_wal"]
 
 LINK = re.compile(r"(!?)\[((?:[^\]\[]|\[[^\]]*\])*)\]\(([^)\s]+)\)")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
@@ -92,10 +96,37 @@ def rewrite_links(text, md_rel, keep, files, dirs, warn):
         if fence is not None:
             out.append(line)
             continue
-        # không đụng vào phần trong dấu ` ... `
-        parts = re.split(r"(`+[^`\n]*`+)", line)
-        out.append("".join(p if p.startswith("`") else LINK.sub(sub, p) for p in parts))
+        # không đụng vào liên kết nằm TRONG một đoạn mã `...`; nhãn liên kết có chứa `...` thì vẫn xử lý
+        spans = [m.span() for m in re.finditer(r"(`+)[^`\n]*?\1", line)]
+        inside = lambda pos: any(a < pos < b for a, b in spans)
+        out.append(LINK.sub(lambda m: m.group(0) if inside(m.start()) else sub(m), line))
     return "".join(out)
+
+
+def shrink_images(text, md_dir, tmp):
+    """Ảnh nhúng vào PDF: bản JPEG rộng tối đa 900 px; ảnh quá cao được cắt thành nhiều khúc vừa trang giấy
+    để chữ trong ảnh vẫn đọc được (chỉ cắt cho PDF, file ảnh không đổi)."""
+    from PIL import Image
+    W, H = 900, 1170
+
+    def sub(m):
+        label, target = m.group(1), m.group(2)
+        src = md_dir / target
+        if re.match(r"^[a-z]+:", target) or not src.exists():
+            return m.group(0)
+        im = Image.open(src).convert("RGB")
+        if im.width > W:
+            im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+        stem = re.sub(r"[^A-Za-z0-9_.-]", "_", target)
+        n = max(1, -(-im.height // H))
+        parts = []
+        for k in range(n):
+            out = tmp / f"{stem}.{k + 1}.jpg"
+            im.crop((0, k * H, im.width, min(im.height, (k + 1) * H))).save(out, "JPEG", quality=45, optimize=True)
+            parts.append(f"![{label}" + (f" (phần {k + 1}/{n})" if n > 1 else "") + f"]({out})")
+        return "\n\n".join(parts)
+
+    return re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", sub, text)
 
 
 def build_pdf():
@@ -108,6 +139,7 @@ def build_pdf():
                              lambda r, is_img: is_img and (ROOT / r).exists(), files, dirs, warn)
         title = next((l[2:].strip() for l in text.splitlines() if l.startswith("# ")), src.stem)
         with tempfile.TemporaryDirectory() as tmp:
+            text = shrink_images(text, src.parent, Path(tmp))
             html = Path(tmp) / "doc.html"
             tmp_md = src.parent / f".{src.stem}.pdf_tmp.md"   # cùng thư mục để ảnh tương đối nhúng được
             tmp_md.write_text(text, encoding="utf-8")
@@ -138,7 +170,49 @@ def copy_item(rel):
         shutil.copy2(src, dst)
 
 
-def stage(items):
+def sha256(path_or_bytes):
+    h = hashlib.sha256()
+    if isinstance(path_or_bytes, bytes):
+        h.update(path_or_bytes)
+    else:
+        with open(path_or_bytes, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+    return h.hexdigest()
+
+
+def gzip_official(cache):
+    """Nén ba .jtl chính thức một lần, kiểm lại bằng cách giải nén và so SHA-256 với bản thô."""
+    lines = []
+    for n in OFFICIAL:
+        raw, gz = ROOT / "results" / f"{n}.jtl", cache / f"{n}.jtl.gz"
+        with gz.open("wb") as fo:
+            subprocess.run(["pigz", "-11", "-n", "-c", str(raw)], stdout=fo, check=True)
+        h_raw, h = sha256(raw), hashlib.sha256()
+        with gzip.open(gz, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        if h.hexdigest() != h_raw:
+            sys.exit(f"giải nén {gz.name} không khớp bản thô")
+        lines.append(f"{h_raw}  results/{n}.jtl  (bản thô, {raw.stat().st_size} byte; trong zip: results/{n}.jtl.gz)")
+        print(f"results/{n}.jtl.gz  {gz.stat().st_size / 1048576:.2f} MiB, giải nén khớp SHA-256 bản thô")
+    return lines
+
+
+def quantize_pngs():
+    from PIL import Image
+    import warnings
+    warnings.simplefilter("ignore")
+    n = 0
+    for f in sorted(NOP.rglob("*.png")):
+        q = Image.open(f).convert("RGB").quantize(colors=PNG_COLORS, method=Image.Quantize.MEDIANCUT,
+                                                   dither=Image.Dither.NONE)
+        q.save(f, "PNG", optimize=True)
+        n += 1
+    return n
+
+
+def stage(items, cache, sha_lines, dropped):
     if NOP.exists():
         shutil.rmtree(NOP)
     NOP.mkdir()
@@ -146,10 +220,34 @@ def stage(items):
         copy_item(rel)
     (NOP / "results").mkdir(exist_ok=True)
     for n in OFFICIAL:
-        raw = ROOT / "results" / f"{n}.jtl"
-        with raw.open("rb") as fi, (NOP / "results" / f"{n}.jtl.gz").open("wb") as fo:
-            with gzip.GzipFile(filename="", mode="wb", fileobj=fo, compresslevel=9, mtime=0) as gz:
-                shutil.copyfileobj(fi, gz)
+        shutil.copy2(cache / f"{n}.jtl.gz", NOP / "results" / f"{n}.jtl.gz")
+    n_png = quantize_pngs()
+    note = [
+        f"Bài nộp HW05 - Performance Testing - MSSV {MSSV}",
+        "",
+        f"Zip này dựng bằng scripts/dong_goi.py từ repo {REPO_URL} (nhánh main), giữ nguyên cấu trúc thư mục của repo.",
+        "",
+        "1. File .jtl",
+        "   Ba file .jtl chính thức nằm ở results/*.jtl.gz, nén gzip nguyên vẹn (gunzip để lấy lại bản thô).",
+        "   SHA-256 của bản thô:",
+        *[f"   {l}" for l in sha_lines],
+        "",
+        "2. Ảnh PNG",
+        f"   {n_png} ảnh PNG trong zip là bản giảm còn {PNG_COLORS} màu để zip nhỏ hơn 20 MB; tên file, kích thước và nội dung",
+        f"   hình không đổi. Ảnh gốc: {REPO_URL}/tree/main/evidence và {REPO_URL}/tree/main/bugs/screenshots_github",
+        "",
+        "3. Phần có trong repo nhưng không đưa vào zip (trong các file Markdown, liên kết tới chúng đã đổi thành link GitHub)",
+        *[f"   - {d}: {REPO_URL}/tree/main/{d}" for d in dropped],
+        f"   - .jtl, HTML report và ảnh của các lượt không chính thức (Baseline, Probe, Soak, Spike vượt ngưỡng, thí nghiệm WAL,",
+        f"     Load quay video): {REPO_URL}/tree/main/results , {REPO_URL}/tree/main/reports , {REPO_URL}/tree/main/evidence",
+        f"   - test plan của các lượt không chính thức: {REPO_URL}/tree/main/test-plans",
+        "",
+        "4. PDF",
+        "   Mỗi file Markdown chính có bản PDF cùng tên, cùng thư mục: README, report/BAO_CAO_CHINH, report/AI_AUDIT,",
+        "   ai/AI_Critique, ai/prompt_log, bugs/00_danh_sach.",
+        "",
+    ]
+    (NOP / "GHI_CHU_DONG_GOI.txt").write_text("\n".join(note), encoding="utf-8")
     (NOP / "LINK_REPO_VA_VIDEO.txt").write_text(
         f"Repo GitHub (public): {REPO_URL}\n"
         "Video demo (YouTube unlisted): https://youtu.be/o-azgN8YThE\n"
@@ -183,14 +281,28 @@ def build_zip():
         if not (ROOT / rel).with_suffix(".pdf").exists():
             sys.exit(f"chưa có PDF của {rel}; chạy 'pdf' trước")
     phu, dropped = list(PHU), []
-    while True:
-        warn, n_abs = stage(BAT_BUOC + phu)
+    cache = Path(tempfile.mkdtemp(prefix="hw05_gz_"))
+    sha_lines = gzip_official(cache)
+    # Thêm lần lượt từng mục phụ theo thứ tự ưu tiên; mục nào làm zip vượt giới hạn thì bỏ mục đó
+    chosen = []
+    for cand in [None] + phu:
+        trial = chosen + ([cand] if cand else [])
+        rest = [x for x in phu if x not in trial]
+        warn, n_abs = stage(BAT_BUOC + trial, cache, sha_lines, rest)
         out = make_zip()
         size = out.stat().st_size
-        if size < LIMIT or not phu:
-            break
-        dropped.append(phu.pop())
-    print(f"{out.name}: {size} byte = {size / 1024 / 1024:.2f} MB ({'đạt' if size < LIMIT else 'VƯỢT'} giới hạn 20 MB)")
+        if cand is None:
+            if size >= LIMIT:
+                break
+        elif size < LIMIT:
+            chosen = trial
+    dropped = [x for x in phu if x not in chosen]
+    warn, n_abs = stage(BAT_BUOC + chosen, cache, sha_lines, dropped)
+    out = make_zip()
+    size = out.stat().st_size
+    shutil.rmtree(cache)
+    print(f"{out.name}: {size} byte = {size / 1e6:.2f} MB = {size / 1048576:.2f} MiB "
+          f"({'đạt' if size < LIMIT else 'VƯỢT'} giới hạn 20 MB)")
     print(f"số file Markdown có liên kết được đổi sang link GitHub: {n_abs}")
     print("đã bỏ khỏi zip (nhóm phụ):", ", ".join(dropped) if dropped else "không")
     for w in warn:

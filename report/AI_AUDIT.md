@@ -1,5 +1,6 @@
 # AI Audit Report – HW05 Performance Testing (23120031)
 
+- **Repo bài làm (public):** https://github.com/d1nhnguyen/HW05_23120031
 - **Phạm vi:** mọi việc AI đã làm trong bài, ai làm bước nào, các lỗi của AI đã được ghi lại trong repo, và các hành động AI thực hiện ra ngoài repo.
 - **Ai viết file này:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) soạn theo prompt do phiên AI rà soát soạn và sinh viên duyệt. Phiên executor chỉ biết chắc việc của chính nó; việc của hai phiên kia được ghi theo log phiên (với phiên Task 2) và theo lời sinh viên chuyển tới (với phiên rà soát). Chỗ nào không kiểm được thì ghi **chưa kiểm**. Ngày 02/12/2026 các mục "chưa kiểm" đã được điền: ba mục theo nội dung do phiên AI rà soát soạn và sinh viên duyệt (các prompt, việc chạy bằng pin, lỗi khác của phiên rà soát), hai mục theo câu trả lời trực tiếp của sinh viên (không dùng công cụ AI khác; giữ 7 ảnh).
 - **Quy ước về tác giả** (sinh viên đặt ngày 02/12/2026): nội dung sinh viên dán sang một phiên AI mặc định là "AI soạn, sinh viên rà soát và duyệt"; chỉ ghi "sinh viên viết" hoặc "sinh viên sửa" khi sinh viên nói rõ.

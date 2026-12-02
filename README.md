@@ -2,6 +2,8 @@
 
 Kiểm thử hiệu năng backend API của EShop ([ttbhanh/eshop-sut](https://github.com/ttbhanh/eshop-sut)) bằng **Apache JMeter**.
 
+**Repo bài làm (public):** https://github.com/d1nhnguyen/HW05_23120031 — chứa đầy đủ Task 1 (Load / Stress / Spike), Task 2, Task 3 và Agent Skill, kể cả các lượt chạy bổ sung không đưa vào file zip nộp bài.
+
 ## Workflow được phân công (lựa chọn 1)
 
 Đăng nhập → tìm kiếm sản phẩm → xem chi tiết → thêm vào giỏ → đặt hàng
