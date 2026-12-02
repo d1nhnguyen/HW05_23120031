@@ -21,3 +21,7 @@ TODO_thu_cong.md
 # File tạm do task2/ra_soat/do_sqlite.js sinh ra khi chạy
 /task2/ra_soat/bench_*.sqlite*
 __pycache__/
+
+# Thư mục dựng bài nộp và file zip (dựng lại bằng scripts/dong_goi.py zip)
+/nop/
+/*.zip

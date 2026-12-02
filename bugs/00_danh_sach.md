@@ -61,3 +61,27 @@ Không ứng viên nào bị loại vì không tái hiện được.
 
 1. (Tùy chọn) Bình luận vào #34, #5, #4, #54 theo cột "Điều mới" ở mục 2; chưa làm.
 2. Ghi việc Claude tạo issue vào AI Audit Report.
+
+## 6. Ảnh chụp trang GitHub Issues
+
+Chụp ngày 02/12/2026 từ `github.com/d1nhnguyen/eshop-sut`; file gốc ở [`screenshots_github/`](screenshots_github/).
+
+**Danh sách issue lọc theo nhãn `HW05`:**
+
+![Danh sách issue nhãn HW05](screenshots_github/danh_sach_nhan_HW05.png)
+
+**Issue #116 (BUG-70):**
+
+![Issue #116](screenshots_github/issue_116.png)
+
+**Issue #117 (BUG-71):**
+
+![Issue #117](screenshots_github/issue_117.png)
+
+**Issue #118 (BUG-72):**
+
+![Issue #118](screenshots_github/issue_118.png)
+
+**Issue #119 (BUG-73):**
+
+![Issue #119](screenshots_github/issue_119.png)

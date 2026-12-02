@@ -29,7 +29,7 @@ Backend chạy tại `http://localhost:3000`.
 | `task3/` | Script đo độ lệch và thử quy tắc, script so cặp A/B, flow chart, workflow minh họa |
 | `.claude/skills/eshop-perf-test/` | Agent Skill (chưa chạy thử) |
 | `ai/` | `AI_Critique.md` (phiên AI rà soát soạn, sinh viên duyệt); `prompt_log.md`, nhật ký từng tương tác AI xuất từ log ba phiên. AI Audit nằm ở `report/AI_AUDIT.md` |
-| `pdf/` | Bản PDF của báo cáo chính, AI Audit, AI Critique, nhật ký tương tác AI, danh sách bug và README (xuất bằng `scripts/build_pdf.sh`) |
+| `*.pdf` | Bản PDF cùng tên, nằm cạnh sáu file Markdown chính: `README`, `report/BAO_CAO_CHINH`, `report/AI_AUDIT`, `ai/AI_Critique`, `ai/prompt_log`, `bugs/00_danh_sach` (xuất bằng `scripts/dong_goi.py pdf`) |
 | `bugs/` | Bug report và ảnh chụp GitHub Issues |
 | `scripts/` | Script bật/reset SUT, reset lockout, chạy JMeter |
 | `git_log.txt` | Git commit log, xuất bằng `git log --graph --all --stat` |
