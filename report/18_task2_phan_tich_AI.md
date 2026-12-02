@@ -240,7 +240,7 @@ Chép từ `ra_soat.md`:
 
 ## 10. Bản rà soát đã được sửa những gì
 
-`ra_soat.md` trong repo là bản thứ ba. Hai lần sửa đều xảy ra ngày 02/12/2026, sau khi **phiên executor** (phiên AI viết các báo cáo 00–17 và báo cáo này) đối chiếu bản rà soát với dữ liệu trong repo lúc đưa nó vào. Phiên executor chỉ nêu chỗ không khớp; nội dung sửa do người viết bản rà soát quyết định, và file được chép lại nguyên văn sau mỗi lần sửa.
+`ra_soat.md` trong repo là bản thứ ba. Hai lần sửa đều xảy ra ngày 02/12/2026, sau khi **phiên executor** (phiên AI viết các báo cáo 00–17 và báo cáo này) đối chiếu bản rà soát với dữ liệu trong repo lúc đưa nó vào. Phiên executor chỉ nêu chỗ không khớp; nội dung sửa do bên viết bản rà soát quyết định, và file được chép lại nguyên văn sau mỗi lần sửa.
 
 | Lần | Chỗ sửa | Bản trước ghi | Bản hiện tại ghi | Phát hiện bằng cách nào |
 |---|---|---|---|---|
@@ -254,7 +254,7 @@ Chép từ `ra_soat.md`:
 
 Cùng đợt đối chiếu này, chiều ngược lại cũng xảy ra: bản rà soát chỉ ra câu sai về chu kỳ gửi lại SYN trong báo cáo 14 và báo cáo 04 của phiên executor (mục 8.2); hai báo cáo đó đã được sửa.
 
-Điều rút ra cho AI Audit: bản rà soát do người kiểm cũng có lỗi số liệu, và chỉ lộ ra khi mỗi con số phải đi kèm một file tính lại được.
+Điều rút ra cho AI Audit: bản rà soát cũng có lỗi số liệu, và chúng chỉ lộ ra khi mỗi con số phải đi kèm một file tính lại được. Báo cáo này không ghi ai (người hay phiên AI nào) viết bản rà soát, vì phiên executor không có thông tin đó; sinh viên cần tự điền vào AI Audit.
 
 ## 11. File
 
