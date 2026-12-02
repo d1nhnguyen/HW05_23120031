@@ -14,7 +14,7 @@ Cả ba phiên là Claude Code, model `claude-fable-5-2`. Thời gian lấy từ
 | **Rà soát** | `9678d568-ad82-4f09-86df-41b7e2be214e` | 30/11/2026 11:33 → 02/12/2026 (còn tiếp diễn) | 103 tính tới 10:35 ngày 02/12 | `~/study/Homeworks` | Repo bài làm, mã nguồn SUT (theo lời sinh viên và theo nội dung nó soạn; phiên executor không đọc log của phiên này) |
 | **Phân tích Task 2** | `011c9f54-5aec-4013-984f-51baef93521a` | 02/12/2026 01:35 → 01:43 | 1 | `~/hw05_task2_input` | Chỉ 3 `.jtl`, 3 `statistics.json`, 3 plan, 2 fragment. Không thấy repo, mã nguồn backend, số liệu tài nguyên |
 
-Công cụ AI khác (ChatGPT, Gemini, Copilot…): **không có.** Sinh viên trả lời trực tiếp cho phiên executor ngày 02/12/2026: "không có công cụ AI khác". Phiên executor cũng không thấy dấu vết nào trong repo.
+Công cụ AI khác để soạn nội dung (ChatGPT, Gemini, Copilot…): **không có.** (Phiên R có dùng faster-whisper, một mô hình nhận dạng giọng nói, để căn thời gian lời thuyết minh khi ghép video; xem mục 2.) Sinh viên trả lời trực tiếp cho phiên executor ngày 02/12/2026: "không có công cụ AI khác". Phiên executor cũng không thấy dấu vết nào trong repo.
 
 ## 2. Ai làm gì theo từng bước
 
@@ -45,11 +45,22 @@ Ký hiệu: **E** = phiên executor; **R** = phiên rà soát; **T2** = phiên p
 | Task 3 | `report/21`, `task3/` | **R soạn**, SV duyệt | E viết script, thử quy tắc, viết báo cáo, vẽ flow chart | Đồng ý với chín khuyến nghị của R ở mục 9 |
 | Agent Skill | `.claude/skills/eshop-perf-test/`, `report/22` | **R soạn**, SV duyệt | E viết; **chưa chạy thử** | Duyệt |
 | Báo cáo chính, file này, README | `report/BAO_CAO_CHINH.md`, `report/AI_AUDIT.md` | **R soạn**, SV duyệt | E ghép từ các báo cáo từng bước | Rà soát và duyệt AI Critique do phiên R soạn (mục 7); điền link video và điểm tự chấm |
+| Hai lượt Load quay video | `results/23120031_Load_Video*_20261202.*` | **R soạn**, SV duyệt | **SV tự chạy** và quay; E kiểm lại số liệu từ `.jtl`, viết đoạn so sánh trong báo cáo chính | Chạy, quay |
 | AI Critique | `ai/AI_Critique.md` | | **R** soạn | Rà soát và duyệt, không sửa chữ |
 
-**Các lượt chạy đủ tải do sinh viên tự bấm:** Load, Stress, Spike chính thức; Spike vượt ngưỡng (hai lần: pin và cắm sạc); Soak 1500 VU (hai lần); Soak 2000 VU; Stress đối chứng và Stress WAL. Tổng cộng 10 lượt. **Phiên executor tự chạy:** 19 lượt dò ngắn ngày 30/11, các lượt thu nhỏ 1/20, baseline, hai lượt thử 75 VU, và các lệnh `curl` tái hiện bug.
+**Các lượt chạy đủ tải do sinh viên tự bấm:** Load, Stress, Spike chính thức; Spike vượt ngưỡng (hai lần: pin và cắm sạc); Soak 1500 VU (hai lần); Soak 2000 VU; Stress đối chứng và Stress WAL; hai lượt Load quay video ngày 02/12. Tổng cộng 12 lượt. **Phiên executor tự chạy:** 19 lượt dò ngắn ngày 30/11, các lượt thu nhỏ 1/20, baseline, hai lượt thử 75 VU, và các lệnh `curl` tái hiện bug.
 
-**Video demo có lời thuyết minh của sinh viên:** phiên executor không tham gia; link ở README.
+**Video demo** (https://youtu.be/o-azgN8YThE, 27 phút 54 giây), theo nội dung do phiên R soạn và SV duyệt:
+
+| Việc | Ai làm |
+|---|---|
+| Quay màn hình ba lượt chạy (Spike chính thức 01/12; Stress đối chứng 02/12; Load quay lại 02/12) | SV |
+| Soạn kịch bản thuyết minh | **Phiên R** |
+| Đọc thuyết minh bằng giọng của mình, thu bằng điện thoại | **SV** |
+| Ghép lời vào hình bằng `ffmpeg`; dùng nhận dạng giọng nói (faster-whisper) để xác định vị trí từng câu | **Phiên R** |
+| Tải lên YouTube | Chưa được cho biết ai làm |
+
+Hình giữ nguyên tốc độ. Phần Stress và Load của video không phải lượt chính thức (xem báo cáo chính, mục 3.8). Phiên E không tham gia làm video và chưa xem video; faster-whisper là công cụ nhận dạng giọng nói do phiên R dùng để căn thời gian, không dùng để tạo giọng đọc.
 
 ## 3. Lỗi của AI đã được ghi lại trong repo
 
@@ -120,7 +131,7 @@ Nguyên nhân chung: phiên executor suy ra "sinh viên viết" từ việc sinh
 
 ## 6. Những gì AI không làm
 
-- Không bấm chạy lượt đủ tải nào trong 10 lượt ở mục 2.
+- Không bấm chạy lượt đủ tải nào trong 12 lượt ở mục 2.
 - Không sửa, lọc hay cắt file `.jtl` nào; SHA-256 của `.jtl` được ghi trước và sau khi phân tích trong từng báo cáo kết quả.
 - Không quay video, không chụp ảnh màn hình lúc chạy, không viết lời thuyết minh.
 - Không chọn workflow, công cụ, hay tham số cuối cùng của các kịch bản; E đề xuất, SV duyệt.

@@ -71,7 +71,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Thí nghiệm WAL kiểm giả thuyết S1 của Task 2: kế hoạch, tiêu chí bác bỏ, dự đoán (commit trước khi chạy) | [report/19_thi_nghiem_wal_ke_hoach.md](report/19_thi_nghiem_wal_ke_hoach.md) |
 | Thí nghiệm WAL: kết quả (giả thuyết được ủng hộ: bản WAL không sụp tới 3000 VU) | [report/20_thi_nghiem_wal_ket_qua.md](report/20_thi_nghiem_wal_ket_qua.md) |
 | Task 3: đề xuất mô hình kiểm thử hiệu năng liên tục, ngưỡng rút từ dữ liệu các lượt đã chạy | [report/21_task3_kiem_thu_hieu_nang_lien_tuc.md](report/21_task3_kiem_thu_hieu_nang_lien_tuc.md) |
-| Agent Skill kiểm thử hiệu năng cho một nhóm endpoint (chưa chạy thử, chưa có video demo) | [report/22_agent_skill.md](report/22_agent_skill.md) |
+| Agent Skill kiểm thử hiệu năng cho một nhóm endpoint (chưa chạy thử, không có video demo) | [report/22_agent_skill.md](report/22_agent_skill.md) |
 | Lỗi và vấn đề hiệu năng: 4 issue mới (#116 tới #119), 5 lỗi đã có issue, 13 quan sát | [bugs/00_danh_sach.md](bugs/00_danh_sach.md) |
 
 ## Test summary
@@ -84,7 +84,7 @@ Báo cáo chính: [report/BAO_CAO_CHINH.md](report/BAO_CAO_CHINH.md). AI Audit: 
 | Nhóm endpoint đã phủ | Cả ba nhóm của workflow 1, trong mọi kịch bản: Auth-heavy (`POST /api/login`, kèm nhánh đăng nhập sai để phủ khóa tài khoản), Read-heavy (`GET /api/products?search=`, `GET /api/products/:id`), Transactional (`POST /api/cart`, `POST /api/checkout`) |
 | Ngưỡng endurance (RPS ổn định tối đa, trần bộ nhớ) | **Đầu dưới, đã chứng minh:** 2000 VU, 996,4 request/giây, giữ 15 phút, 0 lỗi trên 958 000 mẫu, không phút nào chạm tiêu chí gãy (Soak bổ sung 01/12/2026, cắm sạc, [báo cáo 17](report/17_ket_qua_soak_2000VU.md)); ở mức này p95 login là 45 ms, đã vượt ngưỡng "suy giảm" 25 ms, và có hai đợt login chậm ngắn (max 1029 ms). Trước đó: 1500 VU, 748,6 request/giây, 15 phút, 0 lỗi, p95 mọi bước ≤ 22 ms ([báo cáo 15](report/15_ket_qua_soak.md)). **Đầu trên, đã thấy gãy:** 2600 VU, p95 login ≥ 1 giây ở Stress bậc 5 (1033 ms, [báo cáo 09](report/09_ket_qua_stress.md)) và ở Spike vượt ngưỡng (3808 ms, [báo cáo 14](report/14_ket_qua_spike_vuot_nguong_cam_sac.md)). Khoảng 2200–2400 VU chưa có bài soak. **Bộ nhớ:** RSS của backend lên 283 MB ở cuối lượt 2000 VU và vẫn tăng khoảng 8 MB/phút; chưa thấy trần. Sau khi hết tải RSS về khoảng 100 MB. Mỗi mức tải chỉ có một lượt soak |
 | Số bug / performance issue | **4 issue mới** trên `d1nhnguyen/eshop-sut`, nhãn `HW05`: [#116](https://github.com/d1nhnguyen/eshop-sut/issues/116) BUG-70 (SEC-01, mật khẩu dạng rõ), [#117](https://github.com/d1nhnguyen/eshop-sut/issues/117) BUG-71 (SEC-05, SQL injection ở tìm kiếm), [#118](https://github.com/d1nhnguyen/eshop-sut/issues/118) BUG-72 (FR-12, API sản phẩm không cần token), [#119](https://github.com/d1nhnguyen/eshop-sut/issues/119) BUG-73 (PERF, quá tải từ 2600 VU). 5 lỗi khác đã tái hiện nhưng đã có issue từ bài trước (#33/#34, #5, #4, #54, #20) nên không tạo lại. 13 quan sát không xếp là lỗi. Chi tiết và ảnh chụp trang issue: [bugs/00_danh_sach.md](bugs/00_danh_sach.md) |
-| Video demo (YouTube unlisted) | `<LINK_VIDEO>` |
+| Video demo (YouTube unlisted) | https://youtu.be/o-azgN8YThE (27 phút 54 giây). Gồm Spike (lượt chính thức 01/12), Stress (lượt đối chứng 02/12, cùng plan; lượt chính thức không được quay) và Load (lượt quay lại 02/12, cùng plan). Thuyết minh bằng giọng sinh viên; kịch bản và việc ghép lời do phiên AI rà soát làm ([AI Audit](report/AI_AUDIT.md), mục 2). **Agent Skill không có video demo** |
 
 ## Bảng tự đánh giá
 

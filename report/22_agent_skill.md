@@ -1,7 +1,7 @@
 # Agent Skill: kiểm thử hiệu năng cho một nhóm endpoint của EShop
 
 - **File:** [`.claude/skills/eshop-perf-test/SKILL.md`](../.claude/skills/eshop-perf-test/SKILL.md), 114 dòng.
-- **Trạng thái: CHƯA CHẠY THỬ.** Skill chưa được dùng trên nhóm endpoint nào, kể cả nhóm của bài này (nó được viết sau khi bài đã làm xong, từ chính quy trình của bài). **Chưa có video demo.**
+- **Trạng thái: CHƯA CHẠY THỬ.** Skill chưa được dùng trên nhóm endpoint nào, kể cả nhóm của bài này (nó được viết sau khi bài đã làm xong, từ chính quy trình của bài). **Không có video demo.**
 - **Ai viết:** phiên executor (Claude Code, session `bfeefbea-0d4e-4976-b89f-e5037f552cdf`) soạn theo prompt do phiên AI rà soát soạn và sinh viên duyệt.
 
 ## 1. Skill làm gì
@@ -46,10 +46,10 @@ rồi nêu nhóm endpoint, ví dụ: "kiểm thử hiệu năng cho nhóm quản
 
 | Nội dung | Tình trạng |
 |---|---|
-| Skill có được Claude Code nạp đúng từ đường dẫn này không | **Chưa kiểm.** File có phần đầu `name` và `description` theo định dạng skill; chưa mở phiên mới để thử |
+| Skill có được Claude Code nạp đúng từ đường dẫn này không | **Có, ở mức được liệt kê:** ngày 02/12/2026 phiên executor thấy `eshop-perf-test` xuất hiện trong danh sách skill khả dụng của phiên, kèm đúng phần mô tả. Skill **chưa được gọi** lần nào |
 | Skill có dẫn tới kết quả đúng trên một nhóm endpoint khác không | **Chưa dùng thử trên nhóm endpoint nào** |
 | Các bước 2 và 3 cho endpoint không thuộc workflow của bài | Chưa thử. `seed.py`, các file CSV và hai fragment hiện chỉ phục vụ workflow login → checkout; nhóm endpoint khác cần fragment và dữ liệu mới, skill chỉ nói phải làm, không làm sẵn |
-| Video demo skill | **Chưa có** |
+| Video demo skill | **Không có** |
 | Đánh giá của người dùng về skill | Chưa có |
 
 ## 4. Giới hạn biết trước

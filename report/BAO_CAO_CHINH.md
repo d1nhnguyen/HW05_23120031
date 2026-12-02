@@ -4,7 +4,7 @@
 - **SUT:** backend EShop (Node.js + Express + SQLite), `d1nhnguyen/eshop-sut` commit `85af3ba`, chạy local ở cổng 3000.
 - **Workflow được phân công (lựa chọn 1):** đăng nhập → tìm kiếm → xem chi tiết → thêm vào giỏ → đặt hàng.
 - **Công cụ:** Apache JMeter 5.6.3, chế độ dòng lệnh, **không dùng plugin**.
-- **Video demo (YouTube unlisted):** `<LINK_VIDEO>`
+- **Video demo (YouTube unlisted):** https://youtu.be/o-azgN8YThE (27 phút 54 giây; xem mục 3.8 để biết video quay lượt chạy nào)
 - **Báo cáo này ghép từ 23 báo cáo từng bước** (`report/00` tới `report/22`). Mỗi con số ở đây có nguồn ở báo cáo được dẫn, và ở đó có lệnh để tính lại từ `.jtl` thô. Ai làm gì trong bài: [AI_AUDIT.md](AI_AUDIT.md).
 
 ## 1. Tóm tắt
@@ -63,6 +63,18 @@ Tiêu chí, khai trước khi chạy ([04](04_do_diem_gay.md) mục 1.3): **suy 
 
 Nguồn: [08](08_ket_qua_load.md). Hệ thống không làm chậm vòng lặp của người dùng ở mức này.
 
+**Lượt Load quay video, 02/12/2026.** Lượt chính thức ngày 01/12 chỉ có ảnh chụp, nên plan Load được chạy lại (không sửa plan) để quay video. Có hai lượt: lượt đầu hợp lệ nhưng hình trong video bị đen do OBS; lượt thứ hai (`Video2`) là lượt xuất hiện trong video demo. Cả hai có phần mềm quay màn hình chạy; lượt chính thức thì không.
+
+| | Chính thức 01/12 | `Load_Video` 02/12 (hình bị đen) | `Load_Video2` 02/12 (trong video) |
+|---|---|---|---|
+| Mẫu / lỗi | 179 979 / 0 | 180 018 / 0 | 179 717 / 0 |
+| Throughput khi giữ tải (request/giây) | 498,9 | 499,1 | 498,0 |
+| p95 login / search / chi tiết / cart / checkout (ms) | 23 / 21 / 22 / 5 / 28 | 28 / 26 / 26 / 5 / 31 | 26 / 24 / 25 / 5 / 30 |
+| Đơn trong DB so với checkout thành công | Bằng nhau | 35 515 = 35 515 | 35 473 = 35 473 |
+| Hình dạng tải | Khớp thiết kế | Khớp thiết kế | Khớp thiết kế |
+
+Cùng cách tính với báo cáo 08 (cửa sổ giây 120–420, mốc `Running the test!`, nearest-rank). Theo cách tính của báo cáo 18 (cửa sổ `[122, 418)`, mốc mẫu đầu, nội suy), lượt `Video2` cho 25 / 23 / 24 / 5 / 29 ms. Hai lượt quay video có p95 cao hơn lượt chính thức 1,07–1,24 lần ở bốn endpoint, nằm trong độ lệch 1,12–1,33 lần đã đo giữa các lượt cùng code ở 1000 VU (báo cáo 21, mục 4.1); **lượt chính thức vẫn là lượt 01/12.** File: `results/23120031_Load_Video_20261202.*`, `results/23120031_Load_Video2_20261202.*`.
+
 ### 3.3 Stress (1000 → 3000 VU), 01/12/2026
 
 | Bậc | Request/giây | p95 login | p95 checkout | Lỗi | Kết luận |
@@ -120,6 +132,20 @@ Hai đầu không cùng loại bằng chứng: đầu dưới là 15 phút giữ
 ### 3.7 Hai lượt hỏng vì chạy bằng pin
 
 Hai lượt bổ sung ngày 01/12 vô tình chạy khi máy không cắm sạc ([12](12_ket_qua_spike_vuot_nguong.md), [13](13_ket_qua_soak_pin.md)). Kết quả được giữ nguyên, đổi tên thêm hậu tố `_pin`, và chạy lại khi cắm sạc. Cùng 1500 VU: p95 login 2693 ms khi dùng pin, 21 ms khi cắm sạc. Từ đó `run_scenario.sh` dừng nếu máy không cắm sạc.
+
+### 3.8 Video demo
+
+https://youtu.be/o-azgN8YThE, một video dài 27 phút 54 giây, hình giữ nguyên tốc độ, gồm ba phần:
+
+| Phần | Lượt chạy được quay | Có phải lượt chính thức? | Số liệu của lượt đó ở |
+|---|---|---|---|
+| Spike | Lượt chính thức 01/12 | **Có** | Mục 3.4, [báo cáo 10](10_ket_qua_spike.md) |
+| Stress | **Lượt đối chứng 02/12**, cùng plan | **Không.** Lượt Stress chính thức 01/12 không được quay video | [Báo cáo 20](20_thi_nghiem_wal_ket_qua.md): sụp từ giây 517, p95 login ở bậc 2600 là 3687 ms, 46 lỗi. Xấu hơn lượt chính thức ở mục 3.3 |
+| Load | **Lượt quay lại 02/12** (`Load_Video2`), cùng plan | **Không** | Bảng ngay dưới mục 3.2 |
+
+Người xem video vì vậy sẽ thấy ở phần Stress và Load các con số khác với lượt chính thức trong báo cáo này; chúng thuộc các lượt ghi ở bảng trên.
+
+Cách làm video (theo nội dung do phiên AI rà soát soạn, sinh viên duyệt): kịch bản thuyết minh do phiên AI rà soát soạn; **sinh viên đọc bằng giọng của mình**, thu bằng điện thoại; phiên AI rà soát ghép lời vào hình bằng `ffmpeg`, dùng nhận dạng giọng nói (faster-whisper) để xác định vị trí từng câu. Phiên executor không tham gia làm video và chưa xem video.
 
 ## 4. Nguyên nhân gãy: thí nghiệm WAL
 
@@ -193,7 +219,7 @@ Năm lỗi khác được tái hiện ở tầng API nhưng đã có issue từ 
 
 ## 8. Agent Skill
 
-[`.claude/skills/eshop-perf-test/SKILL.md`](../.claude/skills/eshop-perf-test/SKILL.md) đóng gói quy trình của bài cho một nhóm endpoint bất kỳ của EShop, trỏ tới các script có sẵn. **Skill chưa được chạy thử trên nhóm endpoint nào và chưa có video demo** ([22](22_agent_skill.md)).
+[`.claude/skills/eshop-perf-test/SKILL.md`](../.claude/skills/eshop-perf-test/SKILL.md) đóng gói quy trình của bài cho một nhóm endpoint bất kỳ của EShop, trỏ tới các script có sẵn. **Skill chưa được chạy thử trên nhóm endpoint nào và không có video demo** ([22](22_agent_skill.md)).
 
 ## 9. Giới hạn chung và việc chưa làm
 
@@ -206,7 +232,7 @@ Năm lỗi khác được tái hiện ở tầng API nhưng đã có issue từ 
 | Điểm gãy của bản WAL | Chưa biết; plan dừng ở 3000 VU |
 | RSS khi giữ tải lâu hơn 15 phút | Chưa biết |
 | Ảnh report view Graph Results của plan Soak | Chưa có |
-| Agent Skill | Chưa chạy thử, chưa có video demo |
+| Agent Skill | Chưa chạy thử; **không có video demo** |
 | Video của hai lượt chạy bằng pin | Đã bị xóa nhầm; còn các khung hình đã cắt |
 
 ## 10. Danh mục báo cáo từng bước
