@@ -1,19 +1,25 @@
 flowchart TD
     A["Commit hoặc pull request<br/>vào repo SUT"] --> B{"Có đổi file trong<br/>backend/server.js, backend/database.js,<br/>backend/package.json, package-lock.json?"}
     B -- "Không: chỉ tài liệu,<br/>frontend, ảnh" --> Z0["Không chạy test hiệu năng<br/>Ghi 'bỏ qua' vào PR"]
-    B -- "Có" --> C["Tầng 1: lượt ngắn<br/>1000 VU, ramp 30 s, giữ 90 s"]
-    S["Lịch hằng đêm trên nhánh chính<br/>hoặc gắn nhãn 'perf-full'"] --> T2["Tầng 2: Load + Stress + Spike<br/>hằng tuần thêm Soak 15 phút"]
-    C --> D{"Lượt chạy hợp lệ?<br/>cắm sạc, epp đúng, CPU tiến trình khác<br/>dưới ngưỡng, hình dạng tải khớp"}
-    D -- "Không" --> D1["Đánh dấu KHÔNG HỢP LỆ<br/>chạy lại, tối đa 2 lần<br/>không tính là hồi quy"]
+    B -- "Có" --> C["Tầng 1: cặp A/B cùng phiên, trên máy đo riêng<br/>lượt A = commit baseline, lượt B = commit ứng viên<br/>mỗi lượt 1000 VU, ramp 30 s, giữ 90 s"]
+    B -- "Có, và database.js đổi" --> T2
+    S["Lịch hằng đêm trên nhánh chính"] --> T2["Tầng 2: Load + Stress + Spike<br/>hằng tuần thêm Soak 15 phút"]
+    C --> D{"Cả hai lượt hợp lệ?<br/>cắm sạc, epp đúng, CPU tiến trình khác<br/>không quá 0,7 lõi, số thread đúng thiết kế"}
+    D -- "Không" --> D1["Đánh dấu KHÔNG HỢP LỆ<br/>chạy lại cặp A/B, tối đa 2 lần<br/>không tính là hồi quy"]
     D1 --> C
     D -- "Có" --> E{"Có lỗi, hoặc số đơn trong DB<br/>khác số checkout thành công,<br/>hoặc throughput dưới 99% lý tưởng?"}
-    E -- "Có" --> F["BÁO HỎNG<br/>chặn merge"]
-    E -- "Không" --> G["Tính p95 từng endpoint từ .jtl thô<br/>cửa sổ giữ tải, bỏ ramp-up<br/>KHÔNG dùng số của HTML report"]
-    G --> H{"Có endpoint nào<br/>p95 vượt ngưỡng<br/>so với baseline?"}
-    H -- "Không" --> OK["ĐẠT<br/>lưu p95 và .jtl.gz<br/>cập nhật dải baseline nếu ở nhánh chính"]
-    H -- "Có" --> I["Nghi hồi quy: chạy cặp A/B cùng phiên<br/>commit baseline rồi commit ứng viên,<br/>cùng máy, cách nhau đủ để máy nguội"]
-    I --> J{"Ở cặp A/B, ứng viên<br/>vẫn vượt ngưỡng?"}
-    J -- "Không" --> FA["Ghi nhận BÁO ĐỘNG GIẢ<br/>kèm điều kiện máy của hai lượt<br/>ĐẠT"]
-    J -- "Có" --> R["BÁO HỒI QUY p95<br/>bình luận vào PR: endpoint, p95 trước và sau,<br/>đường dẫn .jtl và điều kiện máy"]
-    T2 --> T3["So từng kịch bản với lượt đầy đủ gần nhất<br/>bậc từ 2200 VU trở lên: chỉ ghi xu hướng,<br/>không dùng để chặn"]
+    E -- "Có" --> F["BÁO HỎNG trên PR"]
+    E -- "Không" --> G["Tính p95 từng endpoint từ .jtl thô<br/>cửa sổ giây 32 tới 118, bỏ ramp-up<br/>KHÔNG dùng số của HTML report"]
+    G --> H{"So B với A, quy tắc Q0:<br/>p95 lệch từ 1,5 lần<br/>và từ 10 ms?"}
+    H -- "Không lệch" --> OK["ĐẠT<br/>lưu bảng p95 lâu dài<br/>giữ .jtl nén 30 ngày"]
+    H -- "B nhanh lên" --> IMP["THÔNG BÁO CẢI THIỆN trên PR<br/>sau khi merge: cập nhật<br/>số tham chiếu của nhánh chính"]
+    IMP --> OK
+    H -- "B chậm đi" --> K{"Có endpoint chậm đi<br/>từ 10 lần trở lên?"}
+    K -- "Có" --> R["CẢNH BÁO HỒI QUY p95 trên PR<br/>không chặn merge<br/>ghi endpoint, p95 của A và B,<br/>đường dẫn .jtl, điều kiện máy"]
+    K -- "Không" --> I["Chạy cặp A/B thứ hai<br/>để xác nhận"]
+    I --> J{"Ở cặp thứ hai,<br/>B vẫn chậm đi theo Q0?"}
+    J -- "Có" --> R
+    J -- "Không" --> FA["Ghi nhận BÁO ĐỘNG GIẢ<br/>kèm điều kiện máy của bốn lượt"]
+    FA --> OK
+    T2 --> T3["So từng kịch bản với lượt đầy đủ gần nhất<br/>bậc từ 2200 VU trở lên: chỉ ghi xu hướng,<br/>không dùng để cảnh báo hay chặn"]
     T3 --> OK

@@ -1,7 +1,10 @@
 # MINH HỌA cho report/21. CHƯA TỪNG CHẠY. Không nằm trong .github/workflows nên GitHub không kích hoạt nó,
 # và không có file nào được thêm vào repo d1nhnguyen/eshop-sut.
-# Giả định: một máy riêng đăng ký làm self-hosted runner (nhãn "perf"), đã cài JMeter 5.6.3, Node, Python 3,
-# và đã checkout repo test (scripts/, test-plans/, data/) cạnh mã nguồn SUT.
+# Theo các lựa chọn của sinh viên ở report/21, mục 9: máy đo riêng, tầng 1 là cặp A/B cùng phiên,
+# vượt ngưỡng chỉ cảnh báo (không chặn merge), tầng 2 chạy mỗi đêm và ngay khi database.js đổi.
+# Giả định: một máy riêng đăng ký làm self-hosted runner (nhãn "perf"), đã cài JMeter 5.6.3, Node, Python 3.
+# task3/so_baseline.py ĐÃ được viết và chạy thử trên dữ liệu của repo (task3/so_baseline.out.txt);
+# các bước còn lại của file này chưa từng chạy.
 name: perf
 
 on:
@@ -26,32 +29,49 @@ jobs:
   tier1:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: [self-hosted, perf]
-    timeout-minutes: 20
+    timeout-minutes: 60
+    continue-on-error: true     # chỉ cảnh báo: job này không chặn merge
     steps:
       - uses: actions/checkout@v4
-        with: { path: sut }
+        with: { path: sut_B }                                   # commit ứng viên
+      - uses: actions/checkout@v4
+        with: { path: sut_A, ref: "${{ github.event.pull_request.base.sha || github.event.before }}" }   # commit baseline
       - uses: actions/checkout@v4
         with: { repository: d1nhnguyen/HW05_23120031, path: perf }
-      - name: Lượt ngắn 1000 VU (ramp 30 s, giữ 90 s)
+      - name: Cặp A/B, mỗi lượt 1000 VU (ramp 30 s, giữ 90 s); tối đa hai cặp
         working-directory: perf
         run: |
-          SUT_DIR="$GITHUB_WORKSPACE/sut" scripts/run_scenario.sh 23120031_Soak_20261201 \
-            "out/tier1_${GITHUB_SHA}" -Jvu=1000 -Jramp=30 -Jduration=120
-      - name: Kiểm hợp lệ, so p95 với baseline, quyết định
-        working-directory: perf
-        run: |
-          # so_baseline.py là script CHƯA VIẾT: đọc out/tier1_*.jtl, tính p95 cửa sổ [32, 118),
-          # so với dải baseline lưu trên runner, thoát 0 = đạt, 1 = hồi quy, 78 = lượt không hợp lệ.
-          python3 task3/so_baseline.py "out/tier1_${GITHUB_SHA}"
+          run_pair() {   # $1 = số thứ tự cặp
+            SUT_DIR="$GITHUB_WORKSPACE/sut_A" scripts/run_scenario.sh 23120031_Soak_20261201 "out/p$1_A" -Jvu=1000 -Jramp=30 -Jduration=120
+            sleep "${REST_S:-600}"          # quãng nghỉ giữa hai lượt: chưa đo, 600 giây là thói quen của các lượt đủ tải
+            SUT_DIR="$GITHUB_WORKSPACE/sut_B" scripts/run_scenario.sh 23120031_Soak_20261201 "out/p$1_B" -Jvu=1000 -Jramp=30 -Jduration=120
+            python3 task3/so_baseline.py "out/p$1_A" "out/p$1_B" | tee "out/p$1_ket_qua.txt"
+            return "${PIPESTATUS[0]}"
+          }
+          set +e
+          run_pair 1; rc=$?
+          # 0 không đổi | 10, 11 cải thiện | 1 nghi hồi quy | 3 hồi quy từ 10 lần | 2 hỏng | 78 không hợp lệ
+          if [ "$rc" = 78 ]; then sleep "${REST_S:-600}"; run_pair 1b; rc=$?; fi      # chạy lại cặp không hợp lệ (ở đây: một lần)
+          if [ "$rc" = 1 ]; then sleep "${REST_S:-600}"; run_pair 2; rc2=$?; [ "$rc2" = 1 ] || [ "$rc2" = 3 ] && rc=3 || rc=0; fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          case "$rc" in
+            0)      echo "::notice::p95 không đổi" ;;
+            10|11)  echo "::notice::CẢI THIỆN p95. Sau khi merge: cập nhật số tham chiếu của nhánh chính." ;;
+            3)      echo "::warning::CẢNH BÁO HỒI QUY p95 (không chặn merge). Xem out/*_ket_qua.txt"; exit 1 ;;
+            2)      echo "::error::LƯỢT HỎNG: có lỗi, số đơn lệch hoặc throughput thấp"; exit 1 ;;
+            *)      echo "::warning::Lượt không hợp lệ sau khi chạy lại; không kết luận"; exit 1 ;;
+          esac
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tier1-${{ github.sha }}
-          path: perf/out/
+          path: perf/out/           # .jtl nên được nén trước khi tải lên; giữ 30 ngày
           retention-days: 30
 
   tier2:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # mỗi đêm, chạy tay, hoặc ngay khi một push vào nhánh chính đổi backend/database.js
+    # (bước kiểm "database.js có đổi không" cần thêm, ví dụ bằng dorny/paths-filter; chưa viết)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: [self-hosted, perf]
     timeout-minutes: 90
     steps:
