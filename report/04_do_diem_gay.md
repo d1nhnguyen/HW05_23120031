@@ -397,7 +397,7 @@ Phân bố cột `Connect` của login trong giai đoạn giữ:
 | 2600 (pha3) | 20020 | 5 | 2163 | 1790 | 1478 | 125 | 0 |
 | 2900 (pha1b) | 15411 | 2 | 2889 | 2360 | 2411 | 1747 | 434 |
 
-Gần như không có kết nối nào mất từ 10 tới 899 ms: một kết nối hoặc mở ngay, hoặc mất ít nhất khoảng 1 giây. Đây là dấu hiệu của gói SYN bị bỏ rồi gửi lại. 434 mẫu ở cột cuối chính là 434 lỗi hết thời gian chờ ở mục 2.4. Việc các mốc này đúng là do gửi lại SYN mới suy ra từ phân bố và từ bộ đếm; chưa có bắt gói tin để xác nhận.
+Gần như không có kết nối nào mất từ 10 tới 899 ms: một kết nối hoặc mở ngay, hoặc mất ít nhất khoảng 1 giây. Đây là dấu hiệu của gói SYN bị bỏ rồi gửi lại. Nhân Linux của máy này gửi lại SYN **mỗi giây một lần** (`net.ipv4.tcp_syn_linear_timeouts = 4`), nên các lần chậm dồn thành bốn cụm ở khoảng 1, 2, 3 và 4 giây: cột 900–1199 ms là cụm 1 giây, cột 1200–2899 ms là cụm 2 giây (1790 mẫu ở 2600 VU, 2360 mẫu ở 2900 VU), cột 2900–3299 ms là cụm 3 giây, cột 3300–4999 ms là cụm 4 giây. Kiểm lại từ `.jtl.gz` của ba lượt 2200, 2600 và 2900 VU: mọi lần mở kết nối từ 500 ms tới dưới 5 giây đều rơi vào đúng bốn khoảng 1000–1249, 2000–2249, 3000–3249 và 4000–4249 ms. 434 mẫu ở cột cuối chính là 434 lỗi hết thời gian chờ ở mục 2.4. Việc các mốc này đúng là do gửi lại SYN mới suy ra từ phân bố và từ bộ đếm; chưa có bắt gói tin để xác nhận.
 
 **Có bằng chứng: checkout chạm trần ghi.**
 
@@ -477,7 +477,7 @@ Hai lượt 2000 VU có cùng cấu hình, cách nhau 16 phút:
 | Rò rỉ bộ nhớ của backend | Chưa kết luận; RSS tăng trong mọi lượt nhưng mỗi lượt chỉ dài 3 phút |
 | Bộ đếm tràn hàng chờ accept ở các mức trước pha 2 | Không ghi (gồm lượt 2000 nhiễu và lượt 2900) |
 | Điểm gãy với think-time khác hoặc danh mục sản phẩm lớn hơn | Không thuộc phạm vi; kết quả chỉ đúng cho think-time 1–3 giây và 205 sản phẩm |
-| Thời gian mở kết nối quanh 1 giây và 3 giây là do gửi lại SYN | Suy ra từ phân bố và từ bộ đếm `TCPSynRetrans`; chưa bắt gói tin để xác nhận |
+| Thời gian mở kết nối quanh 1, 2, 3 và 4 giây là do gửi lại SYN | Suy ra từ phân bố, từ bộ đếm `TCPSynRetrans` và từ cấu hình gửi lại mỗi giây một lần của máy (`tcp_syn_linear_timeouts = 4`); chưa bắt gói tin để xác nhận. **Sửa ngày 02/12/2026:** dòng này trước đây ghi "quanh 1 giây và 3 giây". Câu đó sai: nó được viết theo kiến thức chung về lịch gửi lại tăng dần của TCP mà không kiểm `sysctl` của máy, và bỏ qua cột 1200–2899 ms trong chính bảng ở mục 6.3. Các con số trong báo cáo không đổi |
 
 ## 9. Trạng thái sau bước này
 
