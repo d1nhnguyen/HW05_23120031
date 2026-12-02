@@ -15,6 +15,9 @@
 #   MIN_AVAIL   RAM khả dụng tối thiểu (MB) để được chạy (mặc định 3000)
 #   FORCE=1     cho phép ghi đè kết quả đã có
 #   ALLOW_BATTERY=1  cho phép chạy khi máy không cắm sạc (mặc định: dừng)
+#   SUT_DIR     thư mục SUT cần test (mặc định: ../../eshop-sut-main tính từ gốc repo, tức backend gốc).
+#               Dùng cho thí nghiệm WAL: SUT_DIR=$HOME/study/Homeworks/eshop-sut-wal
+#               Đường dẫn SUT và chế độ ghi của SQLite (journal_mode, synchronous) được ghi vào meta.json.
 #
 # Vì sao phải cắm sạc: khi dùng pin, hệ điều hành chuyển sang ưu tiên tiết kiệm điện
 # (energy_performance_preference = balance_power) và CPU chạy ở xung nhịp thấp hơn nhiều.
@@ -28,6 +31,10 @@ cd "$ROOT" || exit 1
 PLAN="$1"; OUT="$2"; shift 2
 N="${N:-3500}"; HEAPSZ="${HEAPSZ:-2g}"; MIN_AVAIL="${MIN_AVAIL:-3000}"
 STATE_DIR="${SUT_STATE_DIR:-${TMPDIR:-/tmp}/eshop-sut-hw05-$(id -u)}"
+# sut.sh đọc cùng biến SUT_DIR này; export để mọi lệnh con dùng đúng một SUT
+export SUT_DIR="${SUT_DIR:-$ROOT/../../eshop-sut-main}"
+[ -d "$SUT_DIR/backend" ] || { echo "không thấy SUT ở $SUT_DIR" >&2; exit 2; }
+SUT_DIR="$(cd "$SUT_DIR" && pwd -P)"
 JMX="test-plans/$PLAN.jmx"
 [ -f "$JMX" ] || { echo "không thấy $JMX" >&2; exit 2; }
 
@@ -46,6 +53,7 @@ if [ "$AC_NOW" != 1 ]; then
   echo "CẢNH BÁO: chạy khi không cắm sạc theo ALLOW_BATTERY=1 (ac_online = $AC_NOW, epp = $EPP_NOW)."
 fi
 echo "nguồn điện: ac_online = $AC_NOW, epp = $EPP_NOW"
+echo "SUT: $SUT_DIR"
 if [ -e "$OUT.jtl" ] && [ "${FORCE:-0}" != 1 ]; then
   echo "DỪNG: $OUT.jtl đã tồn tại. Đặt FORCE=1 nếu thật sự muốn ghi đè." >&2; exit 3
 fi
@@ -67,6 +75,9 @@ echo "=================== $PLAN → $OUT ($(date -Iseconds)) ===================
 scripts/sut.sh reset || exit 1
 python3 scripts/seed.py "$N" | tail -1 || exit 1
 NODE_PID="$(cat "$STATE_DIR/backend.pid")"
+# Chế độ ghi của SQLite, đọc sau khi backend đã khởi động và seed xong (xem scripts/sut_pragma.js)
+PRAGMA_JSON="$(node scripts/sut_pragma.js "$SUT_DIR" "$STATE_DIR/backend.log" 2>/dev/null || echo null)"
+echo "SQLite: $PRAGMA_JSON"
 
 python3 scripts/monitor.py --node-pid "$NODE_PID" --out "$OUT.monitor.csv" --min-avail-mb 1000 --flag "$OUT.SAFETY_STOP" &
 MON=$!
@@ -105,7 +116,8 @@ cat > "$OUT.meta.json" <<META
  "governor": "$(rd /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor)",
  "epp": "$(rd /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference)",
  "no_turbo": "$(rd /sys/devices/system/cpu/intel_pstate/no_turbo)", "hostname": "$(hostname)",
- "ac_online_at_start": "$AC_NOW", "epp_at_start": "$EPP_NOW", "allow_battery": "${ALLOW_BATTERY:-0}"}
+ "ac_online_at_start": "$AC_NOW", "epp_at_start": "$EPP_NOW", "allow_battery": "${ALLOW_BATTERY:-0}",
+ "sut_dir": "$SUT_DIR", "sqlite": $PRAGMA_JSON}
 META
 cat "$OUT.meta.json"
 [ -e "$OUT.SAFETY_STOP" ] && echo "LƯỢT CHẠY BỊ DỪNG VÌ GIỚI HẠN AN TOÀN: $(cat "$OUT.SAFETY_STOP")"

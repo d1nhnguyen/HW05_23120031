@@ -1,0 +1,15 @@
+Creating summariser <summary>
+Created the tree successfully using test-plans/23120031_Soak_20261201.jmx
+Starting standalone test @ 2026 Dec 2 08:23:57 ICT (1796174637735)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      2 in 00:00:02 =    0.9/s Avg:    16 Min:     5 Max:    27 Err:     0 (0.00%) Active: 8 Started: 8 Finished: 0
+summary +    648 in 00:00:30 =   21.8/s Avg:     3 Min:     1 Max:     9 Err:     0 (0.00%) Active: 77 Started: 77 Finished: 0
+summary =    650 in 00:00:32 =   20.3/s Avg:     3 Min:     1 Max:    27 Err:     0 (0.00%)
+summary +   1151 in 00:00:30 =   38.3/s Avg:     2 Min:     0 Max:    11 Err:     0 (0.00%) Active: 77 Started: 77 Finished: 0
+summary =   1801 in 00:01:02 =   29.1/s Avg:     2 Min:     0 Max:    27 Err:     0 (0.00%)
+summary +   1144 in 00:00:30 =   38.2/s Avg:     2 Min:     0 Max:     6 Err:     0 (0.00%) Active: 77 Started: 77 Finished: 0
+summary =   2945 in 00:01:32 =   32.0/s Avg:     2 Min:     0 Max:    27 Err:     0 (0.00%)
+summary +   1101 in 00:00:28 =   39.0/s Avg:     2 Min:     0 Max:    10 Err:     0 (0.00%) Active: 0 Started: 77 Finished: 77
+summary =   4046 in 00:02:00 =   33.7/s Avg:     2 Min:     0 Max:    27 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 2 08:25:58 ICT (1796174758228)
+... end of run

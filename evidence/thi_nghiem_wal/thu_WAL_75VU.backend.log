@@ -1,0 +1,4 @@
+Database initialized and seeded (Phase 2).
+Server is running on http://localhost:3000
+Connected to database
+PRAGMA journal_mode=wal synchronous=1

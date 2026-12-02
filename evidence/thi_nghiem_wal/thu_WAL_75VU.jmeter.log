@@ -1,0 +1,567 @@
+2026-12-02 08:23:57,344 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-02 08:23:57,368 INFO o.a.j.JMeter: Loading user properties from: /home/npdinh/.local/opt/apache-jmeter-5.6.3/bin/user.properties
+2026-12-02 08:23:57,368 INFO o.a.j.JMeter: Loading system properties from: /home/npdinh/.local/opt/apache-jmeter-5.6.3/bin/system.properties
+2026-12-02 08:23:57,369 INFO o.a.j.JMeter: Setting JMeter property: vu=75
+2026-12-02 08:23:57,369 INFO o.a.j.JMeter: Setting JMeter property: ramp=30
+2026-12-02 08:23:57,369 INFO o.a.j.JMeter: Setting JMeter property: duration=120
+2026-12-02 08:23:57,374 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: os.name=Linux
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: os.version=7.0.0-44-generic
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: Max memory     =2147483648
+2026-12-02 08:23:57,375 INFO o.a.j.JMeter: Available Processors =8
+2026-12-02 08:23:57,384 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-02 08:23:57,384 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-02 08:23:57,384 INFO o.a.j.JMeter: JMeterHome=/home/npdinh/.local/opt/apache-jmeter-5.6.3
+2026-12-02 08:23:57,384 INFO o.a.j.JMeter: user.dir  =/home/npdinh/study/Homeworks/HW05/HW05_23120031
+2026-12-02 08:23:57,384 INFO o.a.j.JMeter: PWD       =/home/npdinh/study/Homeworks/HW05/HW05_23120031
+2026-12-02 08:23:57,391 INFO o.a.j.JMeter: IP: 192.168.2.238 Name: home FullName: home.lan
+2026-12-02 08:23:57,406 INFO o.a.j.s.FileServer: Default base='/home/npdinh/study/Homeworks/HW05/HW05_23120031'
+2026-12-02 08:23:57,409 INFO o.a.j.s.FileServer: Set new base='/home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans'
+2026-12-02 08:23:57,561 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-02 08:23:57,586 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-02 08:23:57,589 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-02 08:23:57,592 INFO o.a.j.s.SaveService: Loading file: test-plans/23120031_Soak_20261201.jmx
+2026-12-02 08:23:57,651 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:57,651 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:57,651 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:57,651 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:57,681 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-02 08:23:57,682 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-02 08:23:57,682 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-02 08:23:57,682 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-02 08:23:57,682 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-02 08:23:57,682 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-02 08:23:57,711 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:57,712 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:57,712 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:57,712 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:57,714 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:57,714 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:57,714 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:57,714 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:57,720 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:57,720 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:57,720 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:57,720 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:57,722 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:57,722 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:57,722 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:57,722 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:57,728 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:57,728 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:57,728 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:57,728 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:57,730 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-02 08:23:57,746 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-02 08:23:57,747 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-02 08:23:57,747 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-02 08:23:57,750 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-02 08:23:57,750 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-02 08:23:57,788 INFO o.a.j.r.ClassFinder: Will scan jar /home/npdinh/.local/opt/apache-jmeter-5.6.3/lib/ext/jmeter-plugins-casutg-3.1.1.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-02 08:23:57,797 INFO o.a.j.r.ClassFinder: Will scan jar /home/npdinh/.local/opt/apache-jmeter-5.6.3/lib/ext/jmeter-plugins-manager-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-02 08:23:58,032 INFO o.a.j.JMeter: Running test (1796174638032)
+2026-12-02 08:23:58,048 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Luồng chính
+2026-12-02 08:23:58,048 INFO o.a.j.e.StandardJMeterEngine: Starting 75 threads for group Luồng chính.
+2026-12-02 08:23:58,048 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-02 08:23:58,048 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=75 ramp-up=30 delayedStart=false
+2026-12-02 08:23:58,049 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,049 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,049 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,049 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,056 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,056 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,057 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,057 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,060 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,060 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,060 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,060 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,063 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,063 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,064 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,064 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,066 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-1
+2026-12-02 08:23:58,067 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,067 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,067 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,067 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,068 INFO o.a.j.s.FileServer: Stored: ../data/orders.csv
+2026-12-02 08:23:58,070 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,070 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,080 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,080 INFO o.a.j.s.FileServer: Stored: ../data/search.csv
+2026-12-02 08:23:58,080 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,081 INFO o.a.j.s.FileServer: Stored: ../data/users.csv
+2026-12-02 08:23:58,083 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,083 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,083 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,083 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,085 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,086 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,086 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,086 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,088 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,089 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,089 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,089 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,091 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,091 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,091 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,091 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,094 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,094 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,094 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,094 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,097 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,097 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,097 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,097 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,100 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,101 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,101 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,101 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,103 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,103 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,103 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,104 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,107 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,107 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,107 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,107 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,110 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,110 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,110 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,110 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,113 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,113 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,113 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,113 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,115 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,115 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,116 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,116 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,118 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,118 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,119 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,119 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,122 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,122 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,122 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,122 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,124 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,125 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,125 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,125 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,127 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,127 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,127 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,127 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,130 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,130 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,130 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,130 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,132 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,132 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,132 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,132 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,134 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,134 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,134 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,134 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,136 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,136 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,136 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,136 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,137 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,138 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,138 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,138 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,139 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,139 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,139 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,140 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,141 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,141 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,141 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,141 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,143 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,143 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,144 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,144 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,146 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,146 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,146 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,146 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,148 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,148 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,148 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,148 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,149 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,150 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,150 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,150 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,151 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,151 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,151 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,151 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,153 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,153 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,153 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,153 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,155 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,155 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,155 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,155 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,157 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,157 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,157 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,157 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,158 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,158 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,159 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,159 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,160 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,161 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,161 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,161 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,162 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,162 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,162 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,162 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,164 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,164 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,164 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,164 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,166 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,166 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,166 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,166 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,167 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,168 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,168 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,168 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,169 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,169 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,169 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,169 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,171 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,171 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,171 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,171 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,173 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,174 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,174 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,174 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,175 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,175 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,175 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,175 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,177 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,177 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,177 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,177 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,179 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,179 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,179 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,179 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,180 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,180 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,180 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,181 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,182 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,182 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,182 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,182 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,184 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,184 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,184 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,184 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,185 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,185 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,185 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,185 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,187 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,187 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,187 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,187 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,188 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,189 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,189 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,189 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,190 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,190 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,190 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,190 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,192 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,192 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,192 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,192 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,193 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,194 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,194 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,194 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,195 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,195 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,195 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,195 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,196 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,196 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,197 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,197 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,198 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,198 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,198 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,198 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,200 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,200 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,200 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,200 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,202 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,202 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,202 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,202 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,203 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,203 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,203 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,203 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,204 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,205 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,205 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,205 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,207 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,207 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,207 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,207 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,209 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,209 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,210 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,210 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,212 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,212 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,212 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,212 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,214 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,214 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,214 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,214 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,216 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,217 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,217 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,217 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,219 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,219 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,219 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,219 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,221 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,221 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,221 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,221 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,223 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,223 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,223 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,224 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,226 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,226 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,226 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,226 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,228 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,228 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_workflow.jmx
+2026-12-02 08:23:58,228 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,228 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_workflow.jmx
+2026-12-02 08:23:58,230 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-02 08:23:58,230 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 2 : Đăng nhập sai
+2026-12-02 08:23:58,231 INFO o.a.j.e.StandardJMeterEngine: Starting 2 threads for group Đăng nhập sai.
+2026-12-02 08:23:58,231 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-02 08:23:58,231 INFO o.a.j.t.ThreadGroup: Starting thread group... number=2 threads=2 ramp-up=1 delayedStart=false
+2026-12-02 08:23:58,231 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:58,231 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:58,231 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:58,231 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:58,232 INFO o.a.j.c.IncludeController: loadIncludedElements -- try to load included module: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:58,232 INFO o.a.j.c.IncludeController: loadIncludedElements -failed for: /home/npdinh/study/Homeworks/HW05/HW05_23120031/fragment_lockout.jmx
+2026-12-02 08:23:58,232 INFO o.a.j.c.IncludeController: loadIncludedElements -Attempting to read it from: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:58,232 INFO o.a.j.s.SaveService: Loading file: /home/npdinh/study/Homeworks/HW05/HW05_23120031/test-plans/fragment_lockout.jmx
+2026-12-02 08:23:58,232 INFO o.a.j.t.JMeterThread: Thread started: Đăng nhập sai 2-1
+2026-12-02 08:23:58,233 INFO o.a.j.s.FileServer: Stored: ../data/lockout_users.csv
+2026-12-02 08:23:58,234 INFO o.a.j.t.ThreadGroup: Started thread group number 2
+2026-12-02 08:23:58,234 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-02 08:23:58,459 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-2
+2026-12-02 08:23:58,734 INFO o.a.j.t.JMeterThread: Thread started: Đăng nhập sai 2-2
+2026-12-02 08:23:58,856 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-3
+2026-12-02 08:23:59,253 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-4
+2026-12-02 08:23:59,652 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-5
+2026-12-02 08:23:59,702 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = home
+2026-12-02 08:23:59,710 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-02 08:23:59,711 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-02 08:23:59,711 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-02 08:23:59,711 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-02 08:23:59,711 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-02 08:24:00,061 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-6
+2026-12-02 08:24:00,246 INFO o.a.j.r.Summariser: summary +      2 in 00:00:02 =    0.9/s Avg:    16 Min:     5 Max:    27 Err:     0 (0.00%) Active: 8 Started: 8 Finished: 0
+2026-12-02 08:24:00,451 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-7
+2026-12-02 08:24:00,852 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-8
+2026-12-02 08:24:01,251 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-9
+2026-12-02 08:24:01,652 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-10
+2026-12-02 08:24:02,051 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-11
+2026-12-02 08:24:02,420 INFO o.a.j.u.JsseSSLManager: Using default SSL protocol: TLS
+2026-12-02 08:24:02,420 INFO o.a.j.u.JsseSSLManager: SSL session context: per-thread
+2026-12-02 08:24:02,453 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-12
+2026-12-02 08:24:02,851 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-13
+2026-12-02 08:24:03,253 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-14
+2026-12-02 08:24:03,652 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-15
+2026-12-02 08:24:04,051 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-16
+2026-12-02 08:24:04,452 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-17
+2026-12-02 08:24:04,853 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-18
+2026-12-02 08:24:05,252 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-19
+2026-12-02 08:24:05,651 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-20
+2026-12-02 08:24:06,051 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-21
+2026-12-02 08:24:06,451 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-22
+2026-12-02 08:24:06,850 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-23
+2026-12-02 08:24:07,251 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-24
+2026-12-02 08:24:07,650 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-25
+2026-12-02 08:24:08,050 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-26
+2026-12-02 08:24:08,451 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-27
+2026-12-02 08:24:08,851 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-28
+2026-12-02 08:24:09,251 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-29
+2026-12-02 08:24:09,651 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-30
+2026-12-02 08:24:10,051 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-31
+2026-12-02 08:24:10,452 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-32
+2026-12-02 08:24:10,851 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-33
+2026-12-02 08:24:11,250 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-34
+2026-12-02 08:24:11,650 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-35
+2026-12-02 08:24:12,051 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-36
+2026-12-02 08:24:12,451 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-37
+2026-12-02 08:24:12,851 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-38
+2026-12-02 08:24:13,251 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-39
+2026-12-02 08:24:13,650 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-40
+2026-12-02 08:24:14,050 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-41
+2026-12-02 08:24:14,450 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-42
+2026-12-02 08:24:14,851 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-43
+2026-12-02 08:24:15,253 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-44
+2026-12-02 08:24:15,651 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-45
+2026-12-02 08:24:16,050 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-46
+2026-12-02 08:24:16,450 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-47
+2026-12-02 08:24:16,850 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-48
+2026-12-02 08:24:17,250 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-49
+2026-12-02 08:24:17,651 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-50
+2026-12-02 08:24:18,050 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-51
+2026-12-02 08:24:18,451 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-52
+2026-12-02 08:24:18,850 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-53
+2026-12-02 08:24:19,250 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-54
+2026-12-02 08:24:19,650 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-55
+2026-12-02 08:24:20,050 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-56
+2026-12-02 08:24:20,450 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-57
+2026-12-02 08:24:20,850 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-58
+2026-12-02 08:24:21,250 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-59
+2026-12-02 08:24:21,650 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-60
+2026-12-02 08:24:22,051 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-61
+2026-12-02 08:24:22,451 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-62
+2026-12-02 08:24:22,851 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-63
+2026-12-02 08:24:23,251 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-64
+2026-12-02 08:24:23,651 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-65
+2026-12-02 08:24:24,051 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-66
+2026-12-02 08:24:24,451 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-67
+2026-12-02 08:24:24,850 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-68
+2026-12-02 08:24:25,250 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-69
+2026-12-02 08:24:25,651 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-70
+2026-12-02 08:24:26,051 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-71
+2026-12-02 08:24:26,450 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-72
+2026-12-02 08:24:26,851 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-73
+2026-12-02 08:24:27,251 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-74
+2026-12-02 08:24:27,650 INFO o.a.j.t.JMeterThread: Thread started: Luồng chính 1-75
+2026-12-02 08:24:30,001 INFO o.a.j.r.Summariser: summary +    648 in 00:00:30 =   21.8/s Avg:     3 Min:     1 Max:     9 Err:     0 (0.00%) Active: 77 Started: 77 Finished: 0
+2026-12-02 08:24:30,001 INFO o.a.j.r.Summariser: summary =    650 in 00:00:32 =   20.3/s Avg:     3 Min:     1 Max:    27 Err:     0 (0.00%)
+2026-12-02 08:25:00,028 INFO o.a.j.r.Summariser: summary +   1151 in 00:00:30 =   38.3/s Avg:     2 Min:     0 Max:    11 Err:     0 (0.00%) Active: 77 Started: 77 Finished: 0
+2026-12-02 08:25:00,028 INFO o.a.j.r.Summariser: summary =   1801 in 00:01:02 =   29.1/s Avg:     2 Min:     0 Max:    27 Err:     0 (0.00%)
+2026-12-02 08:25:30,009 INFO o.a.j.r.Summariser: summary +   1144 in 00:00:30 =   38.2/s Avg:     2 Min:     0 Max:     6 Err:     0 (0.00%) Active: 77 Started: 77 Finished: 0
+2026-12-02 08:25:30,010 INFO o.a.j.r.Summariser: summary =   2945 in 00:01:32 =   32.0/s Avg:     2 Min:     0 Max:    27 Err:     0 (0.00%)
+2026-12-02 08:25:55,513 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-38
+2026-12-02 08:25:55,667 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-72
+2026-12-02 08:25:55,726 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-23
+2026-12-02 08:25:55,774 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-31
+2026-12-02 08:25:55,789 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-17
+2026-12-02 08:25:56,030 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-59
+2026-12-02 08:25:56,033 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-2
+2026-12-02 08:25:56,078 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-20
+2026-12-02 08:25:56,080 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-6
+2026-12-02 08:25:56,094 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-46
+2026-12-02 08:25:56,155 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-66
+2026-12-02 08:25:56,349 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-43
+2026-12-02 08:25:56,371 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-15
+2026-12-02 08:25:56,391 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-14
+2026-12-02 08:25:56,543 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-24
+2026-12-02 08:25:56,559 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-62
+2026-12-02 08:25:56,570 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-52
+2026-12-02 08:25:56,577 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-51
+2026-12-02 08:25:56,639 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-7
+2026-12-02 08:25:56,742 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-58
+2026-12-02 08:25:56,777 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-71
+2026-12-02 08:25:56,806 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-34
+2026-12-02 08:25:56,818 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-44
+2026-12-02 08:25:56,822 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-60
+2026-12-02 08:25:56,823 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-4
+2026-12-02 08:25:56,847 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-67
+2026-12-02 08:25:56,854 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-69
+2026-12-02 08:25:56,861 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-8
+2026-12-02 08:25:56,869 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-19
+2026-12-02 08:25:56,889 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-63
+2026-12-02 08:25:56,893 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-36
+2026-12-02 08:25:57,000 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-65
+2026-12-02 08:25:57,037 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-5
+2026-12-02 08:25:57,070 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-3
+2026-12-02 08:25:57,071 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-35
+2026-12-02 08:25:57,092 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-25
+2026-12-02 08:25:57,125 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-30
+2026-12-02 08:25:57,140 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-57
+2026-12-02 08:25:57,187 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-28
+2026-12-02 08:25:57,227 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-9
+2026-12-02 08:25:57,232 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-1
+2026-12-02 08:25:57,271 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-73
+2026-12-02 08:25:57,274 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-70
+2026-12-02 08:25:57,293 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-75
+2026-12-02 08:25:57,371 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-18
+2026-12-02 08:25:57,382 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-64
+2026-12-02 08:25:57,389 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-27
+2026-12-02 08:25:57,392 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-74
+2026-12-02 08:25:57,411 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-45
+2026-12-02 08:25:57,418 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-56
+2026-12-02 08:25:57,428 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-29
+2026-12-02 08:25:57,450 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-48
+2026-12-02 08:25:57,487 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-68
+2026-12-02 08:25:57,501 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-47
+2026-12-02 08:25:57,579 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-49
+2026-12-02 08:25:57,579 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-12
+2026-12-02 08:25:57,619 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-16
+2026-12-02 08:25:57,643 INFO o.a.j.t.JMeterThread: Thread finished: Đăng nhập sai 2-2
+2026-12-02 08:25:57,680 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-39
+2026-12-02 08:25:57,690 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-41
+2026-12-02 08:25:57,706 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-53
+2026-12-02 08:25:57,706 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-13
+2026-12-02 08:25:57,708 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-22
+2026-12-02 08:25:57,726 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-21
+2026-12-02 08:25:57,794 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-40
+2026-12-02 08:25:57,799 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-55
+2026-12-02 08:25:57,816 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-11
+2026-12-02 08:25:57,820 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-32
+2026-12-02 08:25:57,829 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-61
+2026-12-02 08:25:57,849 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-10
+2026-12-02 08:25:57,852 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-50
+2026-12-02 08:25:57,856 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-37
+2026-12-02 08:25:57,857 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-54
+2026-12-02 08:25:57,965 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-26
+2026-12-02 08:25:58,085 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-33
+2026-12-02 08:25:58,145 INFO o.a.j.t.JMeterThread: Thread finished: Luồng chính 1-42
+2026-12-02 08:25:58,221 INFO o.a.j.t.JMeterThread: Thread finished: Đăng nhập sai 2-1
+2026-12-02 08:25:58,221 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-02 08:25:58,221 INFO o.a.j.s.FileServer: Close: ../data/lockout_users.csv
+2026-12-02 08:25:58,222 INFO o.a.j.s.FileServer: Close: ../data/search.csv
+2026-12-02 08:25:58,222 INFO o.a.j.s.FileServer: Close: ../data/orders.csv
+2026-12-02 08:25:58,222 INFO o.a.j.s.FileServer: Close: ../data/users.csv
+2026-12-02 08:25:58,227 INFO o.a.j.r.Summariser: summary +   1101 in 00:00:28 =   39.0/s Avg:     2 Min:     0 Max:    10 Err:     0 (0.00%) Active: 0 Started: 77 Finished: 77
+2026-12-02 08:25:58,227 INFO o.a.j.r.Summariser: summary =   4046 in 00:02:00 =   33.7/s Avg:     2 Min:     0 Max:    27 Err:     0 (0.00%)

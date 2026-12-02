@@ -1,0 +1,12 @@
+{"plan": "23120031_Soak_20261201", "jmeter_args": "-Jvu=75 -Jramp=30 -Jduration=120", "accounts": 3500, "heap": "2g",
+ "started": "2026-12-02T08:23:56+07:00", "ended": "2026-12-02T08:25:59+07:00", "wall_s": 123,
+ "node_pid": 23656, "node_alive_after": true, "orders_in_db_after": 756,
+ "jmeter_log_errors": 0, "jmeter_oom": 0,
+ "mem_avail_before_mb": 11052, "listen_overflows": 0, "syn_retrans": 0,
+ "thermal_throttle_events": "62",
+ "power_profile": "balanced", "ac_online": "1",
+ "governor": "powersave",
+ "epp": "balance_performance",
+ "no_turbo": "0", "hostname": "home",
+ "ac_online_at_start": "1", "epp_at_start": "balance_performance", "allow_battery": "0",
+ "sut_dir": "/home/npdinh/study/Homeworks/eshop-sut-wal", "sqlite": {"journal_mode":"wal","journal_mode_backend_log":"wal","synchronous_backend_log":1,"synchronous_lib_default":2,"wal_file":true}}

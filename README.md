@@ -65,6 +65,7 @@ Mỗi file test plan nạp workflow từ `fragment_workflow.jmx` và `fragment_l
 | Lượt Soak bổ sung ở 2000 VU: câu hỏi, dự đoán, lệnh chạy (viết trước khi chạy) | [report/16_plan_soak_2000VU.md](report/16_plan_soak_2000VU.md) |
 | Kết quả lượt Soak bổ sung ở 2000 VU, so với dự đoán | [report/17_ket_qua_soak_2000VU.md](report/17_ket_qua_soak_2000VU.md) |
 | Task 2: bản phân tích của AI và bản rà soát đối chiếu với `.jtl` và mã nguồn | [report/18_task2_phan_tich_AI.md](report/18_task2_phan_tich_AI.md) |
+| Thí nghiệm WAL kiểm giả thuyết S1 của Task 2: kế hoạch, tiêu chí bác bỏ, dự đoán (hai lượt đủ tải chưa chạy) | [report/19_thi_nghiem_wal_ke_hoach.md](report/19_thi_nghiem_wal_ke_hoach.md) |
 | Lỗi và vấn đề hiệu năng: 4 issue mới (#116 tới #119), 5 lỗi đã có issue, 13 quan sát | [bugs/00_danh_sach.md](bugs/00_danh_sach.md) |
 
 ## Test summary

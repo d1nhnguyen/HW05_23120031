@@ -1,0 +1,21 @@
+--- a/backend/database.js
++++ b/backend/database.js
+@@ -10,6 +10,18 @@
+     }
+ });
+ 
++// [Thí nghiệm WAL, HW05 23120031] Thay đổi duy nhất so với bản gốc: bật WAL và synchronous = NORMAL
++// ngay sau khi mở kết nối, rồi in lại hai giá trị đọc được để lượt chạy ghi nhận.
++db.serialize(() => {
++    db.run('PRAGMA journal_mode = WAL');
++    db.run('PRAGMA synchronous = NORMAL');
++    db.get('PRAGMA journal_mode', (e1, r1) => {
++        db.get('PRAGMA synchronous', (e2, r2) => {
++            console.log('PRAGMA journal_mode=' + (r1 && r1.journal_mode) + ' synchronous=' + (r2 && r2.synchronous));
++        });
++    });
++});
++
+ function initDatabase() {
+     db.serialize(() => {
+         db.run('DROP TABLE IF EXISTS coupon_usage');
