@@ -24,14 +24,15 @@ Backend chạy tại `http://localhost:3000`.
 | `reports/` | Thư mục HTML report của từng kịch bản |
 | `evidence/screenshots/` | Ảnh chụp JMeter + resource monitor của từng lần chạy |
 | `evidence/hardware/` | Ảnh screenfetch và bảng cấu hình máy |
-| `report/` | Báo cáo từng bước `00`–`22`, báo cáo chính `BAO_CAO_CHINH.md`, AI Audit `AI_AUDIT.md` (bản PDF chưa xuất) |
+| `report/` | Báo cáo từng bước `00`–`22`, báo cáo chính `BAO_CAO_CHINH.md`, AI Audit `AI_AUDIT.md` |
 | `task2/` | Bản phân tích của AI (nguyên văn), bản rà soát và script kiểm, thí nghiệm WAL |
 | `task3/` | Script đo độ lệch và thử quy tắc, script so cặp A/B, flow chart, workflow minh họa |
 | `.claude/skills/eshop-perf-test/` | Agent Skill (chưa chạy thử) |
-| `ai/` | `AI_Critique.md` (phiên AI rà soát soạn, sinh viên duyệt). AI Audit nằm ở `report/AI_AUDIT.md` |
+| `ai/` | `AI_Critique.md` (phiên AI rà soát soạn, sinh viên duyệt); `prompt_log.md`, nhật ký từng tương tác AI xuất từ log ba phiên. AI Audit nằm ở `report/AI_AUDIT.md` |
+| `pdf/` | Bản PDF của báo cáo chính, AI Audit, AI Critique, nhật ký tương tác AI, danh sách bug và README (xuất bằng `scripts/build_pdf.sh`) |
 | `bugs/` | Bug report và ảnh chụp GitHub Issues |
 | `scripts/` | Script bật/reset SUT, reset lockout, chạy JMeter |
-| `git_commit_log.txt` | Git commit log (chưa xuất; xuất trước khi nộp) |
+| `git_log.txt` | Git commit log, xuất bằng `git log --graph --all --stat` |
 
 ## Cách chạy
 
@@ -88,12 +89,14 @@ Báo cáo chính: [report/BAO_CAO_CHINH.md](report/BAO_CAO_CHINH.md). AI Audit: 
 
 ## Bảng tự đánh giá
 
-| No. | Criteria | Grade | Self-Assessed Grade |
-|---|---|---|---|
-| 1 | Task 1 — Load testing | 30 | `<ĐIỂM>` |
-| 2 | Task 1 — Stress testing | 20 | `<ĐIỂM>` |
-| 3 | Task 1 — Spike testing | 20 | `<ĐIỂM>` |
-| 4 | Task 2 — AI analysis + misinterpretation hunt | 10 | `<ĐIỂM>` |
-| 5 | Task 3 — Continuous Performance Testing proposal (G9.6) | 10 | `<ĐIỂM>` |
-| 6 | Agent Skills | 10 | `<ĐIỂM>` |
-| | **Total** | **100** | `<ĐIỂM>` |
+| No. | Criteria | Grade | Self-Assessed Grade | Lý do trừ điểm |
+|---|---|---|---|---|
+| 1 | Task 1 — Load testing | 30 | 29 | Video demo quay lượt Load chạy lại ngày 02/12 (cùng plan), không phải lượt chính thức 01/12 |
+| 2 | Task 1 — Stress testing | 20 | 18 | Lượt chính thức không có video; ảnh tài nguyên bậc 5 và bậc 6 lấy từ lượt chạy ngày 02/12 |
+| 3 | Task 1 — Spike testing | 20 | 20 | Không trừ |
+| 4 | Task 2 — AI analysis + misinterpretation hunt | 10 | 9 | Phần rà soát và các lựa chọn chủ yếu do AI soạn, sinh viên duyệt |
+| 5 | Task 3 — Continuous Performance Testing proposal (G9.6) | 10 | 9 | Phần rà soát và các lựa chọn chủ yếu do AI soạn, sinh viên duyệt |
+| 6 | Agent Skills | 10 | 4 | Skill chưa được chạy thử, không có video demo |
+| | **Total** | **100** | **89** | |
+
+Mức điểm do phiên AI rà soát đề xuất, sinh viên đồng ý.
